@@ -13,6 +13,7 @@ describe("paquetes de la página de venta", () => {
     expect(withPlan("Hola", "no-se")).toBe("Hola");
     expect(withPlan("Hola", "<script>")).toBe("Hola");
     expect(planName("todo")).toBe("Todo incluido");
+    expect(withPlan("Hola", "medida")).toBe("Paquete: Invitación a medida.\n\nHola");
   });
 
   it("no pasa del límite del mensaje", () => {

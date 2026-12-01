@@ -8,7 +8,7 @@ import { PlanLink } from "@/features/sales/plan-link";
 import { PhoneDemo } from "@/features/sales/phone-demo";
 import { SampleBook, type SampleFamily } from "@/features/sales/sample-book";
 import { FEATURED_TEMPLATE_IDS, isConceptCover, TEMPLATES } from "@/lib/theme";
-import { PLANS, PRICE_FROM_EUR } from "@/lib/sales/plans";
+import { CUSTOM_ID, CUSTOM_NAME, PLANS, PRICE_FROM_EUR } from "@/lib/sales/plans";
 import { siteUrl } from "@/lib/site";
 import "./venta.css";
 
@@ -537,6 +537,20 @@ export default function SalesPage() {
                 </li>
               ))}
             </ul>
+            {/* La invitación a medida: sin precio fijo, se presupuesta después de hablar. */}
+            <div className="mt-10 grid gap-6 border-y border-[var(--niebla)]/30 py-8 sm:grid-cols-[1fr_auto] sm:items-center">
+              <div>
+                <h3 className="v-display text-[1.75rem] leading-tight">{CUSTOM_NAME}</h3>
+                <p className="mt-2 max-w-[58ch] text-[0.9375rem] leading-relaxed text-[var(--niebla)]">
+                  Si ninguna plantilla es la vuestra, la diseñamos desde cero: a partir de vuestra
+                  papelería, de una ilustración del lugar o de la idea que tengáis. Os contamos cómo
+                  trabajamos y os damos presupuesto.
+                </p>
+              </div>
+              <PlanLink plan={CUSTOM_ID} className="v-btn v-btn-lacre justify-self-start">
+                Pedir información
+              </PlanLink>
+            </div>
             <p className="mt-8 max-w-[60ch] text-[0.9375rem] text-[var(--niebla)]">
               ¿Dudáis cuál os conviene? Elegid «Aún no lo sé» en el formulario y os ayudamos. Se
               puede ampliar más adelante.

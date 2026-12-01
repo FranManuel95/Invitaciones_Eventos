@@ -58,10 +58,18 @@ export const PLANS: Plan[] = [
   },
 ];
 
+/**
+ * La invitación a medida no tiene precio fijo: se diseña desde cero con la pareja y se presupuesta
+ * después de hablar. En la venta va aparte de los paquetes, con «Pedid información».
+ */
+export const CUSTOM_ID = "medida";
+export const CUSTOM_NAME = "Invitación a medida";
+
 /** El precio más bajo, para el «desde» de los textos. */
 export const PRICE_FROM_EUR = Math.min(...PLANS.map((p) => p.price));
 
-export const planName = (id: string): string | null => PLANS.find((p) => p.id === id)?.name ?? null;
+export const planName = (id: string): string | null =>
+  id === CUSTOM_ID ? CUSTOM_NAME : (PLANS.find((p) => p.id === id)?.name ?? null);
 
 /** Marca el paquete en el mensaje de la solicitud (se lee en el panel de Supabase). */
 export function withPlan(message: string, id: string): string {

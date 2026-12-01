@@ -7,10 +7,10 @@ import { requestContact, type ContactResult } from "@/app/actions/contact";
 import { Button } from "@/components/ui/button";
 import { FieldError, TextArea, TextInput } from "@/components/ui/fields";
 import type { ContactInput } from "@/lib/sales/contact";
-import { PLAN_IDS, PLANS, type PlanId } from "@/lib/sales/plans";
+import { CUSTOM_ID, PLAN_IDS, PLANS, type PlanId } from "@/lib/sales/plans";
 import { PLAN_EVENT } from "./plan-event";
 
-type Choice = PlanId | "no-se";
+type Choice = PlanId | typeof CUSTOM_ID | "no-se";
 
 /** Formulario de la página de venta. Funciona también sin JavaScript (acción del servidor). */
 export function ContactForm() {
@@ -23,7 +23,7 @@ export function ContactForm() {
   useEffect(() => {
     const pick = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if ((PLAN_IDS as readonly string[]).includes(id)) setPlan(id as PlanId);
+      if ((PLAN_IDS as readonly string[]).includes(id) || id === CUSTOM_ID) setPlan(id as Choice);
     };
     window.addEventListener(PLAN_EVENT, pick);
     return () => window.removeEventListener(PLAN_EVENT, pick);
@@ -68,6 +68,7 @@ export function ContactForm() {
         <div className="grid gap-2 sm:grid-cols-2">
           {[
             ...PLANS.map((p) => ({ id: p.id as Choice, label: `${p.name} · ${p.price} €` })),
+            { id: CUSTOM_ID as Choice, label: "A medida · pedimos información" },
             { id: "no-se" as Choice, label: "Aún no lo sé" },
           ].map((o) => (
             <label

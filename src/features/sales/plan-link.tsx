@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { PLAN_EVENT } from "./plan-event";
-import type { PlanId } from "@/lib/sales/plans";
+import type { CUSTOM_ID, PlanId } from "@/lib/sales/plans";
 
 /** Enlace al formulario que, además, deja elegido el paquete. */
 export function PlanLink({
@@ -10,7 +10,7 @@ export function PlanLink({
   className,
   children,
 }: {
-  plan: PlanId;
+  plan: PlanId | typeof CUSTOM_ID;
   className: string;
   children: ReactNode;
 }) {

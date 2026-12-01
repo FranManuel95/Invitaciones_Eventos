@@ -72,9 +72,7 @@ test.describe("página de venta", () => {
     await expect(page.getByLabel("Vuestros nombres")).toBeInViewport();
   });
 
-  test("el muestrario enseña las noventa y seis plantillas por familias", async ({
-    page,
-  }) => {
+  test("el muestrario enseña las noventa y seis plantillas por familias", async ({ page }) => {
     await page.goto("/");
     const book = page.getByRole("region", { name: "Noventa y seis plantillas para empezar" });
     const papel = book.getByRole("tab", { name: /Papel y acuarela/ });
@@ -89,6 +87,13 @@ test.describe("página de venta", () => {
     await expect(book.getByRole("tabpanel").getByRole("link")).toHaveCount(74);
     await book.getByRole("link", { name: "Gaceta", exact: true }).click();
     await expect(page).toHaveURL(/plantilla=gaceta/);
+  });
+
+  test("la invitación a medida lleva al formulario con su opción elegida", async ({ page }) => {
+    await page.goto("/#precio");
+    await page.getByRole("link", { name: "Pedir información" }).click();
+    await expect(page).toHaveURL(/#pedir$/);
+    await expect(page.getByLabel("A medida · pedimos información")).toBeChecked();
   });
 
   test("el formulario marca los errores y conserva lo escrito", async ({ page }) => {
