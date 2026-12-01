@@ -3,7 +3,20 @@
 Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Complementa a
 `CLAUDE.md` (reglas), `PROJECT_SPEC.md` (producto) y `docs/DECISIONS.md` (por qué está hecho así).
 
-## Estado a 22/11/2026 (leer primero): calidad de las plantillas de concepto
+## Estado a 01/12/2026 (leer primero)
+
+- **Producción**: `https://invitaciones.efeleeventos.com` (dominio `efeleeventos.com` en Vercel,
+  DNS en DonDominio). Sirve `main`. `SITE_URL` está puesta, así que la venta, `/ejemplos` y los
+  textos legales se indexan (`robots.txt` y `sitemap.xml` ya apuntan al dominio); invitaciones,
+  panel, editor y álbum no. Los datos legales están en Vercel y el aviso legal sale completo.
+- **Paso a producción en curso**: PR de `claude/exciting-franklin-43k083` a `main` con todo lo de
+  las rondas 36 a 38 y lo del 22/11 (paquetes de precio, recursos de Higgsfield, plantillas de
+  concepto, criba y pulido). Incluye que `/ejemplos` se indexe (el sitemap ya lo anunciaba pero la
+  página decía `noindex`) y que la descripción por defecto deje de decir «Prototipo».
+- **Pendiente del usuario**: precios definitivos (79/99/149 € siguen provisionales en
+  `src/lib/sales/plans.ts`); decidir `SIGNUP_OPEN`.
+
+## Estado a 22/11/2026: calidad de las plantillas de concepto
 
 - **Rama**: `claude/exciting-franklin-43k083` (último commit con este trabajo: `0b351a2` más el de
   esta documentación). Nada de esto está en producción (`main`); llevarlo allí es un PR que solo se
@@ -314,7 +327,7 @@ Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Compl
   ejecución crea un evento «Prueba y Automática» que se queda (no se borra nada sin permiso).
 - **Solicitudes de la página de venta**: se leen en Supabase → Table Editor → `contact_requests`.
 - **Ideas que salieron y no se han hecho**: cobro con Stripe (el usuario aún no tiene cuenta),
-  recordatorios por correo (necesitan un proveedor), dominio propio, vídeo promocional para
+  recordatorios por correo (necesitan un proveedor), vídeo promocional para
   Instagram con Remotion (ver ronda 10), versión en inglés
   (descartada por ahora), playlist colaborativa, más escenas o aperturas.
 - **Revisión en iPhone real**: la hace el usuario y manda capturas; aquí solo hay Chromium.

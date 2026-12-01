@@ -1,12 +1,21 @@
 import { ArrowRight } from "lucide-react";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SampleBook } from "@/features/sales/sample-book";
 import { coverFamilies, openingFamilies, templateFamilies } from "@/features/sales/showcase";
 import { getEvent, listShowcaseInvitations } from "@/lib/data/repository";
+import { isIndexable } from "@/lib/site";
 import "../venta.css";
 
-export const metadata = { title: "Ejemplos" };
+export function generateMetadata(): Metadata {
+  return {
+    title: "Ejemplos",
+    description:
+      "Invitaciones de ejemplo para abrir y tocar: plantillas, aperturas con sobre y lacre, portadas y momentos.",
+    // Como la portada de venta: solo se indexa con dominio propio.
+    robots: isIndexable() ? { index: true, follow: true } : undefined,
+  };
+}
 export const viewport: Viewport = { themeColor: "#1b2033" };
 
 const NOTES: Record<string, string> = {
