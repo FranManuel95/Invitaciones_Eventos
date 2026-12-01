@@ -1642,6 +1642,16 @@ olivo.
   tercer giro, se juntan en una flor. **Buzón**: la carta se arrastra hasta la ranura, se cuela y la
   respuesta asoma por la misma ranura; el rótulo «Correos» (marca real) pasa a «Cartas» con una
   trompa dibujada a mano. **Paraguas**: se empuja el corredor por el mástil y los gajos, rojos y crudos, se abren en cúpula con sus varillas y tirantes; abajo, un charco con ondas que deja de tenerlas al salir el sol. Pruebas E2E nuevas para cada gesto.
+- **Pulido, segunda pasada** (01/12/2026): **Faro** se redibuja en SVG (estrellas, luna, mar con
+  olas, torre a rayas con galería, linterna y cúpula, acantilado con la casa del lugar); se toca
+  para encenderlo y el haz se barre con el dedo por el mar, lejos de los nombres, hasta dar con la
+  casa, que se ilumina y enseña el nombre del lugar. **Gramola**: arco de neón que se enciende de
+  colores, cúpula de cristal con el plato y un brazo que baja al sonar, rejilla y ranura; la moneda
+  se arrastra desde el otro lado hasta la ranura. **Cartas atadas**: atadas solo se ve el sobre de
+  arriba («Para ti», sello y matasellos), así el lazo ya no tapa la fecha; se tira del cabo suelto
+  de la cinta, el lazo se deshace poco a poco y, pasada la mitad, las cartas se sueltan.
+- **Precios confirmados** (01/12/2026): 79 €, 99 € y 149 €, más la **invitación a medida** sin
+  precio, con «Pedir información», que llega marcada en la solicitud.
 
 ## Pendiente para próximas fases
 

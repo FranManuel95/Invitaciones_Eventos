@@ -1107,6 +1107,37 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
     });
   });
 
+  test("faro, gramola y cartas: también con el dedo", async ({ page }) => {
+    const drag = async (id: string, sel: string, dx: number, dy: number) => {
+      await page.goto(`/i/familia-garcia?plantilla=${id}`);
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      const x = box.x + box.width / 2;
+      const y = box.y + Math.min(box.height / 2, 170);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y + dy, { steps: 14 });
+      await page.mouse.up();
+    };
+    // El haz se barre por el mar hasta la casa del lugar.
+    await drag("faro", "[data-lighthouse]", 170, 0);
+    await expect(cover(page, "faro").locator("[data-lighthouse]")).toHaveAttribute(
+      "data-lighthouse",
+      "encendido",
+    );
+    // La moneda se lleva hasta la ranura.
+    await drag("gramola", "[data-gramola] .size-12", 240, 140);
+    await expect(cover(page, "gramola").locator("[data-gramola]")).toHaveAttribute(
+      "data-gramola",
+      "sonando",
+    );
+    // Se tira del cabo de la cinta y el lazo se deshace.
+    await drag("cartas", "[data-cartas] .cursor-grab", 0, 110);
+    await expect(cover(page, "cartas").locator("[data-cartas]")).toHaveAttribute(
+      "data-cartas",
+      "sueltas",
+    );
+  });
+
   test("reloj de cuco: canta la hora de la ceremonia", async ({ page }) => {
     await page.goto("/i/familia-garcia?plantilla=cuco");
     const stage = cover(page, "cuco");

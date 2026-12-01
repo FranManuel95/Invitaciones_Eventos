@@ -1,5 +1,5 @@
 /*
- * Paquetes de la página de venta. Los precios son PROVISIONALES: se cambian aquí y se ven en la
+ * Paquetes de la página de venta (precios confirmados el 01/12/2026). Se cambian aquí y se ven en la
  * tarjeta, en el texto del precio «desde» y en las preguntas. Pago único por boda.
  */
 

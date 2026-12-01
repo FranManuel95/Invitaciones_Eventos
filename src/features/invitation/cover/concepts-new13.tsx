@@ -2,7 +2,7 @@
 
 import { animate } from "motion/react";
 import Image from "next/image";
-import { useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
 import { hostNames, hostsOf } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
@@ -120,13 +120,25 @@ function HerbariumCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Cartas atadas: se tira del lazo y se abren en abanico ─────────────── */
 
+/** Lo que hay que tirar del cabo de la cinta (en píxeles) para deshacer el lazo. */
+const RIBBON_PULL = 120;
+
 function LettersCover({ event, onOpen, reduce }: ConceptProps) {
+  // `pull` va de 0 a 1 mientras se tira del cabo; al pasar de la mitad, el lazo se deshace.
+  const [pull, setPull] = useState(0);
   const [loose, setLoose] = useState(false);
+  const drag = useRef<{ y: number; moved: boolean } | null>(null);
   const untie = () => {
     if (loose) return;
+    setPull(1);
     setLoose(true);
     playPaper(0.6);
     haptic([10, 30, 10]);
+  };
+  const letGo = (from: number) => {
+    if (from >= 0.5) return untie();
+    if (reduce) return setPull(0);
+    animate(from, 0, { duration: 0.3, ease: "easeOut", onUpdate: setPull });
   };
   const ceremony = event.program[0];
   const letters = [
@@ -139,11 +151,12 @@ function LettersCover({ event, onOpen, reduce }: ConceptProps) {
     },
     { kicker: "Tercera carta", text: "Y queremos que estés. ¿Vienes?" },
   ];
+  const bow = 1 - pull * 0.55;
 
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#efe6d6,#e3d5bd)]" />
-      <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
+      <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-[#3a2a1c]">
         <p className="text-[0.75rem] tracking-[0.22em] uppercase">Cartas de amor de</p>
         <h1
           id="cover-title"
@@ -165,57 +178,136 @@ function LettersCover({ event, onOpen, reduce }: ConceptProps) {
           }}
           className="relative mt-4 h-80 w-full cursor-pointer"
         >
-          {letters.map((letter, i) => {
+          {letters.map((letter, k) => {
             // Atadas, en un montón; sueltas, caen escalonadas y cada una asoma su texto.
-            const angle = loose ? (i - 1) * 3 : (i - 1) * 2;
-            const y = loose ? i * 80 : i * -4;
-            const x = loose ? (i - 1) * 10 : 0;
+            const angle = loose ? (k - 1) * 3 : (k - 1) * 2.5;
+            const y = loose ? k * 80 : k * -4;
+            const x = loose ? (k - 1) * 10 : (k - 1) * 3;
             return (
               <div
                 key={letter.kicker}
-                className="absolute top-2 left-1/2 flex h-40 w-56 flex-col justify-start rounded-[3px] pt-3 border border-[#d6c6a8] bg-[#fbf7ee] px-4 text-left text-[#3a2a1c] shadow-[0_10px_20px_-12px_rgb(60_40_20/0.5)] transition-transform duration-700"
+                className="absolute top-2 left-1/2 flex h-40 w-56 flex-col justify-start rounded-[3px] border border-[#d6c6a8] bg-[#fbf7ee] px-4 pt-3 text-left shadow-[0_10px_20px_-12px_rgb(60_40_20/0.5)] transition-transform duration-700"
                 style={{
                   transform: `translateX(calc(-50% + ${x}px)) translateY(${y}px) rotate(${angle}deg)`,
-                  zIndex: loose ? i + 1 : 3 - i,
+                  zIndex: loose ? k + 1 : 3 - k,
                   transitionDuration: reduce ? "0ms" : undefined,
                 }}
               >
-                <span className="text-[0.625rem] tracking-[0.16em] uppercase">{letter.kicker}</span>
+                {/* Atadas, solo se ve el sobre de arriba; el texto aparece al soltarlas. */}
+                <span
+                  className="text-[0.625rem] tracking-[0.16em] uppercase"
+                  style={{ visibility: loose ? "visible" : "hidden" }}
+                >
+                  {letter.kicker}
+                </span>
                 <span
                   className="mt-1 text-[0.9375rem] leading-snug"
-                  style={{ fontFamily: PLAYFAIR }}
+                  style={{ fontFamily: PLAYFAIR, visibility: loose ? "visible" : "hidden" }}
                 >
                   {letter.text}
                 </span>
               </div>
             );
           })}
-          {/* La cinta burdeos con su lazo, que se suelta y cae. */}
+          {/* El sobre de arriba del montón: «Para ti», con su sello y el matasellos. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute top-2 left-1/2 z-10 h-40 w-56 -translate-x-1/2 transition-[opacity,transform] duration-500"
+            className="pointer-events-none absolute top-2 left-1/2 z-[5] h-40 w-56 -translate-x-1/2 rotate-[-2.5deg] rounded-[3px] border border-[#cdb994] bg-[#f6eedc] transition-opacity duration-500"
+            style={{
+              opacity: loose ? 0 : 1,
+              transitionDuration: reduce ? "0ms" : undefined,
+            }}
+          >
+            <span className="absolute inset-x-0 top-0 block h-16 bg-[#efe3c9] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+            <span className="absolute top-3 right-3 flex h-10 w-8 items-center justify-center bg-[#b2414f] text-[0.75rem] text-[#fbf7ee] outline-1 outline-offset-1 outline-[#b2414f] outline-dashed">
+              ♥
+            </span>
+            <span className="absolute top-5 right-8 block size-9 rounded-full border border-[#7a6a50]/60" />
+            <span
+              className="absolute bottom-5 left-5 text-[1.25rem] italic"
+              style={{ fontFamily: PLAYFAIR }}
+            >
+              Para ti
+            </span>
+          </div>
+          {/* La cinta burdeos con su lazo: se deshace al tirar del cabo suelto. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-2 left-1/2 z-10 h-40 w-56 -translate-x-1/2 rotate-[-2.5deg] transition-[opacity,transform] duration-500"
             style={{
               opacity: loose ? 0 : 1,
               transform: loose ? "translate(-50%, 40px)" : undefined,
               transitionDuration: reduce ? "0ms" : undefined,
             }}
           >
-            <span className="absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 bg-[#7a1f2a]" />
-            <span className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-[#7a1f2a]" />
+            <span className="absolute inset-y-0 left-[58%] w-3 bg-[linear-gradient(90deg,#6a1822,#8e2a36,#6a1822)]" />
+            <span className="absolute inset-x-0 top-[55%] h-3 bg-[linear-gradient(180deg,#6a1822,#8e2a36,#6a1822)]" />
             <svg
               viewBox="0 0 60 30"
-              className="absolute top-1/2 left-1/2 w-16 -translate-x-1/2 -translate-y-1/2"
+              className="absolute top-[55%] left-[58%] w-20 -translate-x-[45%] -translate-y-[40%]"
+              style={{ transform: `scale(${bow}) rotate(${pull * 25}deg)` }}
             >
               <path
                 d="M30 15C20 2 6 4 8 15 6 26 20 28 30 15ZM30 15C40 2 54 4 52 15 54 26 40 28 30 15Z"
                 fill="#8e2a36"
+                stroke="#5e141d"
+                strokeWidth="1"
+              />
+              <path
+                d="M30 15c-4 3-10 6-14 6M30 15c4 3 10 6 14 6"
+                stroke="#5e141d"
+                strokeWidth="1"
+                fill="none"
               />
               <circle cx="30" cy="15" r="4" fill="#5e141d" />
             </svg>
           </div>
+          {/* El cabo suelto: se coge y se tira hacia abajo. */}
+          {!loose ? (
+            <div
+              aria-hidden
+              onPointerDown={(e) => {
+                stop(e);
+                drag.current = { y: e.clientY, moved: false };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                const d = drag.current;
+                if (!d) return;
+                e.stopPropagation();
+                const dy = e.clientY - d.y;
+                if (Math.abs(dy) > 4) d.moved = true;
+                setPull(Math.min(1, Math.max(0, dy / RIBBON_PULL)));
+              }}
+              onPointerUp={() => {
+                const d = drag.current;
+                drag.current = null;
+                if (!d) return;
+                if (!d.moved) return untie();
+                letGo(pull);
+              }}
+              className="absolute top-[7.5rem] left-[calc(50%+1.25rem)] z-20 w-10 cursor-grab touch-none active:cursor-grabbing"
+              style={{ height: 120 + pull * RIBBON_PULL }}
+            >
+              <svg
+                viewBox="0 0 40 240"
+                preserveAspectRatio="none"
+                className="absolute inset-0 size-full overflow-visible"
+              >
+                <path
+                  d="M8 0C18 40 6 80 14 120S10 200 16 236"
+                  stroke="#8e2a36"
+                  strokeWidth="6"
+                  fill="none"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </div>
+          ) : null}
         </div>
         <After reduce={reduce} className="mt-6 text-[0.9375rem]">
-          {loose ? "Léelas en orden: son para ti." : "Tira del lazo para leerlas."}
+          {loose ? "Léelas en orden: son para ti." : "Tira del cabo de la cinta para leerlas."}
         </After>
         <div className="mt-auto flex w-full flex-col items-center">
           <button
