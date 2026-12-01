@@ -3,7 +3,113 @@
 Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Complementa a
 `CLAUDE.md` (reglas), `PROJECT_SPEC.md` (producto) y `docs/DECISIONS.md` (por qué está hecho así).
 
-## Estado a 19/11/2026 (leer primero)
+## Estado a 01/12/2026 (leer primero)
+
+- **Producción**: `https://invitaciones.efeleeventos.com` (dominio `efeleeventos.com` en Vercel,
+  DNS en DonDominio). Sirve `main`. `SITE_URL` está puesta, así que la venta, `/ejemplos` y los
+  textos legales se indexan (`robots.txt` y `sitemap.xml` ya apuntan al dominio); invitaciones,
+  panel, editor y álbum no. Los datos legales están en Vercel y el aviso legal sale completo.
+- **Paso a producción en curso**: PR de `claude/exciting-franklin-43k083` a `main` con todo lo de
+  las rondas 36 a 38 y lo del 22/11 (paquetes de precio, recursos de Higgsfield, plantillas de
+  concepto, criba y pulido). Incluye que `/ejemplos` se indexe (el sitemap ya lo anunciaba pero la
+  página decía `noindex`) y que la descripción por defecto deje de decir «Prototipo».
+- **Pendiente del usuario**: precios definitivos (79/99/149 € siguen provisionales en
+  `src/lib/sales/plans.ts`); decidir `SIGNUP_OPEN`.
+
+## Estado a 22/11/2026: calidad de las plantillas de concepto
+
+- **Rama**: `claude/exciting-franklin-43k083` (último commit con este trabajo: `0b351a2` más el de
+  esta documentación). Nada de esto está en producción (`main`); llevarlo allí es un PR que solo se
+  abre si lo pide el usuario.
+- **Vista previa de Vercel** (pide entrar con la cuenta de Vercel):
+  `https://invitaciones-eventos-nzaxz0tns-franmanuel95s-projects.vercel.app/i/familia-garcia?plantilla=<id>`.
+  Cada push a la rama crea otra; la última se busca con `list_deployments` del conector de Vercel
+  filtrando por la rama (equipo `team_GvAJNTVypF3BbTNlU3EQFP1V`).
+- **Por qué**: el usuario vio que las últimas tandas de concepto no estaban al nivel de las
+  primeras: mismo esqueleto, gesto de solo botón, dibujo plano, interior genérico y sin aplicar las
+  skills de diseño. Se acordó **dejar de añadir cantidad**, ocultar las flojas y pulir las mejores.
+- **Hecho**:
+  1. **Criba** (`e5a97e8`): 35 plantillas ocultas del muestrario de venta, de `/ejemplos` y de las
+     galerías del editor. Lista en `HIDDEN_CONCEPT_COVERS` (`src/lib/theme/cover.ts`, con
+     `isShownCover`) y fuera de `FEATURED_TEMPLATE_IDS` (`src/lib/theme/index.ts`). No se borran:
+     abren con `?plantilla=`/`?portada=` y en los eventos que las usen; el editor enseña la portada
+     oculta si es la del evento. A la vista: **96 plantillas y 97 portadas** (textos en
+     `src/app/page.tsx`, `src/app/ejemplos/page.tsx`, `src/lib/sales/plans.ts`; recuentos en
+     `tests/e2e/venta.spec.ts` y `tests/unit/theme.test.ts`). Para volver a enseñar una, se quita de
+     `HIDDEN_CONCEPT_COVERS`, se vuelve a poner en `FEATURED_TEMPLATE_IDS` y se ajustan esos números.
+  2. **Pulido con gesto de verdad** (`c2c1991`, `0b351a2`), detalle en `docs/DECISIONS.md`
+     («Pulido de las que se quedan»):
+     - **Persiana** (`concepts-new23.tsx`): se tira del cordón; abre lamas y luego sube.
+     - **Noria** (`concepts-new24.tsx`): se gira la rueda alrededor del eje; se asienta arriba sola.
+     - **Caleidoscopio** (`concepts-new26.tsx`): doce cuñas en espejo; tres giros de 120° y flor.
+     - **Buzón** (`concepts-new28.tsx`): la carta se arrastra a la ranura; sin la marca «Correos».
+     - **Paraguas** (`concepts-new17.tsx`): se empuja el corredor; gajos en cúpula.
+       Cada una con prueba E2E del gesto en `tests/e2e/conceptos.spec.ts` y sus imágenes de venta
+       rehechas (`public/venta/plantilla-<id>-portada.webp`, `portada-<id>.webp`).
+- **Comprobado**: unitarias (2184) bien; batería E2E completa 759 bien y 5 omitidas (con todo menos
+  el último retoque de Paraguas, cuyas pruebas se pasaron aparte).
+- **Siguiente (en este orden)**: las otras 20 de las 25 nuevas que quedan a la vista siguen
+  abriéndose solo con botón. Empezar por **Faro** (girar la linterna / barrer el haz), **Gramola**
+  (arrastrar la moneda a la ranura), **Cartas atadas** (tirar del lazo), **Farolillo** (soltarlo
+  hacia arriba) y **Vela** (soplar: arrastrar sobre la llama). Después: Caja de música (dar cuerda
+  girando), Rama prensada, Carné de baile, Cápsula, Pliego de sellos, Bola de discoteca, Cuaderno de
+  viaje, Semáforo, Cascanueces, Cesta de pícnic, Tetera, Campanas, Pajarera, Reloj de cuco y
+  Sombrero de mago. No añadir plantillas nuevas hasta terminar.
+- **Cómo se pule una** (el patrón de las cinco hechas):
+  1. Aplicar `frontend-design` antes de tocar: plan corto de paleta, gesto y dibujo; revisarlo.
+  2. Estado continuo (0 a 1 o grados) en vez de un booleano; `useRef` para el arrastre con
+     `setPointerCapture`, `touch-none` y `e.stopPropagation()` en `onPointerDown`/`onPointerMove`
+     (si no, el gesto abre la invitación). Un toque sin arrastrar hace lo mismo que el botón.
+  3. Al soltar: si pasa del umbral, `animate` hasta el final; si no, vuelve atrás.
+  4. Mantener el botón (mismo nombre, las pruebas lo usan), el atributo `data-<id>` con sus valores,
+     `h1#cover-title`, la fecha en `<time>` y `reduce` (sin animación).
+  5. Revisar con `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/capturas-gesto.mjs <id> <selector> recta|giro …` sobre
+     `npx next dev -p 3124` y mirar las tres capturas; añadir la prueba E2E del gesto; rehacer las
+     imágenes de venta con `node scripts/capturas-venta.mjs` (o solo las de esa plantilla).
+  6. `npm run check` y `npm run test:e2e` antes de subir; anotarlo en `docs/DECISIONS.md`.
+
+## Estado a 21/11/2026, tarde
+
+- **Producción**: `main` con el PR #8 (`acbbc9d`). En `claude/exciting-franklin-43k083`, sin llevar a
+  producción todavía (rondas 36 a 38 de `docs/DECISIONS.md`):
+  1. **Paquetes de precio** en la venta (Invitación 79 €, + álbum 99 €, Todo 149 €, provisionales)
+     y selector en el formulario (`src/lib/sales/plans.ts`). El paquete va al principio del mensaje.
+  2. **Recursos de Higgsfield montados** (ronda 37): 10 vídeos de apertura más (22), 6 forros
+     pintados, pétalos nuevos y luciérnagas, motivos de buganvilla, paniculata y eucalipto con su
+     lacre, 4 portadas compuestas (paniculata, toile, silvestres, selva) y 10 plantillas antiguas
+     renovadas y a la venta. El editor elige vídeo y motivo pintado viendo su imagen.
+  3. **Plantillas de concepto nuevas** (ronda 38): Instantánea, Abanico, Cerillas, Galleta de la
+     suerte, Casete, Mensaje en una botella, Crucigrama, Billete de tren, Receta de la abuela,
+     Entrada de concierto, Cartel de feria, Ficha de biblioteca, Llave de hotel, Partitura,
+     Brújula, Lacre (vídeo), Póker, Calendario de puertas, Horóscopo, Plano de metro, Etiqueta de
+     equipaje, Tarjeta de fidelidad, Diploma, Sobre de cromos, Caja de bombones, Teléfono de
+     disco, Radio antigua, Máquina de escribir, Puzle, Tarta nupcial, Entrada de cine, Globo
+     aerostático, Bola de nieve, Brindis, Cometa, Reloj de arena, Faro, Caja de música, Farolillo de papel, Barco de
+     papel, Rama prensada, Cartas atadas, Ramo de novia, Estuche de anillos, Carné de
+     baile, Cápsula del tiempo, Pliego de sellos, Bola de discoteca, Cuaderno de viaje, Piñata, Lluvia de arroz, Vela, Columpio, Semáforo,
+     Paraguas, Cascanueces, Hamaca, Cesta de pícnic, Molinillo de viento,
+     Candado del amor, Gramola, Huellas en la arena, Nevera, Tetera, Pompas de jabón, Herradura, Grulla de papel, Campanas, Hilo rojo, Pajarera, Persiana, Reloj de cuco,
+     Pizarra, Noria, Sombrero de mago, Postre flambeado, Acuario, Huerto, Telefonillo, Trenecito, Tarro de
+     luciérnagas, Caleidoscopio, Ramo de globos, Peonza, Castillo de arena, Cámara de carrete, Buzón,
+     Termómetro del amor, Tendedero, Máquina de chicles y Diana. Y la portada en movimiento Tarjeta a la luz con la
+     plantilla Luz de tarde. Ya son **131 plantillas y 132 portadas** (109 de concepto), pero solo se enseñan **96 y 97**: 35 de concepto flojas o repetidas se ocultaron del muestrario (`HIDDEN_CONCEPT_COVERS`, ver DECISIONS «Criba del muestrario») (con Seda y Cinta de seda). Componentes en
+     `src/features/invitation/cover/concepts-new*.tsx`; cada una con estilo, piel, kit, boda de
+     ejemplo y pruebas en `tests/e2e/conceptos.spec.ts`.
+     Antes de llevarlo a producción: `npm run check` y la batería E2E completa, PR a `main`.
+- **Red del entorno**: esta sesión usa el entorno «invitaciones-eventos», que permite la CDN de
+  Higgsfield (`d8j0ntlcm91z4.cloudfront.net`, `d2ol7oe51mr4n9.cloudfront.net`) y `api.open-meteo.com`.
+  Los recursos se bajan con `curl` desde `show_generations` → `rawUrl`.
+- **Sin usar de Higgsfield**: nada de lo generado. La segunda acuarela de olivo es la rama de la
+  portada Rama prensada (`public/acuarelas/olivo-herbario.webp`). Los lacres de
+  concha, sol, estrella y corazón ya son «lacres de verdad» en el editor y la cinta burdeos es la
+  portada en movimiento «Cinta de seda» (plantilla Seda).
+- **Registro de tandas de concepto**: el guion `register.py` del scratchpad de la sesión no está en
+  el repositorio; el patrón está en «Plantillas de concepto» (`docs/CONCEPTOS.md`). Ojo con los
+  reemplazos de texto sobre ficheros que Prettier ha reformateado: comprobad siempre con `assert`
+  que el ancla existe (así se perdieron seis entradas de la lista de `conceptos.spec.ts`).
+- **Ideas de conceptos pendientes**: ver «Ideas para la siguiente tanda» en `docs/CONCEPTOS.md`.
+
+## Estado a 19/11/2026
 
 - **Producción**: `main` en `2f8e3a4` (PR #6 fusionado). `invitaciones.efeleeventos.com` ya sirve
   producción (el usuario cambió el dominio en Vercel). En Vercel están puestas `SITE_URL` y los
@@ -221,7 +327,7 @@ Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Compl
   ejecución crea un evento «Prueba y Automática» que se queda (no se borra nada sin permiso).
 - **Solicitudes de la página de venta**: se leen en Supabase → Table Editor → `contact_requests`.
 - **Ideas que salieron y no se han hecho**: cobro con Stripe (el usuario aún no tiene cuenta),
-  recordatorios por correo (necesitan un proveedor), dominio propio, vídeo promocional para
+  recordatorios por correo (necesitan un proveedor), vídeo promocional para
   Instagram con Remotion (ver ronda 10), versión en inglés
   (descartada por ahora), playlist colaborativa, más escenas o aperturas.
 - **Revisión en iPhone real**: la hace el usuario y manda capturas; aquí solo hay Chromium.

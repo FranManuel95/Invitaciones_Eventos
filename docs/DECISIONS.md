@@ -1324,6 +1324,325 @@ estaba cambiando.
 - Los eventos con tiempo calculado antes (sin coordenadas) lo recalculan solos al abrir el editor.
 - Demo: `?prevision=1` enseña una previsión de ejemplo.
 
+## Ronda 36: tres paquetes en la página de venta (21/11/2026)
+
+- **Paquetes provisionales** (`src/lib/sales/plans.ts`, un solo sitio para cambiar nombres, precios
+  y qué incluye): «Invitación» 79 €, «Invitación + álbum» 99 € y «Todo incluido» (con el panel) 149 €.
+  Pago único por boda. Los textos de «desde» (descripción, cabecera, preguntas) salen de
+  `PRICE_FROM_EUR`. «Panel solo» y «álbum solo» no se ofrecen: el panel sin invitación no se
+  sostiene y el álbum suelto compite con apps gratuitas.
+- **El formulario pregunta «¿Qué os interesa?»** (los tres paquetes y «Aún no lo sé»). Pulsar «Pedir»
+  en una tarjeta deja elegido su paquete (evento `elegir-paquete`). La elección se guarda **sin
+  migración**: va al principio del mensaje («Paquete: Invitación + álbum.»), así que se lee en
+  `contact_requests` de Supabase. Si algún día se quiere filtrar, se añade una columna `plan`.
+- **Aún no se limita nada en la app**: todos los eventos siguen teniendo panel y álbum. Venderlo solo
+  (sin intervención) exigiría un paquete por evento y esconder lo no contratado, junto con Stripe.
+
+## Ronda 37: los recursos de Higgsfield que faltaban, montados (21/11/2026)
+
+La tanda generada del 15 al 18/11 estaba en la cuenta de Higgsfield sin descargar (el proxy no
+dejaba llegar a su CDN; ahora el entorno «invitaciones-eventos» permite `d8j0ntlcm91z4.cloudfront.net`
+y `d2ol7oe51mr4n9.cloudfront.net`).
+
+- **Diez vídeos de apertura más** (`FILM_IDS`, 22 en total), revisados toma a toma con sus tiempos
+  de vibración y destello en `TIMING`: caja azul noche y caja rosa, díptico azul y burdeos, sobre
+  azul noche a pantalla completa, sobres cenitales con ramita de olivo (azul, rosa, salvia), kraft
+  con lazo salvia y salvia junto a la ventana. **Descartado** el sobre salvia de frente: al abrirse
+  aparece un lacre casi entero en la solapa mientras el roto sigue abajo (lacre duplicado).
+- **El editor elige el vídeo viendo su fotograma**, en tres familias (sobres, cajas, dípticos),
+  con la misma galería que plantillas y portadas.
+- **Seis forros pintados** (`public/forros/`): hojas de olivo, flores silvestres, toile azul,
+  constelaciones, selva y raya diplomática. Se ven en las aperturas dibujadas (mesa, pantalla…).
+- **Efectos de portada**: pétalos nuevos (pequeños y nítidos; sustituyen a los grandes y borrosos)
+  y luciérnagas (puntos de luz, sin insectos).
+- **Tres motivos de acuarela más** con su lacre de verdad: buganvilla (corazón rosa), paniculata
+  (almendro en oro) y eucalipto (hoja salvia). Recortados del fondo blanco por «color a alfa»; la
+  paniculata, por silueta, para que el blanco de las flores quede opaco.
+- **El motivo pintado se elige en el editor** (Estilo → Portada), salvo en las plantillas de
+  concepto. Con un motivo y la foto de portada, la cabecera interior sigue con las fotos: la
+  pintura solo sustituye a las fotos con portadas pintadas o de concepto.
+- **Cuatro portadas pintadas compuestas** con esos recursos: paniculata (ramas sobre salvia
+  pálido), toile, flores silvestres y selva (papel pintado alrededor de una tarjeta lisa que llega
+  hasta debajo de «Desliza o toca para abrir»; los lados se recortan en el móvil).
+- **Diez plantillas antiguas renovadas y de nuevo a la venta** (35 en total): Jardín, Medianoche,
+  Rosa empolvado, Costa, Selva (antes Esmeralda), Gala, Herbario, Luciérnagas, Acuarela y Atelier,
+  cada una con un vídeo nuevo, su forro y, varias, su motivo. Buganvilla y Eucalipto ganan su motivo.
+- **Prueba de recursos** (`tests/unit/recursos.test.ts`): cada vídeo, forro, motivo, portada y
+  efecto tiene sus archivos.
+
+Sin usar todavía: el lacre que se estampa, la cinta burdeos y la tarjeta con luz (vídeos cortos
+pensados para la venta o Instagram), los lacres de concha, sol y estrella y la segunda acuarela de
+olivo.
+
+## Ronda 38: tres plantillas de concepto nuevas (21/11/2026)
+
+- **Instantánea**: una foto instantánea sujeta con cinta; sale sin revelar y se revela frotándola
+  con el dedo (o con «Revelar la foto»). La foto es la de portada de la pareja; el margen blanco
+  lleva los nombres y la fecha «a rotulador» (Great Vibes) y una nota adhesiva con la ceremonia
+  (primer acto del programa). Dentro, cada sección es «Foto n», y el cierre, «Continuará en el
+  álbum». Boda de ejemplo: Carla y Hugo, Cadaqués.
+- **Abanico**: un abanico de encaje rojo dibujado en SVG (varillas, país, clavillo y borla) que se
+  despliega deslizando el dedo (o con «Desplegar el abanico»); en el país van los nombres y la fecha
+  con el lugar, siguiendo la curva. Dentro, cada sección es una «Copla» con un abanico abierto.
+  Boda de ejemplo: Inma y Curro, Sevilla.
+- **Cerillas**: una caja de fósforos con vuestra marca («Fósforos de seguridad», «Dos almas · Lote
+  ddmmaa», «Fábrica de <ciudad>»). Se empuja el cajón con el dedo (o «Sacar una cerilla») y una
+  cerilla se enciende (llama en CSS, quieta con movimiento reducido). Debajo, a qué hora «se
+  enciende» la fiesta. Dentro, «Cerilla n.º n» y el raspador en la cabecera. Boda de ejemplo:
+  Marta y Quique, Logroño.
+- Cada una con su estilo de color (Revelado, Sevillana, Fósforo), su kit de carta y pase, su piel
+  interior, su boda de ejemplo y sus pruebas (portada accesible, gesto y botón alternativo).
+- **Segunda tanda, el mismo día**: **Galleta de la suerte** (se separan las dos mitades con el dedo
+  y sale la fortuna: fecha, lugar y «números de la suerte» dd · mm · aa; Inés y Bruno, El Saler),
+  **Casete** (una cinta con la etiqueta escrita a mano que se rebobina girando las bobinas; la
+  lista de canciones es el programa del día; Alba y Darío, Gijón) y **Mensaje en una botella**
+  (se tira del corcho hacia arriba y sale la carta desenrollada; una etiqueta en el cuello deja
+  ver nombres y fecha desde el principio; Noa y Leo, Zahara de los Atunes). Estilos Fortuna, Cinta
+  y Marea.
+- **Tercera tanda**: **Crucigrama** (los nombres se cruzan por la primera letra común, en
+  mayúsculas y sin tildes; se tocan las casillas o «Resolver»; la fecha y el lugar son las
+  pistas; la lógica está en `src/lib/crossword.ts` con sus pruebas; Sara e Iván, Salamanca),
+  **Billete de tren** (cartón verde con origen «Vuestra casa», destino la ciudad, salida a la hora
+  de la ceremonia; cada toque pica un agujero donde se toca, hasta tres; Paula y Gael, Canfranc) y
+  **Receta de la abuela** (ficha de cocina con renglones y margen rojo; los ingredientes son la
+  pareja, el pueblo, el día y el baile, y se tachan; Elsa y Mateo, Tolosa). Estilos Pasatiempo,
+  Andén y Recetario.
+- **Cuarta tanda**: **Entrada de concierto** (la gira «Sí, quiero»: puertas a la hora de la
+  ceremonia y el escenario de la fiesta; se escanea el código de barras y pasa a «Válida»; Vega y
+  Marcos, Benicàssim; portada oscura), **Cartel de feria** (farolillos de colores que se
+  encienden al tocarlos y el programa en el cartel; Macarena y Rafa, Jerez de la Frontera) y
+  **Ficha de biblioteca** («Historia de…», la tabla de préstamos de la pareja y la boda, que se
+  sella con su fecha al tocar la ficha; Clara y Martín, Alcalá de Henares, el Día del Libro).
+  Estilos Directo, Verbena y Préstamo.
+- **Quinta tanda**: **Llave de hotel** (llave de latón que gira un cuarto de vuelta en la cerradura
+  con el dedo; la placa granate lleva «Habitación ddmm», los nombres, la entrada y «Salida:
+  nunca»; Julia y Andrés, Donostia), **Partitura** («Marcha nupcial de…» en un pentagrama; cada
+  nota suena al tocarla y el botón toca la melodía entera; la letra son los nombres; Nerea y Pol,
+  Barcelona) y **Brújula** (la aguja se gira con el dedo o busca sola el rumbo; bajo el norte, la
+  ciudad y, si el tiempo se calculó, sus coordenadas; Lara y Diego, Fisterra). Estilos Latón,
+  Pentagrama y Bitácora.
+- **Los dos vídeos de Higgsfield que quedaban, montados**: el sello que se estampa en la cera es
+  el concepto **Lacre** (el vídeo en un marco; al tocar la cera o «Estampar el sello» se reproduce
+  con su sonido, que respeta el silencio; al acabar quedan las iniciales; con movimiento reducido,
+  el último fotograma; Aurora y Gonzalo, Segovia), y la tarjeta entre paniculata con luz de tarde
+  es la portada pintada en movimiento **Tarjeta a la luz** (bucle sin salto, `MOVING_PAINTED_COVERS`
+  en `cover.ts`; abajo, un degradado del color del papel para que se lea «Desliza o toca para
+  abrir») y la plantilla **Luz de tarde** (con el sobre salvia de ramita y el motivo de
+  paniculata). La cinta burdeos no se usa: no aporta a ninguna plantilla.
+- **Sexta tanda**: **Póker** (tapete verde; se destapan las cinco cartas y sale escalera de
+  color de corazones: la J y la Q llevan las iniciales y el As, el día; Mireia y Joel, Peralada;
+  portada oscura), **Calendario de puertas** (la cuenta atrás del mes de la boda con las puertas
+  barajadas con semilla; se abre la del día; Laura e Íñigo, Ezcaray, en diciembre) y
+  **Horóscopo** (la columna del periódico con el signo del día de la boda, calculado en hora
+  peninsular en `src/lib/zodiac.ts`; amor, salud, dinero y número de la suerte, que se leen al
+  tocar; Candela y Rubén, Cuenca). Estilos Tapete, Cuenta atrás y Astros.
+- **Séptima tanda**: **Plano de metro** (una línea con la inicial y el nombre de la pareja; las
+  paradas son «Vuestra casa» y los actos del programa, y el tren las recorre hasta la fiesta;
+  Ainhoa y Raúl, Bilbao), **Etiqueta de equipaje** (pasajeros, destino y «Amor. Frágil»; al
+  darle la vuelta, la fecha grande y la hora de embarque; Berta y Nico, Mahón) y **Tarjeta de
+  fidelidad** (nueve sellos de café y el décimo, «Boda», lo pone el invitado; Gema y Álex,
+  Oviedo). Estilos Suburbano, Maleta y Cafetería.
+- **Octava tanda**: **Diploma** (un pergamino enrollado entre dos rodillos con lazo; se
+  desenrolla tirando hacia abajo y dice «Licenciados en quererse, con matrícula de honor»; Marina
+  y Adrián, Santiago de Compostela), **Sobre de cromos** (se rasga la tira de arriba y salen en
+  abanico los cromos de la pareja y el de la ciudad con la fecha; Cris y Dani, Zaragoza) y **Caja
+  de bombones** (seis bombones; al tocar cada uno, la guía de la caja dice su «relleno»: fecha,
+  lugar, hora, fiesta…; Olga y Sergi, Vic). Estilos Academia, Colección y Chocolate.
+- **Novena tanda**: **Teléfono de disco** (se marca la fecha ddmmaa girando el disco: cada
+  número da su vuelta y vuelve; Pilar y Héctor, Teruel), **Radio antigua** (se mueve la aguja
+  del dial hasta la emisora de la boda, una frecuencia que sale de la fecha; sintonizada, «En
+  antena: la boda…»; Silvia y Javier, Soria) y **Máquina de escribir** (una carta en el rodillo:
+  «Por la presente os comunicamos que se casan…» y los nombres se teclean; el título completo
+  está siempre para lectores de pantalla; Carmen y Lluís, Tarragona). Estilos Baquelita, Onda
+  media y Mecanógrafo.
+- **Décima tanda**: **Puzle** (la foto de portada en nueve piezas giradas; se tocan hasta que
+  encajan y el tablero pierde las juntas; Ane y Tomás, Vitoria-Gasteiz), **Tarta nupcial** (tres
+  pisos; al cortar la porción se leen los «pisos»: fecha, lugar y ceremonia; Rosa y Julián,
+  Astorga) y **Entrada de cine** (el estreno de «Felices para siempre» con sesión, sala y fila, y
+  la matriz que se arranca al tocar; Amaia y Lucas, Almería; portada oscura). Estilos
+  Rompecabezas, Pastelería y Butaca. El botón de los cromos pasa a «Rasgar el sobre», para no
+  llamarse igual que el del sobre de la invitación.
+- **Undécima tanda**: **Globo aerostático** (cielo de amanecer; al soltar el lastre el globo sube
+  con la fecha en la cesta; Eva y Marco, Piedrahíta), **Bola de nieve** (al agitarla nieva y, al
+  posarse, la fecha aparece en la puerta de la casita; la fecha está también siempre bajo la base;
+  Irene y Pau, Jaca, en enero) y **Brindis** (dos copas de cava con los nombres que se inclinan y
+  chocan; Lidia y Óscar, Sant Sadurní d'Anoia, en Nochevieja; portada oscura). Estilos Aeróstato,
+  Cristal y Burbuja.
+- **Duodécima tanda**: **Cometa** (playa con viento; al tirar del hilo la cometa sube con los
+  nombres en los lazos de la cola; Ariadna y Ciro, Tarifa), **Reloj de arena** (al darle la vuelta
+  la arena cae durante tres segundos y aparece «¡Se acabó la espera!»; Miriam y Saúl, Ávila) y
+  **Faro** (noche en la costa; al encenderlo, el haz barre a los dos lados de la linterna y
+  aparece el rumbo a la ciudad; Estela y Unai, Comillas; portada oscura). Estilos Brisa, Clepsidra
+  y Farero. Con movimiento reducido, la cometa sube y la arena cae sin animación, y el haz no gira.
+- Ya son 73 plantillas (21 de papel y acuarela, 52 de objetos) y 74 portadas.
+- **Lacres de verdad en el editor**: los lacres fotografiados de Higgsfield que quedaban sin usar
+  (concha de plata, sol de terracota, estrella azul marino y corazón rosa) son cuatro grabados más
+  en «Grabado del lacre» (`PHOTO_SEAL_MARKS` en `src/lib/theme/envelope.ts`). Se recortan sin la
+  sombra (envolvente de los bordes nítidos; el rosa, por su tono) en `public/lacres/<id>.webp`.
+  Traen su cera y su forma, así que no usan las elegidas; en el sobre 3D, que pinta el lacre en un
+  lienzo, se dibuja el grabado más parecido (`drawnSealMark`). Cometa lleva la concha y Faro la
+  estrella azul marino.
+- **Decimotercera tanda**: **Caja de música** (tres vueltas de cuerda; se abre la tapa con espejo,
+  gira la bailarina y suena una nana; Celia y Bosco, Úbeda; lleva el corazón rosa), **Farolillo
+  de papel** (cielo violeta con otros farolillos; al encender la mecha sube con los nombres; Lorena
+  e Iñaki, Albarracín; portada oscura; lleva el sol de terracota) y **Barco de papel** (se suelta
+  en la ría y navega hasta el muelle con el nombre del lugar; Maite y Fermín, Combarro; lleva la
+  concha). Estilos Bailarina, Deseo y Papiroflexia. Ya son 76 plantillas (55 de objetos) y 77
+  portadas.
+- **Cinta de seda** (portada pintada en movimiento, la segunda tras Tarjeta a la luz): el vídeo de
+  la cinta burdeos sobre lino que quedaba sin usar, montado de ida y vuelta (`cinta.mp4/webm`, 12 s,
+  sin salto) y algo aclarado para que los nombres se lean. Con ella, la plantilla **Seda** (de papel,
+  no de objeto): estilo Lino, sobre burdeos en vídeo y lacre burdeos. Los textos de la venta pasan
+  a «Setenta y siete plantillas» y «Setenta y ocho portadas».
+- **Decimocuarta tanda**: **Rama prensada** (cuaderno de herbario de tela verde; al pasar la tapa,
+  la segunda acuarela de olivo de Higgsfield, la última sin usar, con su etiqueta de especie, fecha y
+  lugar; Noelia y Arturo, Baena; se llama así porque ya existía la portada Herbario), **Cartas
+  atadas** (un fajo con cinta burdeos; al tirar del lazo, las tres cartas caen escalonadas: la
+  fecha, la hora y el lugar de la ceremonia, y «¿Vienes?»; Ruth y Gabriel, Sigüenza) y **Ramo de
+  novia** (se lanza, da una vuelta en el aire y cae en tus manos; Patricia y Simón, Sóller; lleva
+  el corazón rosa). Estilos Herbolario, Correspondencia y Azahar. Ya son 80 plantillas (22 de papel
+  y acuarela, 58 de objetos) y 81 portadas; la venta dice «Ochenta plantillas» y «Ochenta y una
+  portadas».
+- **Decimoquinta tanda**: **Estuche de anillos** (terciopelo granate; al abrirlo, dos anillos de oro
+  y oro blanco y lo grabado por dentro: las iniciales y la fecha; Alicia y Ramiro, Chinchilla de
+  Montearagón; portada oscura), **Carné de baile** (la tarjetita con cordón: vals con uno de los
+  novios, pasodoble con el otro, y la rumba libre, donde se apunta el invitado por su nombre; Mar e
+  Ismael, Burgos) y **Cápsula del tiempo** (una lata «No abrir hasta» el año de la boda que sube de
+  la tierra; Elisa y Jacobo, Ronda). Estilos Estuche, Salón y Hojalata. Ya son 83 plantillas (61 de
+  objetos) y 84 portadas.
+- **Decimosexta tanda**: **Pliego de sellos** (cuatro sellos con las iniciales; al arrancar uno,
+  sale con el matasellos de la ciudad y la fecha; Nora y Fidel, Ourense), **Bola de discoteca**
+  (sala a oscuras; al encender la bola gira y aparecen los reflejos; con movimiento reducido, los
+  reflejos quietos; Valentina y Joaquín, Benidorm; portada oscura) y **Cuaderno de viaje**
+  (billetes y mapas pegados a la izquierda; a la derecha, cuatro páginas: la historia, el destino,
+  la fecha y «Te esperamos»; Ángela y Hernán, Cádiz). Estilos Filatelia, Discoteca y Diario de
+  viaje. Ya son 86 plantillas (64 de objetos) y 87 portadas.
+- **Batería E2E completa** con todo hasta Ramo de novia: 549 pruebas bien y 5 omitidas.
+- **Decimoséptima tanda**: **Piñata** (estrella de papel; tres golpes y se parte en dos con una
+  lluvia de caramelos; Jimena y Mauro, Mojácar), **Lluvia de arroz** (el cucurucho de la salida se
+  vuelca y llueve arroz sobre la pantalla; con movimiento reducido, sin lluvia; Raquel y Eloy,
+  Laguardia) y **Vela** (penumbra cálida; al soplarla, la llama se apaga, sube el humo y queda la
+  fecha; Sonia y Tristán, Cangas de Onís; portada oscura). Estilos Confeti, Arroz y Candela. Ya son
+  89 plantillas (67 de objetos) y 90 portadas; la venta dice «Ochenta y nueve plantillas» y
+  «Noventa portadas».
+- **Decimoctava tanda**: **Columpio** (cuelga de una rama con los nombres en la tabla; al empujarlo
+  va y viene; con movimiento reducido, se queda inclinado; Leonor y Teodoro, Hervás), **Semáforo**
+  (rojo «Guarda la fecha», ámbar «Confirma que vienes», verde «¡A la fiesta!»; Irati y Mikel,
+  Pamplona; portada oscura) y **Paraguas** (llueve sobre la pantalla hasta que se abre el paraguas
+  rojo y sale el sol; Carolina y Damián, Lugo). Estilos Arboleda, Cruce y Aguacero. Ya son 92
+  plantillas (70 de objetos) y 93 portadas.
+- **Batería E2E completa** con todo hasta Vela: 585 pruebas bien y 5 omitidas.
+- **Decimonovena tanda**: **Cascanueces** (escaparate de invierno; el soldadito baja la mandíbula,
+  la nuez se parte y dentro viene «¡Sí!» con la fecha; Adela y Gil, Benasque; portada oscura),
+  **Hamaca** (atardecer entre dos palmeras; la hamaca con los nombres se mece al tocarla; Begoña y
+  Ulises, Nerja) y **Cesta de pícnic** (mantel de cuadros; se levanta la tapa de mimbre y dentro
+  están los platos del menú de la boda; Mónica y Aitor, Llanes). Estilos Invernal, Palmeral y
+  Pradera. Ya son 95 plantillas (73 de objetos) y 96 portadas.
+- **Batería E2E completa** con todo hasta Paraguas: 597 pruebas bien y 5 omitidas.
+- **Vigésima tanda**: **Molinillo de viento** (los cuatro colores; al soplarlo gira; con movimiento
+  reducido, se queda girado; Celeste y Lisandro, Consuegra), **Candado del amor** (barandilla de
+  puente; al cerrarlo, la llave cae al río; Marisa y Germán, Castro Urdiales) y **Gramola** (arco
+  de neón y disco; al echar una moneda se enciende y suena «El primer baile»; la gramola no sabe las
+  canciones de la pareja, así que lleva tres huecos con nombre; Rebeca y Nacho, Peñíscola; portada
+  oscura). Estilos Molino, Puente y Rocola. Ya son 98 plantillas (76 de objetos) y 99 portadas.
+- **Batería E2E completa** con todo hasta Cesta de pícnic: 603 pruebas bien y 5 omitidas.
+- **Vigesimoprimera tanda**: **Huellas en la arena** (dos caminos de huellas que suben juntos y la
+  fecha, escrita en la orilla, se aclara al llegar; Ariana y Enzo, Ciudadela), **Nevera** (nevera
+  retro con la nota de la compra; dentro, la tarta de dos pisos con la fecha; Natalia y Lucio,
+  Zarautz) y **Tetera** (porcelana con flores; al servir, los posos dicen «boda»; Esther y Pelayo,
+  Ribadeo). Estilos Arenal, Frigorífico y Porcelana. Ya son 101 plantillas (79 de objetos) y 102
+  portadas; la venta dice «Ciento una plantillas» y «Ciento dos portadas».
+- **Cobertura recuperada**: Cascanueces, Hamaca, Cesta de pícnic, Molinillo, Candado y Gramola no
+  estaban en la lista de la prueba de accesibilidad de `conceptos.spec.ts` (el reemplazo no
+  encontró la línea, que Prettier había partido). Ya están, y la prueba destapó un contraste
+  insuficiente en el botón del Molinillo, corregido.
+- **Batería E2E completa** con todo hasta Gramola (sin la accesibilidad de esas seis): 609 bien.
+- **Batería E2E completa** con todo, hasta Tetera: 633 pruebas bien y 5 omitidas.
+- **Vigesimosegunda tanda**: **Pompas de jabón** (se sopla por el aro y salen tres pompas: la
+  fecha, el lugar y «¡Sí, quiero!»; Abigail y Fausto, Pals), **Herradura** (se cuelga sobre la
+  puerta con las puntas hacia arriba y llueven tréboles; Yolanda y Ángel, Sanlúcar de Barrameda) y
+  **Grulla de papel** (un papel rojo que se dobla en tres pliegues hasta la grulla de los mil
+  deseos; Miren y Rómulo, Aínsa). Estilos Burbujas, Establo y Origami. Ya son 104 plantillas (82 de
+  objetos) y 105 portadas; la venta dice «Ciento cuatro plantillas» y «Ciento cinco portadas».
+- **Vigesimotercera tanda**: **Campanas** (espadaña con dos campanas con los nombres; al tirar de la
+  cuerda repican; Iris y Matías, Trujillo), **Hilo rojo** (dos meñiques y el hilo del destino que se
+  dibuja de uno a otro; Greta y Eneko, Olite) y **Pajarera** (jaula dorada; se abre la puerta y
+  salen dos pájaros juntos; Alma y Jaime, Sos del Rey Católico). Estilos Espadaña, Destino y
+  Aviario. Se descartan los naipes y la bola de cristal por parecerse a Póker, Tarot y Horóscopo. Ya
+  son 107 plantillas (85 de objetos) y 108 portadas.
+- **Batería E2E completa** con todo hasta Grulla de papel: 645 pruebas bien y 5 omitidas.
+- **Vigesimocuarta tanda**: **Persiana** (al subirla amanece sobre el lugar de la boda; Lorea y
+  Rafael, Frigiliana, boda de mañana), **Reloj de cuco** (casita de madera con la esfera en la hora
+  de la ceremonia; al tirar de la pesa sale el cuco; Sabela y Ezequiel, Cazorla) y **Pizarra** (se
+  escribe con tiza la fecha, el lugar y «Deberes: venir y bailar»; Victoria y Telmo, Morella;
+  portada oscura; su id es `tiza` porque ya hay un estilo `pizarra`). Estilos Alba, Relojero y
+  Aula. Ya son 110 plantillas (88 de objetos) y 111 portadas.
+- **Batería E2E completa** con todo hasta Pajarera: 657 pruebas bien y 5 omitidas.
+- **Vigesimoquinta tanda**: **Noria** (atardecer de feria; la noria da vuelta y media hasta dejar
+  arriba la cabina rosa; Selene y Bernardo, Cambrils; portada oscura), **Sombrero de mago** (un
+  toque de varita y sale el conejo con la fecha; Oriana y Octavio, Haro; portada oscura) y **Postre
+  flambeado** (la crêpe se flambea y, al apagarse la llama, empieza la fiesta; Noemí y Elías,
+  Puebla de Sanabria; portada oscura). Estilos Tiovivo, Ilusionista y Sobremesa. Ya son 113
+  plantillas (91 de objetos) y 114 portadas.
+- **Batería E2E completa** con todo hasta Pizarra: 669 pruebas bien y 5 omitidas.
+- **Vigesimosexta tanda**: **Acuario** (pecera con dos peces con los nombres; al echar comida suben
+  juntos; Diana y Gorka, Mazarrón), **Huerto** (se riega y brotan tres plantas con las iniciales y
+  un corazón; Ainara y Mario, Tudela) y **Telefonillo** (panel de latón con los pisos del portal; se
+  llama al 1.º B, que es el de los novios, y contestan; Valle y Teo, Lleida; su id es `portero`).
+  Estilos Pecera, Hortelano y Portal. Ya son 116 plantillas (94 de objetos) y 117 portadas.
+- **Batería E2E completa** con todo hasta Postre flambeado: 681 pruebas bien y 5 omitidas.
+- **Vigesimoséptima tanda**: **Trenecito** (circuito elíptico con la estación en el centro; la
+  locomotora y el vagón llevan los nombres y dan la vuelta entera; Alexia y Iago, Medina del Campo),
+  **Tarro de luciérnagas** (noche de verano; se abre el tarro y las luces se dispersan por la
+  pantalla; Elba y Félix, Pedraza; portada oscura) y **Caleidoscopio** (tres giros reordenan los
+  cristales hasta formar una flor; Mía y Nil, Puigcerdà; portada oscura). Estilos Maqueta, Estival
+  y Prisma. Ya son 119 plantillas (97 de objetos) y 120 portadas.
+- **Batería E2E completa** con todo hasta Telefonillo: 693 pruebas bien y 5 omitidas.
+- **Vigesimoctava tanda**: **Ramo de globos** (se suelta el rojo y sube con el «¡Sí!» atado al
+  cordel; Daniela y Rober, Torrelavega), **Peonza** (se lanza, baila y cae del lado bueno; Martina
+  y Pepe, Salobreña) y **Castillo de arena** (tres cubos levantan las torres y aparece la bandera
+  con las iniciales; Amparo y Julen, Isla Cristina). Estilos Algarabía, Trompo y Arenisca. Ya son
+  122 plantillas (100 de objetos) y 123 portadas.
+- **Batería E2E completa** con todo hasta Caleidoscopio: 705 pruebas bien y 5 omitidas.
+- **Vigesimonovena tanda**: **Cámara de carrete** (se dispara, salta el flash y sale la tira de
+  negativo con los nombres y la fecha; Rosana y Hernando, Palencia), **Buzón** (buzón rojo de
+  columna; la carta entra por la ranura y vuelve como «Respuesta: ¡Sí, quiero!»; Ximena y Benito,
+  Tarazona) y **Termómetro del amor** (bulbo de corazón; se frota y sube de «Tibio» a «¡Boda!»;
+  Tania y Andoni, Guadalupe, la víspera de San Valentín). Estilos Analógica, Correos y Fiebre. Ya
+  son 125 plantillas (103 de objetos) y 126 portadas.
+- **Batería E2E completa** con todo hasta Castillo de arena: 717 pruebas bien y 5 omitidas.
+- **Trigésima tanda**: **Tendedero** (tres fotos con pinzas: cuándo, dónde y a qué hora; se
+  descuelgan una a una; Yaiza y Fabián, Betanzos), **Máquina de chicles** (se gira la manivela y
+  sale la bola del «¡Sí!»; Gloria y Quino, Calatayud) y **Diana** (el dardo vuela y se clava en el
+  centro; Paloma y Toni, Antequera; portada oscura; su id es `dardos`). Estilos Colada, Golosina y
+  Taberna. Ya son 128 plantillas (106 de objetos) y 129 portadas.
+- **Batería E2E completa** con todo hasta Termómetro del amor: 729 pruebas bien y 5 omitidas.
+- **Trigesimoprimera tanda** (la última de cantidad): **Linterna** (habitación a oscuras; al
+  encenderla, el haz descubre «¡Sí, quiero!» en la pared; Sandra y Víctor, Ponferrada; portada
+  oscura), **Caja fuerte** (tres giros de rueda: la combinación es la fecha y dentro está la
+  invitación; Judith y Jon, Mérida; portada oscura; su id es `cajafuerte`) y **Patines** (tres
+  impulsos hasta la pista; Olaya y Gerardo, Avilés). Estilos Sótano, Acero y Pista. Ya son 131
+  plantillas (109 de objetos) y 132 portadas.
+- **Batería E2E completa** con todo hasta Diana: 741 pruebas bien y 5 omitidas.
+- **Criba del muestrario** (después de la trigesimoprimera tanda): las últimas plantillas de
+  concepto no están al nivel de las primeras (mismo esqueleto, gesto de solo botón, dibujo plano,
+  interior genérico) y algunas se repiten (globo y globos, llave, candado y caja fuerte, tren y
+  trenecito). Se ocultan 35 del muestrario de venta, de `/ejemplos` y de las galerías del editor
+  con `FEATURED_TEMPLATE_IDS` y `HIDDEN_CONCEPT_COVERS` (`isShownCover`). No se borran: siguen
+  abriéndose con `?plantilla=`/`?portada=` y en los eventos que ya las usan, y el editor enseña la
+  portada oculta si es la que tiene el evento. Quedan 96 plantillas y 97 portadas a la vista.
+- **Pulido de las que se quedan (primera pasada)**: cuatro de las 25 nuevas que siguen a la vista
+  ganan un gesto de verdad con el dedo (el botón sigue ahí para quien no pueda arrastrar) y un
+  dibujo con más oficio. **Persiana**: se tira del cordón; el primer tramo abre las lamas y deja
+  pasar rayas de luz, luego sube, el sol asoma sobre los tejados y la luz entra en la habitación;
+  si se suelta pronto, vuelve a caer. **Noria**: se gira la rueda con el dedo alrededor del eje,
+  las bombillas se encienden según se acerca la cabina rosa arriba y, cerca, se asienta sola;
+  antes la cabina empezaba tapada por la base, ahora son patas detrás de la rueda. **Caleidoscopio**:
+  doce cuñas en espejo cuyos cristales se mueven con cada grado de giro del aro de latón y, en el
+  tercer giro, se juntan en una flor. **Buzón**: la carta se arrastra hasta la ranura, se cuela y la
+  respuesta asoma por la misma ranura; el rótulo «Correos» (marca real) pasa a «Cartas» con una
+  trompa dibujada a mano. **Paraguas**: se empuja el corredor por el mástil y los gajos, rojos y crudos, se abren en cúpula con sus varillas y tirantes; abajo, un charco con ondas que deja de tenerlas al salir el sol. Pruebas E2E nuevas para cada gesto.
+
 ## Pendiente para próximas fases
 
 1. Modelo de negocio y pagos (venta a parejas o servicio de organización).

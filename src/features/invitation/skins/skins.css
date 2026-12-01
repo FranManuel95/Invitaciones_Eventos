@@ -19,6 +19,21 @@
   --motif-seal: url("/acuarelas/olivo-lacre.webp");
   --motif-ratio: 1.071;
 }
+[data-motif="buganvilla"] {
+  --motif-art: url("/acuarelas/buganvilla.webp");
+  --motif-seal: url("/acuarelas/buganvilla-lacre.webp");
+  --motif-ratio: 0.941;
+}
+[data-motif="paniculata"] {
+  --motif-art: url("/acuarelas/paniculata.webp");
+  --motif-seal: url("/acuarelas/paniculata-lacre.webp");
+  --motif-ratio: 0.706;
+}
+[data-motif="eucalipto"] {
+  --motif-art: url("/acuarelas/eucalipto.webp");
+  --motif-seal: url("/acuarelas/eucalipto-lacre.webp");
+  --motif-ratio: 0.635;
+}
 /* Cada sección se anuncia con su ramita en lugar de la raya dorada. */
 [data-motif-kind="acuarela"] .motif-sprig {
   display: block;
@@ -474,6 +489,31 @@
 .seed-bloom.is-sown {
   opacity: 1;
   transform: scale(1) rotate(0deg);
+}
+
+/* La llama de la cerilla (portada Cerillas): núcleo claro, borde naranja y un leve temblor. */
+.match-flame {
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse at 50% 72%, #fff6c9 0 18%, transparent 30%),
+    radial-gradient(ellipse at 50% 64%, #ffd25a 0 34%, transparent 52%),
+    radial-gradient(ellipse at 50% 58%, #ff8a2a 0 48%, transparent 70%);
+  filter: drop-shadow(0 0 10px rgb(255 160 60 / 0.75));
+  transform-origin: 50% 90%;
+}
+.match-flame.is-alive {
+  animation: match-flicker 0.9s ease-in-out infinite alternate;
+}
+@keyframes match-flicker {
+  0% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.92, 1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.04, 0.95) rotate(-1deg);
+  }
 }
 
 /* Lo accesorio de una portada se retira en pantallas bajas (iPhone SE, o Safari con sus
@@ -1026,6 +1066,4340 @@
 [data-motif="semillas"] .motif-closing::before {
   content: "Germina en buena compañía";
 }
+/* Instantánea: cada sección es una foto del álbum, con su número escrito a mano. */
+[data-motif="instantanea"] {
+  counter-reset: foto;
+}
+[data-motif="instantanea"] .motif-hero {
+  background: linear-gradient(180deg, var(--scene-2) 0 5.5rem, var(--color-paper) 5.5rem);
+}
+[data-motif="instantanea"] section[id] {
+  counter-increment: foto;
+}
+[data-motif="instantanea"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font:
+    400 1.5rem / 1 var(--font-great-vibes),
+    cursive;
+}
+[data-motif="instantanea"] .motif-sprig::before {
+  content: "";
+  width: 1.6rem;
+  height: 1.9rem;
+  background:
+    linear-gradient(var(--color-sand), var(--color-taupe)) 0.2rem 0.2rem / 1.2rem 1.2rem no-repeat,
+    #fff;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.18);
+  transform: rotate(-6deg);
+}
+[data-motif="instantanea"] .motif-sprig::after {
+  content: "Foto " counter(foto);
+}
+[data-motif="instantanea"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font:
+    400 2rem / 1 var(--font-great-vibes),
+    cursive;
+}
+[data-motif="instantanea"] .motif-closing::before {
+  content: "Continuará en el álbum";
+}
+
+/* Abanico: un abanico abierto anuncia cada sección y el fondo lleva encaje. */
+[data-motif="abanico"] {
+  counter-reset: copla;
+}
+[data-motif="abanico"] .motif-hero {
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in oklab, var(--color-gold) 14%, transparent) 0 1.5px,
+        transparent 2px
+      )
+      0 0 / 14px 14px,
+    var(--color-paper);
+}
+[data-motif="abanico"] section[id] {
+  counter-increment: copla;
+}
+[data-motif="abanico"] .motif-sprig {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold);
+  font: italic 400 1.0625rem / 1 var(--font-display);
+}
+[data-motif="abanico"] .motif-sprig::before {
+  content: "";
+  width: 2.8rem;
+  height: 1.4rem;
+  border-radius: 2.8rem 2.8rem 0 0;
+  background: repeating-conic-gradient(
+    from -90deg at 50% 100%,
+    var(--color-gold) 0 9deg,
+    color-mix(in oklab, var(--color-gold) 65%, white) 9deg 18deg
+  );
+}
+[data-motif="abanico"] .motif-sprig::after {
+  content: "Copla " counter(copla);
+}
+[data-motif="abanico"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="abanico"] .motif-closing::before {
+  content: "Con mucho arte";
+}
+
+/* Cerillas: el raspador arriba y una cerilla numerada en cada sección. */
+[data-motif="cerillas"] {
+  counter-reset: cerilla;
+}
+[data-motif="cerillas"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, #6b4a2e 0 2px, #8a6440 2px 4px) top / 100% 1.1rem no-repeat,
+    var(--color-paper);
+}
+[data-motif="cerillas"] section[id] {
+  counter-increment: cerilla;
+}
+[data-motif="cerillas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cerillas"] .motif-sprig::before {
+  content: "";
+  width: 3rem;
+  height: 0.65rem;
+  background:
+    radial-gradient(ellipse at 100% 50%, var(--color-gold) 0 0.42rem, transparent 0.45rem),
+    linear-gradient(#d8b787, #c9a36c) 0 50% / 2.5rem 0.28rem no-repeat;
+}
+[data-motif="cerillas"] .motif-sprig::after {
+  content: "Cerilla n.º " counter(cerilla);
+}
+[data-motif="cerillas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-motif="cerillas"] .motif-closing::before {
+  content: "Frótese con cariño · Manténgase encendida";
+}
+
+/* Galleta de la suerte: cada sección es una fortuna; el cierre da los números de la suerte. */
+[data-motif="galleta"] {
+  counter-reset: fortuna;
+}
+[data-motif="galleta"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.5rem, var(--color-paper) 0.5rem);
+}
+[data-motif="galleta"] section[id] {
+  counter-increment: fortuna;
+}
+[data-motif="galleta"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="galleta"] .motif-sprig::before {
+  content: "";
+  width: 2.2rem;
+  height: 1.1rem;
+  border-radius: 1.1rem 1.1rem 0.3rem 0.3rem;
+  background: radial-gradient(ellipse at 40% 30%, #f6cf86, #c98a3f 70%);
+}
+[data-motif="galleta"] .motif-sprig::after {
+  content: "Fortuna " counter(fortuna);
+}
+[data-motif="galleta"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+[data-motif="galleta"] .motif-closing::before {
+  content: "Números de la suerte · " var(--motif-stamp);
+}
+
+/* Casete: cada sección es una pista de la cara A. */
+[data-motif="casete"] {
+  counter-reset: pista;
+}
+[data-motif="casete"] .motif-hero {
+  background:
+    linear-gradient(
+        180deg,
+        #e0a63a 0 0.45rem,
+        transparent 0.45rem 0.7rem,
+        var(--color-gold) 0.7rem 1.15rem,
+        transparent 1.15rem
+      )
+      top / 100% 1.15rem no-repeat,
+    var(--color-paper);
+}
+[data-motif="casete"] section[id] {
+  counter-increment: pista;
+}
+[data-motif="casete"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="casete"] .motif-sprig::before {
+  content: "";
+  width: 2.6rem;
+  height: 1.3rem;
+  border-radius: 0.25rem;
+  background:
+    radial-gradient(
+        circle,
+        var(--color-paper) 0 0.22rem,
+        var(--color-ink) 0.24rem 0.42rem,
+        transparent 0.45rem
+      )
+      28% 50% / 1rem 1rem no-repeat,
+    radial-gradient(
+        circle,
+        var(--color-paper) 0 0.22rem,
+        var(--color-ink) 0.24rem 0.42rem,
+        transparent 0.45rem
+      )
+      72% 50% / 1rem 1rem no-repeat,
+    var(--color-sand);
+}
+[data-motif="casete"] .motif-sprig::after {
+  content: "Pista " counter(pista);
+}
+[data-motif="casete"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+[data-motif="casete"] .motif-closing::before {
+  content: "Fin de la cara A · Dale la vuelta";
+}
+
+/* Botella: la orilla arriba y cada sección, un mensaje con su ola. */
+[data-motif="botella"] {
+  counter-reset: mensaje;
+}
+[data-motif="botella"] .motif-hero {
+  background: linear-gradient(180deg, var(--scene-1) 0 5rem, var(--color-paper) 7rem);
+}
+[data-motif="botella"] section[id] {
+  counter-increment: mensaje;
+}
+[data-motif="botella"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-gold);
+  font: italic 400 1.0625rem / 1 var(--font-display);
+}
+[data-motif="botella"] .motif-sprig::before {
+  content: "";
+  width: 2.6rem;
+  height: 0.7rem;
+  background: radial-gradient(
+      circle at 50% 0,
+      transparent 0.42rem,
+      var(--color-gold) 0.45rem 0.55rem,
+      transparent 0.58rem
+    )
+    0 0 / 0.9rem 0.7rem repeat-x;
+}
+[data-motif="botella"] .motif-sprig::after {
+  content: "Mensaje " counter(mensaje);
+}
+[data-motif="botella"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.375rem / 1.3 var(--font-display);
+}
+[data-motif="botella"] .motif-closing::before {
+  content: "Devuélvase al mar con la respuesta";
+}
+
+/* Crucigrama: cada sección es una definición, con su casilla negra. */
+[data-motif="crucigrama"] {
+  counter-reset: definicion;
+}
+[data-motif="crucigrama"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-ink) 0 0.35rem, var(--color-paper) 0.35rem);
+}
+[data-motif="crucigrama"] section[id] {
+  counter-increment: definicion;
+}
+[data-motif="crucigrama"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="crucigrama"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 50% 50% no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 100% 100% / 50% 50% no-repeat;
+  outline: 2px solid var(--color-ink);
+}
+[data-motif="crucigrama"] .motif-sprig::after {
+  content: "Definición " counter(definicion);
+}
+[data-motif="crucigrama"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="crucigrama"] .motif-closing::before {
+  content: "Soluciones en la próxima edición";
+}
+
+/* Billete de tren: cada sección es una parada, con su andén. */
+[data-motif="tren"] {
+  counter-reset: parada;
+}
+[data-motif="tren"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 0.6rem) top / 100%
+      0.7rem no-repeat,
+    var(--color-paper);
+}
+[data-motif="tren"] section[id] {
+  counter-increment: parada;
+}
+[data-motif="tren"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tren"] .motif-sprig::before {
+  content: "";
+  width: 2.6rem;
+  height: 0.6rem;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  background: repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 0.45rem);
+}
+[data-motif="tren"] .motif-sprig::after {
+  content: "Parada " counter(parada);
+}
+[data-motif="tren"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.375rem / 1.3 var(--font-display);
+}
+[data-motif="tren"] .motif-closing::before {
+  content: "Próxima parada: el baile";
+}
+
+/* Receta: cada sección es un paso de la elaboración, con su cuchara. */
+[data-motif="receta"] {
+  counter-reset: paso;
+}
+[data-motif="receta"] .motif-hero {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.7rem,
+      rgb(110 150 190 / 0.25) 1.7rem calc(1.7rem + 1px)
+    ),
+    var(--color-paper);
+}
+[data-motif="receta"] section[id] {
+  counter-increment: paso;
+}
+[data-motif="receta"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="receta"] .motif-sprig::before {
+  content: "";
+  width: 2.4rem;
+  height: 0.8rem;
+  background:
+    radial-gradient(ellipse at 20% 50%, var(--color-gold) 0 0.4rem, transparent 0.43rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 100% 50% / 1.6rem 0.18rem no-repeat;
+}
+[data-motif="receta"] .motif-sprig::after {
+  content: "Paso " counter(paso);
+}
+[data-motif="receta"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font:
+    400 2rem / 1 var(--font-great-vibes),
+    cursive;
+}
+[data-motif="receta"] .motif-closing::before {
+  content: "Se sirve con mucho cariño";
+}
+
+/* Concierto: cada sección es una canción del repertorio. */
+[data-motif="concierto"] {
+  counter-reset: tema;
+}
+[data-motif="concierto"] .motif-hero {
+  background:
+    radial-gradient(60% 40% at 20% 0%, rgb(255 70 140 / 0.25), transparent),
+    radial-gradient(60% 40% at 80% 0%, rgb(70 180 255 / 0.2), transparent), var(--color-paper);
+}
+[data-motif="concierto"] section[id] {
+  counter-increment: tema;
+}
+[data-motif="concierto"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="concierto"] .motif-sprig::before {
+  content: "";
+  width: 1.6rem;
+  height: 1.1rem;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 0.3rem 60% no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) 0.45rem 100% / 0.3rem 100% no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) 0.9rem 100% / 0.3rem 40% no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) 1.35rem 100% / 0.25rem 75% no-repeat;
+}
+[data-motif="concierto"] .motif-sprig::after {
+  content: "Tema " counter(tema);
+}
+[data-motif="concierto"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="concierto"] .motif-closing::before {
+  content: "Gracias por venir al directo";
+}
+
+/* Feria: banderines arriba y un farolillo en cada sección. */
+[data-motif="feria"] {
+  counter-reset: caseta;
+}
+[data-motif="feria"] .motif-hero {
+  background:
+    conic-gradient(from 135deg at 50% 0, var(--color-gold) 0 90deg, transparent 90deg) 0 0 / 1.4rem
+      0.9rem repeat-x,
+    var(--color-paper);
+}
+[data-motif="feria"] section[id] {
+  counter-increment: caseta;
+}
+[data-motif="feria"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="feria"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.2rem;
+  border-radius: 45%;
+  background: radial-gradient(circle at 50% 45%, #fff6cf, var(--color-gold) 60%);
+  box-shadow: 0 0 8px var(--color-gold);
+}
+[data-motif="feria"] .motif-sprig::after {
+  content: "Caseta " counter(caseta);
+}
+[data-motif="feria"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="feria"] .motif-closing::before {
+  content: "¡Vivan los novios!";
+}
+
+/* Biblioteca: cada sección es un capítulo, con su sello. */
+[data-motif="biblioteca"] {
+  counter-reset: capitulo;
+}
+[data-motif="biblioteca"] .motif-hero {
+  background: linear-gradient(90deg, var(--color-gold) 0 0.6rem, var(--color-paper) 0.6rem);
+}
+[data-motif="biblioteca"] section[id] {
+  counter-increment: capitulo;
+}
+[data-motif="biblioteca"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="biblioteca"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+[data-motif="biblioteca"] .motif-sprig::after {
+  content: "Capítulo " counter(capitulo);
+}
+[data-motif="biblioteca"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="biblioteca"] .motif-closing::before {
+  content: "Préstamo para toda la vida";
+}
+
+/* Llave: cada sección es una planta del hotel, con su llave. */
+[data-motif="llave"] {
+  counter-reset: planta;
+}
+[data-motif="llave"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.3rem, var(--color-paper) 0.3rem);
+}
+[data-motif="llave"] section[id] {
+  counter-increment: planta;
+}
+[data-motif="llave"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="llave"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.6rem;
+  border-radius: 50% 50% 0.2rem 0.2rem / 40% 40% 0.2rem 0.2rem;
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      transparent 0.22rem,
+      var(--color-gold) 0.25rem 0.42rem,
+      transparent 0.45rem
+    ),
+    linear-gradient(var(--color-gold), var(--color-gold)) 50% 100% / 0.2rem 55% no-repeat;
+}
+[data-motif="llave"] .motif-sprig::after {
+  content: "Planta " counter(planta);
+}
+[data-motif="llave"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="llave"] .motif-closing::before {
+  content: "Salida: nunca";
+}
+
+/* Partitura: cada sección es un movimiento, con su nota. */
+[data-motif="partitura"] {
+  counter-reset: movimiento;
+}
+[data-motif="partitura"] .motif-hero {
+  background:
+    repeating-linear-gradient(
+        180deg,
+        transparent 0 0.55rem,
+        rgb(43 38 32 / 0.25) 0.55rem calc(0.55rem + 1px)
+      )
+      top / 100% 2.8rem no-repeat,
+    var(--color-paper);
+}
+[data-motif="partitura"] section[id] {
+  counter-increment: movimiento;
+}
+[data-motif="partitura"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="partitura"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.5rem;
+  background:
+    radial-gradient(ellipse at 35% 82%, var(--color-gold) 0 0.3rem, transparent 0.33rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 78% 0 / 0.12rem 80% no-repeat;
+}
+[data-motif="partitura"] .motif-sprig::after {
+  content: "Movimiento " counter(movimiento);
+}
+[data-motif="partitura"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 2rem / 1 var(--font-display);
+}
+[data-motif="partitura"] .motif-closing::before {
+  content: "Fine";
+}
+
+/* Brújula: cada sección es una etapa del rumbo, con su rosa de los vientos. */
+[data-motif="brujula"] {
+  counter-reset: etapa;
+}
+[data-motif="brujula"] .motif-hero {
+  background:
+    radial-gradient(circle at 85% 10%, rgb(155 29 44 / 0.08) 0 4rem, transparent 4.1rem),
+    var(--color-paper);
+}
+[data-motif="brujula"] section[id] {
+  counter-increment: etapa;
+}
+[data-motif="brujula"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="brujula"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  background: conic-gradient(
+    from -45deg,
+    var(--color-gold) 0 90deg,
+    var(--color-ink) 90deg 180deg,
+    var(--color-gold) 180deg 270deg,
+    var(--color-ink) 270deg
+  );
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+[data-motif="brujula"] .motif-sprig::after {
+  content: "Etapa " counter(etapa);
+}
+[data-motif="brujula"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="brujula"] .motif-closing::before {
+  content: "Puerto de destino: el baile";
+}
+
+/* Lacre: cada sección va sellada con un lacre burdeos numerado. */
+[data-motif="lacre"] {
+  counter-reset: sello;
+}
+[data-motif="lacre"] .motif-hero {
+  background:
+    radial-gradient(circle at 50% 0, rgb(125 26 38 / 0.12) 0 6rem, transparent 6.1rem),
+    var(--color-paper);
+}
+[data-motif="lacre"] section[id] {
+  counter-increment: sello;
+}
+[data-motif="lacre"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: italic 400 1.0625rem / 1 var(--font-display);
+}
+[data-motif="lacre"] .motif-sprig::before {
+  content: "";
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #a83242, var(--color-gold) 60%, #4a0f18);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+}
+[data-motif="lacre"] .motif-sprig::after {
+  content: "Pliego " counter(sello);
+}
+[data-motif="lacre"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="lacre"] .motif-closing::before {
+  content: "Lacrado con cariño";
+}
+
+/* Póker: cada sección es una ronda, con su ficha. */
+[data-motif="poker"] {
+  counter-reset: ronda;
+}
+[data-motif="poker"] .motif-hero {
+  background: radial-gradient(80% 60% at 50% 0%, #1f6b46, var(--color-paper) 70%);
+}
+[data-motif="poker"] section[id] {
+  counter-increment: ronda;
+}
+[data-motif="poker"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="poker"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--color-gold) 0 30deg, var(--color-ink) 30deg 60deg);
+  box-shadow: inset 0 0 0 0.32rem var(--color-gold);
+}
+[data-motif="poker"] .motif-sprig::after {
+  content: "Ronda " counter(ronda);
+}
+[data-motif="poker"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.375rem / 1.3 var(--font-display);
+}
+[data-motif="poker"] .motif-closing::before {
+  content: "La banca siempre gana: vosotros";
+}
+
+/* Calendario de puertas: cada sección es una puerta numerada. */
+[data-motif="adviento"] {
+  counter-reset: puerta;
+}
+[data-motif="adviento"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-ink) 0 0.5rem, var(--color-paper) 0.5rem);
+}
+[data-motif="adviento"] section[id] {
+  counter-increment: puerta;
+}
+[data-motif="adviento"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="adviento"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 45%, var(--color-gold) 45% 55%, transparent 55%);
+}
+[data-motif="adviento"] .motif-sprig::after {
+  content: "Puerta " counter(puerta);
+}
+[data-motif="adviento"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="adviento"] .motif-closing::before {
+  content: "Quedan pocas puertas";
+}
+
+/* Horóscopo: cada sección es una casa astrológica, con su estrella. */
+[data-motif="horoscopo"] {
+  counter-reset: casa;
+}
+[data-motif="horoscopo"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-ink) 0 0.3rem, var(--color-paper) 0.3rem);
+}
+[data-motif="horoscopo"] section[id] {
+  counter-increment: casa;
+}
+[data-motif="horoscopo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="horoscopo"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--color-gold);
+  clip-path: polygon(
+    50% 0,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+[data-motif="horoscopo"] .motif-sprig::after {
+  content: "Casa " counter(casa);
+}
+[data-motif="horoscopo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="horoscopo"] .motif-closing::before {
+  content: "Los astros nunca se equivocan";
+}
+
+/* Metro: cada sección es una parada de la línea. */
+[data-motif="metro"] {
+  counter-reset: parada;
+}
+[data-motif="metro"] .motif-hero {
+  background: linear-gradient(90deg, var(--color-gold) 0 0.5rem, var(--color-paper) 0.5rem);
+}
+[data-motif="metro"] section[id] {
+  counter-increment: parada;
+}
+[data-motif="metro"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="metro"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 4px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+[data-motif="metro"] .motif-sprig::after {
+  content: "Parada " counter(parada);
+}
+[data-motif="metro"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="metro"] .motif-closing::before {
+  content: "Fin de trayecto: ¡a bailar!";
+}
+
+/* Equipaje: cada sección es una escala del viaje, con su etiqueta. */
+[data-motif="equipaje"] {
+  counter-reset: escala;
+}
+[data-motif="equipaje"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.4rem, var(--color-paper) 0.4rem);
+}
+[data-motif="equipaje"] section[id] {
+  counter-increment: escala;
+}
+[data-motif="equipaje"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="equipaje"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.5rem;
+  border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+  background:
+    radial-gradient(circle at 50% 22%, var(--color-paper) 0 0.14rem, transparent 0.16rem),
+    var(--color-sand);
+  border: 1px solid var(--color-gold);
+}
+[data-motif="equipaje"] .motif-sprig::after {
+  content: "Escala " counter(escala);
+}
+[data-motif="equipaje"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="equipaje"] .motif-closing::before {
+  content: "No doblar: contiene amor";
+}
+
+/* Fidelidad: cada sección es un sello de la tarjeta. */
+[data-motif="fidelidad"] {
+  counter-reset: sello;
+}
+[data-motif="fidelidad"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(163 64 42 / 0.08) 0 1px, transparent 1.5px) 0 0 / 12px 12px,
+    var(--color-paper);
+}
+[data-motif="fidelidad"] section[id] {
+  counter-increment: sello;
+}
+[data-motif="fidelidad"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="fidelidad"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  transform: rotate(-10deg);
+  background: radial-gradient(circle, var(--color-gold) 0 0.18rem, transparent 0.2rem);
+}
+[data-motif="fidelidad"] .motif-sprig::after {
+  content: "Sello " counter(sello);
+}
+[data-motif="fidelidad"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="fidelidad"] .motif-closing::before {
+  content: "Invita la casa";
+}
+
+/* Diploma: cada sección es una asignatura aprobada. */
+[data-motif="diploma"] {
+  counter-reset: asignatura;
+}
+[data-motif="diploma"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.35rem, var(--color-paper) 0.35rem);
+}
+[data-motif="diploma"] section[id] {
+  counter-increment: asignatura;
+}
+[data-motif="diploma"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="diploma"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3d27a, #b8892e);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+[data-motif="diploma"] .motif-sprig::after {
+  content: "Asignatura " counter(asignatura);
+}
+[data-motif="diploma"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="diploma"] .motif-closing::before {
+  content: "Con matrícula de honor";
+}
+
+/* Cromos: cada sección es un cromo numerado. */
+[data-motif="cromos"] {
+  counter-reset: cromo;
+}
+[data-motif="cromos"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, var(--color-gold) 0 10px, var(--color-gold-soft) 10px 20px)
+      top / 100% 0.8rem no-repeat,
+    var(--color-paper);
+}
+[data-motif="cromos"] section[id] {
+  counter-increment: cromo;
+}
+[data-motif="cromos"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cromos"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.4rem;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #ffd23f, #ff8a3d);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+[data-motif="cromos"] .motif-sprig::after {
+  content: "Cromo n.º " counter(cromo);
+}
+[data-motif="cromos"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 800 1rem / 1.4 var(--font-sans);
+}
+[data-motif="cromos"] .motif-closing::before {
+  content: "¡Colección completa!";
+}
+
+/* Bombones: cada sección es un bombón de la caja. */
+[data-motif="bombones"] {
+  counter-reset: bombon;
+}
+[data-motif="bombones"] .motif-hero {
+  background: linear-gradient(135deg, #d9b25e 0 0.4rem, var(--color-paper) 0.4rem);
+}
+[data-motif="bombones"] section[id] {
+  counter-increment: bombon;
+}
+[data-motif="bombones"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="bombones"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8a5236, #3b1f17);
+  box-shadow: inset 0 -2px 3px rgb(0 0 0 / 0.35);
+}
+[data-motif="bombones"] .motif-sprig::after {
+  content: "Bombón " counter(bombon);
+}
+[data-motif="bombones"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="bombones"] .motif-closing::before {
+  content: "Hecho a mano con cariño";
+}
+
+/* Teléfono: cada sección es una extensión de la centralita. */
+[data-motif="telefono"] {
+  counter-reset: extension;
+}
+[data-motif="telefono"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.4rem, var(--color-paper) 0.4rem);
+}
+[data-motif="telefono"] section[id] {
+  counter-increment: extension;
+}
+[data-motif="telefono"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="telefono"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--color-gold) 0 0.22rem,
+    var(--color-paper) 0.24rem 0.38rem,
+    var(--color-gold) 0.4rem
+  );
+}
+[data-motif="telefono"] .motif-sprig::after {
+  content: "Extensión " counter(extension);
+}
+[data-motif="telefono"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="telefono"] .motif-closing::before {
+  content: "Cuelgue y vuelva a llamar el día de la boda";
+}
+
+/* Radio: cada sección es un programa de la parrilla. */
+[data-motif="radio"] {
+  counter-reset: programa;
+}
+[data-motif="radio"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, rgb(44 26 12 / 0.08) 0 3px, transparent 3px 6px),
+    var(--color-paper);
+}
+[data-motif="radio"] section[id] {
+  counter-increment: programa;
+}
+[data-motif="radio"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="radio"] .motif-sprig::before {
+  content: "";
+  width: 2.2rem;
+  height: 0.7rem;
+  border-radius: 0.2rem;
+  background:
+    repeating-linear-gradient(90deg, var(--color-ink) 0 1px, transparent 1px 0.3rem),
+    var(--color-sand);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+[data-motif="radio"] .motif-sprig::after {
+  content: "Programa " counter(programa);
+}
+[data-motif="radio"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="radio"] .motif-closing::before {
+  content: "Seguimos en antena";
+}
+
+/* Máquina de escribir: cada sección es un párrafo de la carta. */
+[data-motif="maquina"] {
+  counter-reset: parrafo;
+}
+[data-motif="maquina"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.3rem, var(--color-paper) 0.3rem);
+}
+[data-motif="maquina"] section[id] {
+  counter-increment: parrafo;
+}
+[data-motif="maquina"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="maquina"] .motif-sprig::before {
+  content: "";
+  width: 0.7rem;
+  height: 1.1rem;
+  background: var(--color-ink);
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+[data-motif="maquina"] .motif-sprig::after {
+  content: "Párrafo " counter(parrafo);
+}
+[data-motif="maquina"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font:
+    600 0.9375rem / 1.4 var(--font-courier),
+    monospace;
+}
+[data-motif="maquina"] .motif-closing::before {
+  content: "Atentamente, los novios";
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-motif="maquina"] .motif-sprig::before {
+    animation: none;
+  }
+}
+
+/* Puzle: cada sección es una pieza. */
+[data-motif="puzle"] {
+  counter-reset: pieza;
+}
+[data-motif="puzle"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-gold) 0 0.35rem, var(--color-paper) 0.35rem);
+}
+[data-motif="puzle"] section[id] {
+  counter-increment: pieza;
+}
+[data-motif="puzle"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="puzle"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1.3rem;
+  background:
+    radial-gradient(circle at 100% 50%, var(--color-gold) 0 0.25rem, transparent 0.27rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 0 0 / 80% 100% no-repeat;
+}
+[data-motif="puzle"] .motif-sprig::after {
+  content: "Pieza " counter(pieza);
+}
+[data-motif="puzle"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="puzle"] .motif-closing::before {
+  content: "Todo encaja";
+}
+
+/* Tarta: cada sección es un piso de la tarta. */
+[data-motif="tarta"] {
+  counter-reset: piso;
+}
+[data-motif="tarta"] .motif-hero {
+  background:
+    radial-gradient(circle at 50% 0, #fff 0 0.35rem, transparent 0.37rem) 0 0 / 0.7rem 0.5rem
+      repeat-x,
+    var(--color-paper);
+}
+[data-motif="tarta"] section[id] {
+  counter-increment: piso;
+}
+[data-motif="tarta"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tarta"] .motif-sprig::before {
+  content: "";
+  width: 1.5rem;
+  height: 1.2rem;
+  background:
+    linear-gradient(var(--color-gold-soft), var(--color-gold-soft)) 50% 0 / 50% 40% no-repeat,
+    linear-gradient(var(--color-cream), var(--color-cream)) 50% 100% / 100% 55% no-repeat;
+}
+[data-motif="tarta"] .motif-sprig::after {
+  content: "Piso " counter(piso);
+}
+[data-motif="tarta"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="tarta"] .motif-closing::before {
+  content: "Que aproveche";
+}
+
+/* Cine: cada sección es una escena de la película. */
+[data-motif="taquilla"] {
+  counter-reset: escena;
+}
+[data-motif="taquilla"] .motif-hero {
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgb(255 220 150 / 0.2), transparent), var(--color-paper);
+}
+[data-motif="taquilla"] section[id] {
+  counter-increment: escena;
+}
+[data-motif="taquilla"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="taquilla"] .motif-sprig::before {
+  content: "";
+  width: 1.6rem;
+  height: 1.1rem;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, var(--color-paper) 0 0.18rem, transparent 0.18rem 0.36rem) 0
+      0 / 100% 0.22rem no-repeat,
+    repeating-linear-gradient(90deg, var(--color-paper) 0 0.18rem, transparent 0.18rem 0.36rem) 0
+      100% / 100% 0.22rem no-repeat,
+    var(--color-gold);
+}
+[data-motif="taquilla"] .motif-sprig::after {
+  content: "Escena " counter(escena);
+}
+[data-motif="taquilla"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.375rem / 1.3 var(--font-display);
+}
+[data-motif="taquilla"] .motif-closing::before {
+  content: "Fin. (O mejor: continuará)";
+}
+
+/* Globo: cada sección es una etapa del vuelo. */
+[data-motif="globo"] {
+  counter-reset: etapa;
+}
+[data-motif="globo"] .motif-hero {
+  background: linear-gradient(180deg, var(--scene-1) 0 4rem, var(--color-paper) 6rem);
+}
+[data-motif="globo"] section[id] {
+  counter-increment: etapa;
+}
+[data-motif="globo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="globo"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.3rem;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold) 0 30%,
+    #f2c230 30% 70%,
+    var(--color-gold) 70%
+  );
+}
+[data-motif="globo"] .motif-sprig::after {
+  content: "Altitud " counter(etapa);
+}
+[data-motif="globo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: 600 0.875rem / 1.4 var(--font-sans);
+}
+[data-motif="globo"] .motif-closing::before {
+  content: "Aterrizaje: en la pista de baile";
+}
+
+/* Bola de nieve: cada sección, un copo. */
+[data-motif="nieve"] {
+  counter-reset: copo;
+}
+[data-motif="nieve"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(47 74 94 / 0.12) 0 1.5px, transparent 2px) 0 0 / 16px 16px,
+    var(--color-paper);
+}
+[data-motif="nieve"] section[id] {
+  counter-increment: copo;
+}
+[data-motif="nieve"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="nieve"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--color-ink);
+  clip-path: polygon(
+    45% 0,
+    55% 0,
+    55% 40%,
+    90% 20%,
+    95% 30%,
+    60% 50%,
+    95% 70%,
+    90% 80%,
+    55% 60%,
+    55% 100%,
+    45% 100%,
+    45% 60%,
+    10% 80%,
+    5% 70%,
+    40% 50%,
+    5% 30%,
+    10% 20%,
+    45% 40%
+  );
+}
+[data-motif="nieve"] .motif-sprig::after {
+  content: "Copo " counter(copo);
+}
+[data-motif="nieve"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.5rem / 1 var(--font-display);
+}
+[data-motif="nieve"] .motif-closing::before {
+  content: "Agítese antes de abrir";
+}
+
+/* Brindis: cada sección es una copa. */
+[data-motif="brindis"] {
+  counter-reset: copa;
+}
+[data-motif="brindis"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(243 210 122 / 0.2) 0 1.5px, transparent 2px) 0 0 / 20px 20px,
+    var(--color-paper);
+}
+[data-motif="brindis"] section[id] {
+  counter-increment: copa;
+}
+[data-motif="brindis"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="brindis"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.4rem;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) 50% 100% / 0.12rem 45% no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) 50% 0 / 100% 55% no-repeat;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    70% 55%,
+    55% 55%,
+    55% 95%,
+    80% 100%,
+    20% 100%,
+    45% 95%,
+    45% 55%,
+    30% 55%
+  );
+}
+[data-motif="brindis"] .motif-sprig::after {
+  content: "Copa " counter(copa);
+}
+[data-motif="brindis"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="brindis"] .motif-closing::before {
+  content: "¡Chin, chin!";
+}
+
+/* Cometa: cada sección es un lazo de la cola. */
+[data-motif="cometa"] {
+  counter-reset: lazo;
+}
+[data-motif="cometa"] .motif-hero {
+  background: linear-gradient(180deg, #cfe5ef, var(--color-paper) 70%);
+}
+[data-motif="cometa"] section[id] {
+  counter-increment: lazo;
+}
+[data-motif="cometa"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cometa"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.4rem;
+  background: linear-gradient(180deg, var(--color-gold) 0 45%, #f2c230 45%);
+  clip-path: polygon(50% 0, 100% 40%, 50% 100%, 0 40%);
+}
+[data-motif="cometa"] .motif-sprig::after {
+  content: "Lazo " counter(lazo);
+}
+[data-motif="cometa"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cometa"] .motif-closing::before {
+  content: "Que no pare el viento";
+}
+
+/* Reloj de arena: cada sección es un grano de tiempo. */
+[data-motif="reloj"] {
+  counter-reset: hora;
+}
+[data-motif="reloj"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(138 90 28 / 0.12) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
+    var(--color-paper);
+}
+[data-motif="reloj"] section[id] {
+  counter-increment: hora;
+}
+[data-motif="reloj"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="reloj"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.3rem;
+  background: var(--color-gold);
+  clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%, 45% 50%);
+}
+[data-motif="reloj"] .motif-sprig::after {
+  content: "Hora " counter(hora);
+}
+[data-motif="reloj"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="reloj"] .motif-closing::before {
+  content: "Grano a grano";
+}
+
+/* Faro: cada sección es un destello. */
+[data-motif="faro"] {
+  counter-reset: destello;
+}
+[data-motif="faro"] .motif-hero {
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(255 217 122 / 0.18), transparent 60%), var(--color-paper);
+}
+[data-motif="faro"] section[id] {
+  counter-increment: destello;
+}
+[data-motif="faro"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="faro"] .motif-sprig::before {
+  content: "";
+  width: 0.8rem;
+  height: 1.4rem;
+  background: repeating-linear-gradient(180deg, var(--color-ink) 0 0.35rem, #c8312b 0.35rem 0.7rem);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+}
+[data-motif="faro"] .motif-sprig::after {
+  content: "Destello " counter(destello);
+}
+[data-motif="faro"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="faro"] .motif-closing::before {
+  content: "Seguid la luz";
+}
+
+/* Caja de música: cada sección es un compás. */
+[data-motif="musica"] {
+  counter-reset: compas;
+}
+[data-motif="musica"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #fdf2f4, var(--color-paper) 70%);
+}
+[data-motif="musica"] section[id] {
+  counter-increment: compas;
+}
+[data-motif="musica"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="musica"] .motif-sprig::before {
+  content: "";
+  width: 0.8rem;
+  height: 1.2rem;
+  background:
+    radial-gradient(circle at 30% 80%, var(--color-gold) 0 0.3rem, transparent 0.32rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 85% 0 / 0.12rem 80% no-repeat;
+}
+[data-motif="musica"] .motif-sprig::after {
+  content: "Compás " counter(compas);
+}
+[data-motif="musica"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="musica"] .motif-closing::before {
+  content: "Dale cuerda otra vez";
+}
+
+/* Farolillo: cada sección es un farolillo que sube. */
+[data-motif="farolillo"] {
+  counter-reset: farol;
+}
+[data-motif="farolillo"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(255 179 92 / 0.25) 0 1.5px, transparent 2px) 0 0 / 26px 26px,
+    var(--color-paper);
+}
+[data-motif="farolillo"] section[id] {
+  counter-increment: farol;
+}
+[data-motif="farolillo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="farolillo"] .motif-sprig::before {
+  content: "";
+  width: 0.8rem;
+  height: 1.1rem;
+  border-radius: 45% 45% 20% 20%;
+  background: radial-gradient(circle at 50% 70%, #fff1c9, var(--color-gold) 70%);
+  box-shadow: 0 0 10px 2px rgb(255 170 80 / 0.5);
+}
+[data-motif="farolillo"] .motif-sprig::after {
+  content: "Farolillo " counter(farol);
+}
+[data-motif="farolillo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="farolillo"] .motif-closing::before {
+  content: "Que se cumpla";
+}
+
+/* Barco de papel: cada sección es un pliegue. */
+[data-motif="barco"] {
+  counter-reset: pliegue;
+}
+[data-motif="barco"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-paper) 60%, #dfe9e8);
+}
+[data-motif="barco"] section[id] {
+  counter-increment: pliegue;
+}
+[data-motif="barco"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="barco"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.9rem;
+  background: var(--color-gold);
+  clip-path: polygon(50% 0, 50% 55%, 100% 55%, 82% 100%, 18% 100%, 0 55%, 50% 55%);
+}
+[data-motif="barco"] .motif-sprig::after {
+  content: "Pliegue " counter(pliegue);
+}
+[data-motif="barco"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="barco"] .motif-closing::before {
+  content: "Rumbo a la boda";
+}
+
+/* Rama prensada: cada sección es un pliego del herbario. */
+[data-motif="prensado"] {
+  counter-reset: pliego;
+}
+[data-motif="prensado"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(79 97 69 / 0.1) 0 1px, transparent 1.5px) 0 0 / 10px 10px,
+    var(--color-paper);
+}
+[data-motif="prensado"] section[id] {
+  counter-increment: pliego;
+}
+[data-motif="prensado"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="prensado"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  background: url("/acuarelas/olivo-herbario.webp") center / contain no-repeat;
+}
+[data-motif="prensado"] .motif-sprig::after {
+  content: "Pliego " counter(pliego);
+}
+[data-motif="prensado"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="prensado"] .motif-closing::before {
+  content: "Guardado para siempre";
+}
+
+/* Cartas atadas: cada sección es una carta. */
+[data-motif="cartas"] {
+  counter-reset: carta;
+}
+[data-motif="cartas"] .motif-hero {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgb(122 31 42 / 0.08) 27px 28px),
+    var(--color-paper);
+}
+[data-motif="cartas"] section[id] {
+  counter-increment: carta;
+}
+[data-motif="cartas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cartas"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--color-ink);
+  background:
+    linear-gradient(35deg, transparent 47%, var(--color-ink) 48% 52%, transparent 53%) 0 0 / 50%
+      100% no-repeat,
+    linear-gradient(-35deg, transparent 47%, var(--color-ink) 48% 52%, transparent 53%) 100% 0 / 50%
+      100% no-repeat;
+}
+[data-motif="cartas"] .motif-sprig::after {
+  content: "Carta " counter(carta);
+}
+[data-motif="cartas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cartas"] .motif-closing::before {
+  content: "Con todo nuestro cariño";
+}
+
+/* Ramo de novia: cada sección es una flor del ramo. */
+[data-motif="ramo"] {
+  counter-reset: flor;
+}
+[data-motif="ramo"] .motif-hero {
+  background: radial-gradient(circle at 50% 0, #fbe9e4, var(--color-paper) 70%);
+}
+[data-motif="ramo"] section[id] {
+  counter-increment: flor;
+}
+[data-motif="ramo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="ramo"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-gold) 0 22%, transparent 24%),
+    radial-gradient(circle at 50% 18%, #f0bcc6 0 26%, transparent 28%),
+    radial-gradient(circle at 18% 60%, #f0bcc6 0 26%, transparent 28%),
+    radial-gradient(circle at 82% 60%, #f0bcc6 0 26%, transparent 28%),
+    radial-gradient(circle at 50% 84%, #f0bcc6 0 26%, transparent 28%);
+}
+[data-motif="ramo"] .motif-sprig::after {
+  content: "Flor " counter(flor);
+}
+[data-motif="ramo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="ramo"] .motif-closing::before {
+  content: "¡Que lo coja alguien!";
+}
+
+/* Estuche de anillos: cada sección es un quilate. */
+[data-motif="anillos"] {
+  counter-reset: quilate;
+}
+[data-motif="anillos"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #3a2433, var(--color-paper) 70%);
+}
+[data-motif="anillos"] section[id] {
+  counter-increment: quilate;
+}
+[data-motif="anillos"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="anillos"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-gold);
+  border-radius: 50%;
+}
+[data-motif="anillos"] .motif-sprig::after {
+  content: "Quilate " counter(quilate);
+}
+[data-motif="anillos"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="anillos"] .motif-closing::before {
+  content: "Para siempre";
+}
+
+/* Carné de baile: cada sección es un baile. */
+[data-motif="baile"] {
+  counter-reset: baile;
+}
+[data-motif="baile"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgb(90 58 106 / 0.05) 22px 23px),
+    var(--color-paper);
+}
+[data-motif="baile"] section[id] {
+  counter-increment: baile;
+}
+[data-motif="baile"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="baile"] .motif-sprig::before {
+  content: "";
+  width: 0.7rem;
+  height: 1.2rem;
+  background:
+    radial-gradient(circle at 35% 80%, var(--color-gold) 0 0.28rem, transparent 0.3rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 85% 0 / 0.12rem 80% no-repeat;
+}
+[data-motif="baile"] .motif-sprig::after {
+  content: "Baile " counter(baile);
+}
+[data-motif="baile"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="baile"] .motif-closing::before {
+  content: "Guárdame el último baile";
+}
+
+/* Cápsula del tiempo: cada sección es un recuerdo guardado. */
+[data-motif="capsula"] {
+  counter-reset: recuerdo;
+}
+[data-motif="capsula"] .motif-hero {
+  background: linear-gradient(180deg, var(--color-paper) 70%, #e4ecdc);
+}
+[data-motif="capsula"] section[id] {
+  counter-increment: recuerdo;
+}
+[data-motif="capsula"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="capsula"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.2rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #9aa8ad, #d6dee0 45%, #8d9ba0);
+  border-top: 3px solid #5d6b70;
+}
+[data-motif="capsula"] .motif-sprig::after {
+  content: "Recuerdo " counter(recuerdo);
+}
+[data-motif="capsula"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="capsula"] .motif-closing::before {
+  content: "No abrir hasta entonces";
+}
+
+/* Pliego de sellos: cada sección es un sello. */
+[data-motif="sellos"] {
+  counter-reset: sello;
+}
+[data-motif="sellos"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(44 90 122 / 0.08) 0 1px, transparent 1.5px) 0 0 / 12px 12px,
+    var(--color-paper);
+}
+[data-motif="sellos"] section[id] {
+  counter-increment: sello;
+}
+[data-motif="sellos"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="sellos"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.2rem;
+  background:
+    radial-gradient(circle, var(--color-paper) 0 1.5px, transparent 2px) -2px -2px / 5px 5px,
+    var(--color-gold);
+}
+[data-motif="sellos"] .motif-sprig::after {
+  content: "Sello " counter(sello);
+}
+[data-motif="sellos"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="sellos"] .motif-closing::before {
+  content: "Franqueo pagado";
+}
+
+/* Bola de discoteca: cada sección es una canción. */
+[data-motif="disco"] {
+  counter-reset: cancion;
+}
+[data-motif="disco"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(255 122 217 / 0.25) 0 1.5px, transparent 2px) 0 0 / 30px 30px,
+    radial-gradient(circle, rgb(122 224 255 / 0.2) 0 1.5px, transparent 2px) 15px 15px / 30px 30px,
+    var(--color-paper);
+}
+[data-motif="disco"] section[id] {
+  counter-increment: cancion;
+}
+[data-motif="disco"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="disco"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.35) 1px, transparent 1px) 0 0 / 4px 4px,
+    linear-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1px) 0 0 / 4px 4px,
+    radial-gradient(circle at 35% 30%, #fff, #b9bdc9 40%, #5d6070);
+}
+[data-motif="disco"] .motif-sprig::after {
+  content: "Canción " counter(cancion);
+}
+[data-motif="disco"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="disco"] .motif-closing::before {
+  content: "¡Que no pare la música!";
+}
+
+/* Cuaderno de viaje: cada sección es una etapa. */
+[data-motif="cuaderno"] {
+  counter-reset: etapa;
+}
+[data-motif="cuaderno"] .motif-hero {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 25px, rgb(122 74 44 / 0.07) 25px 26px),
+    var(--color-paper);
+}
+[data-motif="cuaderno"] section[id] {
+  counter-increment: etapa;
+}
+[data-motif="cuaderno"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cuaderno"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.8rem;
+  border: 1.5px dashed var(--color-gold);
+  border-radius: 2px;
+}
+[data-motif="cuaderno"] .motif-sprig::after {
+  content: "Etapa " counter(etapa);
+}
+[data-motif="cuaderno"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cuaderno"] .motif-closing::before {
+  content: "Nos vemos en el destino";
+}
+
+@keyframes disco-spin {
+  to {
+    background-position:
+      48px 0,
+      0 0,
+      0 0;
+  }
+}
+@keyframes disco-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+}
+@keyframes journal-turn {
+  from {
+    transform: perspective(600px) rotateY(-70deg);
+    transform-origin: left center;
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Piñata: cada sección es un caramelo. */
+[data-motif="pinata"] {
+  counter-reset: caramelo;
+}
+[data-motif="pinata"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(255 93 143 / 0.25) 0 2px, transparent 2.5px) 0 0 / 24px 24px,
+    radial-gradient(circle, rgb(76 201 240 / 0.25) 0 2px, transparent 2.5px) 12px 12px / 24px 24px,
+    var(--color-paper);
+}
+[data-motif="pinata"] section[id] {
+  counter-increment: caramelo;
+}
+[data-motif="pinata"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="pinata"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc93c 0 33%, var(--color-gold) 33% 66%, #4cc9f0 66%);
+}
+[data-motif="pinata"] .motif-sprig::after {
+  content: "Caramelo " counter(caramelo);
+}
+[data-motif="pinata"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="pinata"] .motif-closing::before {
+  content: "¡Otro golpe!";
+}
+
+/* Lluvia de arroz: cada sección es un puñado. */
+[data-motif="arroz"] {
+  counter-reset: punado;
+}
+[data-motif="arroz"] .motif-hero {
+  background:
+    radial-gradient(ellipse 1.5px 3px, rgb(107 90 60 / 0.18) 90%, transparent) 0 0 / 18px 22px,
+    var(--color-paper);
+}
+[data-motif="arroz"] section[id] {
+  counter-increment: punado;
+}
+[data-motif="arroz"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="arroz"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background:
+    radial-gradient(ellipse 2px 4px at 30% 30%, var(--color-gold) 90%, transparent),
+    radial-gradient(ellipse 2px 4px at 70% 40%, var(--color-gold) 90%, transparent),
+    radial-gradient(ellipse 2px 4px at 45% 75%, var(--color-gold) 90%, transparent);
+}
+[data-motif="arroz"] .motif-sprig::after {
+  content: "Puñado " counter(punado);
+}
+[data-motif="arroz"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="arroz"] .motif-closing::before {
+  content: "¡Vivan los novios!";
+}
+
+/* Vela: cada sección es una llama. */
+[data-motif="vela"] {
+  counter-reset: llama;
+}
+[data-motif="vela"] .motif-hero {
+  background:
+    radial-gradient(circle at 50% 0, rgb(255 194 74 / 0.18), transparent 60%), var(--color-paper);
+}
+[data-motif="vela"] section[id] {
+  counter-increment: llama;
+}
+[data-motif="vela"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="vela"] .motif-sprig::before {
+  content: "";
+  width: 0.7rem;
+  height: 1.1rem;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(ellipse at 50% 75%, #fffbe0, var(--color-gold) 50%, #ff7a1a);
+  box-shadow: 0 0 10px 2px rgb(255 180 80 / 0.45);
+}
+[data-motif="vela"] .motif-sprig::after {
+  content: "Llama " counter(llama);
+}
+[data-motif="vela"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="vela"] .motif-closing::before {
+  content: "Que se cumpla el deseo";
+}
+
+@keyframes candy-fall {
+  from {
+    translate: 0 -260px;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes rice-fall {
+  from {
+    translate: 0 -10px;
+  }
+  to {
+    translate: 0 105svh;
+  }
+}
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(-2deg);
+  }
+  50% {
+    transform: scaleY(1.12) rotate(2deg);
+  }
+}
+@keyframes smoke-rise {
+  from {
+    translate: 0 0;
+    opacity: 0.9;
+  }
+  to {
+    translate: 0 -60px;
+    opacity: 0;
+  }
+}
+
+/* Columpio: cada sección es un vaivén. */
+[data-motif="columpio"] {
+  counter-reset: vaiven;
+}
+[data-motif="columpio"] .motif-hero {
+  background: linear-gradient(180deg, #e4f0f4, var(--color-paper) 70%);
+}
+[data-motif="columpio"] section[id] {
+  counter-increment: vaiven;
+}
+[data-motif="columpio"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="columpio"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 1rem;
+  border-inline: 1.5px solid var(--color-ink);
+  border-bottom: 4px solid #a8764a;
+}
+[data-motif="columpio"] .motif-sprig::after {
+  content: "Vaivén " counter(vaiven);
+}
+[data-motif="columpio"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="columpio"] .motif-closing::before {
+  content: "¡Más alto!";
+}
+
+/* Semáforo: cada sección es un cruce. */
+[data-motif="semaforo"] {
+  counter-reset: cruce;
+}
+[data-motif="semaforo"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 40px, rgb(241 242 244 / 0.05) 40px 60px),
+    var(--color-paper);
+}
+[data-motif="semaforo"] section[id] {
+  counter-increment: cruce;
+}
+[data-motif="semaforo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="semaforo"] .motif-sprig::before {
+  content: "";
+  width: 0.6rem;
+  height: 1.3rem;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 50% 18%, #ff4b3e 0 0.16rem, transparent 0.18rem),
+    radial-gradient(circle at 50% 50%, #ffb627 0 0.16rem, transparent 0.18rem),
+    radial-gradient(circle at 50% 82%, #3ddc84 0 0.16rem, transparent 0.18rem), #111317;
+}
+[data-motif="semaforo"] .motif-sprig::after {
+  content: "Cruce " counter(cruce);
+}
+[data-motif="semaforo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="semaforo"] .motif-closing::before {
+  content: "¡En verde, a la fiesta!";
+}
+
+/* Paraguas: cada sección es un chaparrón. */
+[data-motif="paraguas"] {
+  counter-reset: chaparron;
+}
+[data-motif="paraguas"] .motif-hero {
+  background: linear-gradient(180deg, #cfe6f2, var(--color-paper) 70%);
+}
+[data-motif="paraguas"] section[id] {
+  counter-increment: chaparron;
+}
+[data-motif="paraguas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="paraguas"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.8rem;
+  border-radius: 999px 999px 0 0;
+  background: var(--color-gold);
+}
+[data-motif="paraguas"] .motif-sprig::after {
+  content: "Chaparrón " counter(chaparron);
+}
+[data-motif="paraguas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="paraguas"] .motif-closing::before {
+  content: "Ya ha salido el sol";
+}
+
+@keyframes swing-arc {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes rain-fall {
+  from {
+    translate: 0 -20px;
+  }
+  to {
+    translate: 0 105svh;
+  }
+}
+
+/* Cascanueces: cada sección es un capítulo del cuento. */
+[data-motif="cascanueces"] {
+  counter-reset: capitulo;
+}
+[data-motif="cascanueces"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.12) 0 1.5px, transparent 2px) 0 0 / 34px 34px,
+    var(--color-paper);
+}
+[data-motif="cascanueces"] section[id] {
+  counter-increment: capitulo;
+}
+[data-motif="cascanueces"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cascanueces"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 0.9rem;
+  border-radius: 45%;
+  background: radial-gradient(circle at 35% 30%, #b07a42, #6b4320);
+}
+[data-motif="cascanueces"] .motif-sprig::after {
+  content: "Capítulo " counter(capitulo);
+}
+[data-motif="cascanueces"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cascanueces"] .motif-closing::before {
+  content: "Y fueron felices";
+}
+
+/* Hamaca: cada sección es una siesta. */
+[data-motif="hamaca"] {
+  counter-reset: siesta;
+}
+[data-motif="hamaca"] .motif-hero {
+  background: linear-gradient(180deg, #ffd7a8, var(--color-paper) 70%);
+}
+[data-motif="hamaca"] section[id] {
+  counter-increment: siesta;
+}
+[data-motif="hamaca"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="hamaca"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 0.6rem;
+  border-radius: 0 0 999px 999px;
+  background: var(--color-gold);
+}
+[data-motif="hamaca"] .motif-sprig::after {
+  content: "Siesta " counter(siesta);
+}
+[data-motif="hamaca"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="hamaca"] .motif-closing::before {
+  content: "Sin prisa";
+}
+
+/* Cesta de pícnic: cada sección es un bocado. */
+[data-motif="picnic"] {
+  counter-reset: bocado;
+}
+[data-motif="picnic"] .motif-hero {
+  background:
+    repeating-linear-gradient(0deg, rgb(200 50 50 / 0.07) 0 24px, transparent 24px 48px),
+    repeating-linear-gradient(90deg, rgb(200 50 50 / 0.07) 0 24px, transparent 24px 48px),
+    var(--color-paper);
+}
+[data-motif="picnic"] section[id] {
+  counter-increment: bocado;
+}
+[data-motif="picnic"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="picnic"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  background:
+    repeating-linear-gradient(0deg, var(--color-gold) 0 3px, transparent 3px 6px),
+    repeating-linear-gradient(90deg, rgb(168 36 58 / 0.5) 0 3px, transparent 3px 6px);
+}
+[data-motif="picnic"] .motif-sprig::after {
+  content: "Bocado " counter(bocado);
+}
+[data-motif="picnic"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="picnic"] .motif-closing::before {
+  content: "¡Que aproveche!";
+}
+
+@keyframes hammock-rock {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Molinillo: cada sección es una ráfaga. */
+[data-motif="molinillo"] {
+  counter-reset: rafaga;
+}
+[data-motif="molinillo"] .motif-hero {
+  background: linear-gradient(180deg, #dff3f7, var(--color-paper) 70%);
+}
+[data-motif="molinillo"] section[id] {
+  counter-increment: rafaga;
+}
+[data-motif="molinillo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="molinillo"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: conic-gradient(#ff6b6b 0 25%, #ffd166 0 50%, #06d6a0 0 75%, #118ab2 0);
+}
+[data-motif="molinillo"] .motif-sprig::after {
+  content: "Ráfaga " counter(rafaga);
+}
+[data-motif="molinillo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="molinillo"] .motif-closing::before {
+  content: "¡Sopla otra vez!";
+}
+
+/* Candado del amor: cada sección es un candado del puente. */
+[data-motif="candado"] {
+  counter-reset: candado;
+}
+[data-motif="candado"] .motif-hero {
+  background: linear-gradient(180deg, #f6d7c3, var(--color-paper) 70%);
+}
+[data-motif="candado"] section[id] {
+  counter-increment: candado;
+}
+[data-motif="candado"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="candado"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.1rem;
+  border-radius: 3px;
+  background: var(--color-gold);
+  border-top: 3px solid #8f8f99;
+}
+[data-motif="candado"] .motif-sprig::after {
+  content: "Candado " counter(candado);
+}
+[data-motif="candado"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="candado"] .motif-closing::before {
+  content: "La llave, al río";
+}
+
+/* Gramola: cada sección es una canción de la lista. */
+[data-motif="gramola"] {
+  counter-reset: disco;
+}
+[data-motif="gramola"] .motif-hero {
+  background:
+    radial-gradient(circle at 50% 0, rgb(255 158 61 / 0.2), transparent 60%), var(--color-paper);
+}
+[data-motif="gramola"] section[id] {
+  counter-increment: disco;
+}
+[data-motif="gramola"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="gramola"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-gold) 0 22%, #1a1a1a 24%);
+}
+[data-motif="gramola"] .motif-sprig::after {
+  content: "Disco " counter(disco);
+}
+[data-motif="gramola"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="gramola"] .motif-closing::before {
+  content: "Otra moneda, por favor";
+}
+
+@keyframes pinwheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Huellas en la arena: cada sección es un paso. */
+[data-motif="huellas"] {
+  counter-reset: paso;
+}
+[data-motif="huellas"] .motif-hero {
+  background: linear-gradient(180deg, #bfe3ea, var(--color-paper) 40%);
+}
+[data-motif="huellas"] section[id] {
+  counter-increment: paso;
+}
+[data-motif="huellas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="huellas"] .motif-sprig::before {
+  content: "";
+  width: 0.7rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+[data-motif="huellas"] .motif-sprig::after {
+  content: "Paso " counter(paso);
+}
+[data-motif="huellas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="huellas"] .motif-closing::before {
+  content: "Juntos hasta la orilla";
+}
+/* Nevera: cada sección es una balda. */
+[data-motif="nevera"] {
+  counter-reset: balda;
+}
+[data-motif="nevera"] .motif-hero {
+  background: linear-gradient(180deg, #e7f1ee, var(--color-paper) 70%);
+}
+[data-motif="nevera"] section[id] {
+  counter-increment: balda;
+}
+[data-motif="nevera"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="nevera"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 1.2rem;
+  border-radius: 4px;
+  background: var(--color-gold);
+  box-shadow: inset 0 0.45rem 0 -0.35rem #fff;
+}
+[data-motif="nevera"] .motif-sprig::after {
+  content: "Balda " counter(balda);
+}
+[data-motif="nevera"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="nevera"] .motif-closing::before {
+  content: "No tocar la tarta";
+}
+/* Tetera: cada sección es una taza. */
+[data-motif="tetera"] {
+  counter-reset: taza;
+}
+[data-motif="tetera"] .motif-hero {
+  background: radial-gradient(circle at 50% 0, #fbf1e6, var(--color-paper) 70%);
+}
+[data-motif="tetera"] section[id] {
+  counter-increment: taza;
+}
+[data-motif="tetera"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tetera"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 0.8rem;
+  border-radius: 0 0 999px 999px;
+  background: var(--color-gold);
+}
+[data-motif="tetera"] .motif-sprig::after {
+  content: "Taza " counter(taza);
+}
+[data-motif="tetera"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="tetera"] .motif-closing::before {
+  content: "Otra tacita";
+}
+/* Pompas de jabón: cada sección es una pompa. */
+[data-motif="pompas"] {
+  counter-reset: pompa;
+}
+[data-motif="pompas"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(179 48 106 / 0.08) 0 6px, transparent 7px) 0 0 / 60px 60px,
+    var(--color-paper);
+}
+[data-motif="pompas"] section[id] {
+  counter-increment: pompa;
+}
+[data-motif="pompas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="pompas"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  background: radial-gradient(circle at 30% 25%, #fff, rgb(200 225 250 / 0.6) 60%);
+}
+[data-motif="pompas"] .motif-sprig::after {
+  content: "Pompa " counter(pompa);
+}
+[data-motif="pompas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="pompas"] .motif-closing::before {
+  content: "¡No las explotes!";
+}
+/* Herradura: cada sección es un trébol. */
+[data-motif="herradura"] {
+  counter-reset: trebol;
+}
+[data-motif="herradura"] .motif-hero {
+  background: linear-gradient(180deg, #f3efe2, var(--color-paper) 70%);
+}
+[data-motif="herradura"] section[id] {
+  counter-increment: trebol;
+}
+[data-motif="herradura"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="herradura"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background:
+    radial-gradient(circle at 50% 25%, var(--color-gold) 0 0.22rem, transparent 0.24rem),
+    radial-gradient(circle at 25% 50%, var(--color-gold) 0 0.22rem, transparent 0.24rem),
+    radial-gradient(circle at 75% 50%, var(--color-gold) 0 0.22rem, transparent 0.24rem),
+    radial-gradient(circle at 50% 75%, var(--color-gold) 0 0.22rem, transparent 0.24rem);
+}
+[data-motif="herradura"] .motif-sprig::after {
+  content: "Trébol " counter(trebol);
+}
+[data-motif="herradura"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="herradura"] .motif-closing::before {
+  content: "Que no se escape la suerte";
+}
+/* Grulla de papel: cada sección es un pliegue. */
+[data-motif="grulla"] {
+  counter-reset: doblez;
+}
+[data-motif="grulla"] .motif-hero {
+  background: linear-gradient(180deg, #f7f2ea, var(--color-paper) 70%);
+}
+[data-motif="grulla"] section[id] {
+  counter-increment: doblez;
+}
+[data-motif="grulla"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="grulla"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 1rem;
+  background: var(--color-gold);
+  clip-path: polygon(0 40%, 38% 50%, 50% 0, 62% 50%, 100% 40%, 58% 62%, 50% 100%, 42% 62%);
+}
+[data-motif="grulla"] .motif-sprig::after {
+  content: "Pliegue " counter(doblez);
+}
+[data-motif="grulla"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="grulla"] .motif-closing::before {
+  content: "Que se cumpla el deseo";
+}
+@keyframes bubble-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+/* Campanas: cada sección es un repique. */
+[data-motif="campanas"] {
+  counter-reset: repique;
+}
+[data-motif="campanas"] .motif-hero {
+  background: linear-gradient(180deg, #e9eef4, var(--color-paper) 70%);
+}
+[data-motif="campanas"] section[id] {
+  counter-increment: repique;
+}
+[data-motif="campanas"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="campanas"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.1rem;
+  background: var(--color-gold);
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    62% 12%,
+    85% 30%,
+    92% 85%,
+    100% 100%,
+    0 100%,
+    8% 85%,
+    15% 30%,
+    38% 12%
+  );
+}
+[data-motif="campanas"] .motif-sprig::after {
+  content: "Repique " counter(repique);
+}
+[data-motif="campanas"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="campanas"] .motif-closing::before {
+  content: "¡Din, don!";
+}
+/* Hilo rojo: cada sección es un nudo. */
+[data-motif="hilo"] {
+  counter-reset: nudo;
+}
+[data-motif="hilo"] .motif-hero {
+  background: linear-gradient(180deg, #fbf3ee, var(--color-paper) 70%);
+}
+[data-motif="hilo"] section[id] {
+  counter-increment: nudo;
+}
+[data-motif="hilo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="hilo"] .motif-sprig::before {
+  content: "";
+  width: 1.4rem;
+  height: 0.6rem;
+  border-bottom: 2px solid var(--color-gold);
+  border-radius: 0 0 50% 50%;
+}
+[data-motif="hilo"] .motif-sprig::after {
+  content: "Nudo " counter(nudo);
+}
+[data-motif="hilo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="hilo"] .motif-closing::before {
+  content: "Atados para siempre";
+}
+/* Pajarera: cada sección es un vuelo. */
+[data-motif="pajarera"] {
+  counter-reset: vuelo;
+}
+[data-motif="pajarera"] .motif-hero {
+  background: linear-gradient(180deg, #eef5f0, var(--color-paper) 70%);
+}
+[data-motif="pajarera"] section[id] {
+  counter-increment: vuelo;
+}
+[data-motif="pajarera"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="pajarera"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.7rem;
+  background: var(--color-gold);
+  clip-path: polygon(0 60%, 40% 40%, 55% 0, 65% 40%, 100% 20%, 70% 70%, 30% 100%);
+}
+[data-motif="pajarera"] .motif-sprig::after {
+  content: "Vuelo " counter(vuelo);
+}
+[data-motif="pajarera"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="pajarera"] .motif-closing::before {
+  content: "Libres y juntos";
+}
+@keyframes bell-left {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes bell-right {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+/* Persiana: cada sección es una lama. */
+[data-motif="persiana"] {
+  counter-reset: lama;
+}
+[data-motif="persiana"] .motif-hero {
+  background: linear-gradient(180deg, #ffd9a0, var(--color-paper) 60%);
+}
+[data-motif="persiana"] section[id] {
+  counter-increment: lama;
+}
+[data-motif="persiana"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="persiana"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1rem;
+  background: repeating-linear-gradient(180deg, var(--color-gold) 0 2px, transparent 2px 4px);
+}
+[data-motif="persiana"] .motif-sprig::after {
+  content: "Lama " counter(lama);
+}
+[data-motif="persiana"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="persiana"] .motif-closing::before {
+  content: "Que amanezca pronto";
+}
+/* Reloj de cuco: cada sección es una hora. */
+[data-motif="cuco"] {
+  counter-reset: hora-cuco;
+}
+[data-motif="cuco"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 38px, rgb(90 58 32 / 0.05) 38px 40px),
+    var(--color-paper);
+}
+[data-motif="cuco"] section[id] {
+  counter-increment: hora-cuco;
+}
+[data-motif="cuco"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cuco"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  background: linear-gradient(var(--color-gold), var(--color-gold)) 50% 20% / 2px 40% no-repeat;
+}
+[data-motif="cuco"] .motif-sprig::after {
+  content: "Hora " counter(hora-cuco);
+}
+[data-motif="cuco"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cuco"] .motif-closing::before {
+  content: "¡Cucú!";
+}
+/* Pizarra: cada sección es una lección. */
+[data-motif="tiza"] {
+  counter-reset: leccion;
+}
+[data-motif="tiza"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #2f4a3c, var(--color-paper) 70%);
+}
+[data-motif="tiza"] section[id] {
+  counter-increment: leccion;
+}
+[data-motif="tiza"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tiza"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.4rem;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+[data-motif="tiza"] .motif-sprig::after {
+  content: "Lección " counter(leccion);
+}
+[data-motif="tiza"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="tiza"] .motif-closing::before {
+  content: "Lección aprendida";
+}
+@keyframes cuckoo-out {
+  from {
+    translate: -14px 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+/* Noria: cada sección es una vuelta. */
+[data-motif="noria"] {
+  counter-reset: vuelta;
+}
+[data-motif="noria"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(255 122 166 / 0.22) 0 1.5px, transparent 2px) 0 0 / 28px 28px,
+    var(--color-paper);
+}
+[data-motif="noria"] section[id] {
+  counter-increment: vuelta;
+}
+[data-motif="noria"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="noria"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  background: radial-gradient(circle, var(--color-gold) 0 0.15rem, transparent 0.17rem);
+}
+[data-motif="noria"] .motif-sprig::after {
+  content: "Vuelta " counter(vuelta);
+}
+[data-motif="noria"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="noria"] .motif-closing::before {
+  content: "¡Otra vuelta!";
+}
+/* Sombrero de mago: cada sección es un truco. */
+[data-motif="mago"] {
+  counter-reset: truco;
+}
+[data-motif="mago"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #5a1a2e, var(--color-paper) 70%);
+}
+[data-motif="mago"] section[id] {
+  counter-increment: truco;
+}
+[data-motif="mago"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="mago"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 50% 100% / 100% 20% no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 50% 0 / 60% 80% no-repeat;
+}
+[data-motif="mago"] .motif-sprig::after {
+  content: "Truco " counter(truco);
+}
+[data-motif="mago"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="mago"] .motif-closing::before {
+  content: "¡Tachán!";
+}
+/* Postre flambeado: cada sección es un plato. */
+[data-motif="flambeado"] {
+  counter-reset: plato;
+}
+[data-motif="flambeado"] .motif-hero {
+  background:
+    radial-gradient(circle at 50% 0, rgb(255 154 60 / 0.2), transparent 60%), var(--color-paper);
+}
+[data-motif="flambeado"] section[id] {
+  counter-increment: plato;
+}
+[data-motif="flambeado"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="flambeado"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+[data-motif="flambeado"] .motif-sprig::after {
+  content: "Plato " counter(plato);
+}
+[data-motif="flambeado"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="flambeado"] .motif-closing::before {
+  content: "¡Que aproveche!";
+}
+/* Acuario: cada sección es una burbuja. */
+[data-motif="acuario"] {
+  counter-reset: burbuja;
+}
+[data-motif="acuario"] .motif-hero {
+  background: linear-gradient(180deg, #d9f0f5, var(--color-paper) 70%);
+}
+[data-motif="acuario"] section[id] {
+  counter-increment: burbuja;
+}
+[data-motif="acuario"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="acuario"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 0.7rem;
+  background: var(--color-gold);
+  clip-path: polygon(0 50%, 25% 10%, 65% 0, 80% 30%, 100% 0, 100% 100%, 80% 70%, 65% 100%, 25% 90%);
+}
+[data-motif="acuario"] .motif-sprig::after {
+  content: "Burbuja " counter(burbuja);
+}
+[data-motif="acuario"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="acuario"] .motif-closing::before {
+  content: "Nadando juntos";
+}
+/* Huerto: cada sección es un brote. */
+[data-motif="huerto"] {
+  counter-reset: brote;
+}
+[data-motif="huerto"] .motif-hero {
+  background: linear-gradient(180deg, #eaf3e0, var(--color-paper) 70%);
+}
+[data-motif="huerto"] section[id] {
+  counter-increment: brote;
+}
+[data-motif="huerto"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="huerto"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.1rem;
+  background:
+    radial-gradient(ellipse 0.35rem 0.2rem at 30% 35%, var(--color-gold) 90%, transparent),
+    radial-gradient(ellipse 0.35rem 0.2rem at 70% 25%, var(--color-gold) 90%, transparent),
+    linear-gradient(var(--color-gold), var(--color-gold)) 50% 100% / 2px 70% no-repeat;
+}
+[data-motif="huerto"] .motif-sprig::after {
+  content: "Brote " counter(brote);
+}
+[data-motif="huerto"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="huerto"] .motif-closing::before {
+  content: "Buena cosecha";
+}
+/* Telefonillo: cada sección es un piso. */
+[data-motif="portero"] {
+  counter-reset: piso;
+}
+[data-motif="portero"] .motif-hero {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgb(90 68 24 / 0.06) 22px 24px),
+    var(--color-paper);
+}
+[data-motif="portero"] section[id] {
+  counter-increment: piso;
+}
+[data-motif="portero"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="portero"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  background: #d9c48a;
+}
+[data-motif="portero"] .motif-sprig::after {
+  content: "Piso " counter(piso);
+}
+[data-motif="portero"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="portero"] .motif-closing::before {
+  content: "¡Sube, sube!";
+}
+/* Trenecito: cada sección es una estación. */
+[data-motif="trenecito"] {
+  counter-reset: estacion;
+}
+[data-motif="trenecito"] .motif-hero {
+  background: linear-gradient(180deg, #eef4f8, var(--color-paper) 70%);
+}
+[data-motif="trenecito"] section[id] {
+  counter-increment: estacion;
+}
+[data-motif="trenecito"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="trenecito"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-gold) 0 48%, transparent 48% 52%, #e4572e 52%);
+}
+[data-motif="trenecito"] .motif-sprig::after {
+  content: "Estación " counter(estacion);
+}
+[data-motif="trenecito"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="trenecito"] .motif-closing::before {
+  content: "¡Chu, chu!";
+}
+/* Tarro de luciérnagas: cada sección es una luz. */
+[data-motif="tarro"] {
+  counter-reset: luz;
+}
+[data-motif="tarro"] .motif-hero {
+  background:
+    radial-gradient(circle, rgb(246 240 138 / 0.25) 0 1.5px, transparent 2px) 0 0 / 34px 34px,
+    var(--color-paper);
+}
+[data-motif="tarro"] section[id] {
+  counter-increment: luz;
+}
+[data-motif="tarro"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tarro"] .motif-sprig::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 10px 3px rgb(246 240 138 / 0.6);
+}
+[data-motif="tarro"] .motif-sprig::after {
+  content: "Luz " counter(luz);
+}
+[data-motif="tarro"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="tarro"] .motif-closing::before {
+  content: "Que no se apague la luz";
+}
+/* Caleidoscopio: cada sección es un cristal. */
+[data-motif="caleidoscopio"] {
+  counter-reset: cristal;
+}
+[data-motif="caleidoscopio"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #2a1f3a, var(--color-paper) 70%);
+}
+[data-motif="caleidoscopio"] section[id] {
+  counter-increment: cristal;
+}
+[data-motif="caleidoscopio"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="caleidoscopio"] .motif-sprig::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    #e4572e 0 17%,
+    #ffc93c 0 33%,
+    #4cc9f0 0 50%,
+    #b388ff 0 67%,
+    #7bd389 0 83%,
+    #ff5d8f 0
+  );
+}
+[data-motif="caleidoscopio"] .motif-sprig::after {
+  content: "Cristal " counter(cristal);
+}
+[data-motif="caleidoscopio"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="caleidoscopio"] .motif-closing::before {
+  content: "Gíralo otra vez";
+}
+@keyframes firefly-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+/* Ramo de globos: cada sección es un globo. */
+[data-motif="globos"] {
+  counter-reset: globo;
+}
+[data-motif="globos"] .motif-hero {
+  background: linear-gradient(180deg, #bfe3f5, var(--color-paper) 70%);
+}
+[data-motif="globos"] section[id] {
+  counter-increment: globo;
+}
+[data-motif="globos"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="globos"] .motif-sprig::before {
+  content: "";
+  width: 0.8rem;
+  height: 1rem;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--color-gold);
+}
+[data-motif="globos"] .motif-sprig::after {
+  content: "Globo " counter(globo);
+}
+[data-motif="globos"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="globos"] .motif-closing::before {
+  content: "Hasta el cielo";
+}
+/* Peonza: cada sección es una vuelta de peonza. */
+[data-motif="peonza"] {
+  counter-reset: giro;
+}
+[data-motif="peonza"] .motif-hero {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 60px, rgb(42 30 18 / 0.04) 60px 62px),
+    var(--color-paper);
+}
+[data-motif="peonza"] section[id] {
+  counter-increment: giro;
+}
+[data-motif="peonza"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="peonza"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.1rem;
+  background: linear-gradient(180deg, var(--color-gold) 0 40%, #ffc93c 40% 60%, #4cc9f0 60%);
+  clip-path: polygon(50% 100%, 0 35%, 50% 0, 100% 35%);
+}
+[data-motif="peonza"] .motif-sprig::after {
+  content: "Giro " counter(giro);
+}
+[data-motif="peonza"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="peonza"] .motif-closing::before {
+  content: "¡Otra vez!";
+}
+/* Castillo de arena: cada sección es una torre. */
+[data-motif="castillo"] {
+  counter-reset: torre;
+}
+[data-motif="castillo"] .motif-hero {
+  background: linear-gradient(180deg, #d9f0f6, var(--color-paper) 70%);
+}
+[data-motif="castillo"] section[id] {
+  counter-increment: torre;
+}
+[data-motif="castillo"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="castillo"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: #d6b47a;
+  clip-path: polygon(
+    0 25%,
+    25% 25%,
+    25% 0,
+    50% 0,
+    50% 25%,
+    75% 25%,
+    75% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+[data-motif="castillo"] .motif-sprig::after {
+  content: "Torre " counter(torre);
+}
+[data-motif="castillo"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="castillo"] .motif-closing::before {
+  content: "Antes de que suba la marea";
+}
+@keyframes top-wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+/* Cámara de carrete: cada sección es un fotograma. */
+[data-motif="carrete"] {
+  counter-reset: fotograma;
+}
+[data-motif="carrete"] .motif-hero {
+  background: linear-gradient(180deg, #f3ede2, var(--color-paper) 70%);
+}
+[data-motif="carrete"] section[id] {
+  counter-increment: fotograma;
+}
+[data-motif="carrete"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="carrete"] .motif-sprig::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.9rem;
+  background:
+    radial-gradient(circle, var(--color-paper) 0 1px, transparent 1.5px) 0 0 / 4px 3px repeat-x,
+    radial-gradient(circle, var(--color-paper) 0 1px, transparent 1.5px) 0 100% / 4px 3px repeat-x,
+    var(--color-gold);
+}
+[data-motif="carrete"] .motif-sprig::after {
+  content: "Fotograma " counter(fotograma);
+}
+[data-motif="carrete"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="carrete"] .motif-closing::before {
+  content: "¡Patata!";
+}
+/* Buzón: cada sección es una carta. */
+[data-motif="buzon"] {
+  counter-reset: carta-buzon;
+}
+[data-motif="buzon"] .motif-hero {
+  background: linear-gradient(180deg, #eef0f2, var(--color-paper) 70%);
+}
+[data-motif="buzon"] section[id] {
+  counter-increment: carta-buzon;
+}
+[data-motif="buzon"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="buzon"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1.1rem;
+  border-radius: 50% 50% 2px 2px;
+  background: var(--color-gold);
+}
+[data-motif="buzon"] .motif-sprig::after {
+  content: "Carta " counter(carta-buzon);
+}
+[data-motif="buzon"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="buzon"] .motif-closing::before {
+  content: "Con acuse de recibo";
+}
+/* Termómetro del amor: cada sección es un grado. */
+[data-motif="termometro"] {
+  counter-reset: grado;
+}
+[data-motif="termometro"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #fbe3e6, var(--color-paper) 70%);
+}
+[data-motif="termometro"] section[id] {
+  counter-increment: grado;
+}
+[data-motif="termometro"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="termometro"] .motif-sprig::before {
+  content: "";
+  width: 0.5rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(0deg, var(--color-gold) 0 60%, #fff7f8 60%);
+  box-shadow: 0 0 0 2px #fff7f8;
+}
+[data-motif="termometro"] .motif-sprig::after {
+  content: "Grado " counter(grado);
+}
+[data-motif="termometro"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="termometro"] .motif-closing::before {
+  content: "Sin remedio";
+}
+@keyframes flash {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Tendedero: cada sección es una pinza. */
+[data-motif="tendedero"] {
+  counter-reset: pinza;
+}
+[data-motif="tendedero"] .motif-hero {
+  background: linear-gradient(180deg, #dcefff, var(--color-paper) 70%);
+}
+[data-motif="tendedero"] section[id] {
+  counter-increment: pinza;
+}
+[data-motif="tendedero"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="tendedero"] .motif-sprig::before {
+  content: "";
+  width: 0.5rem;
+  height: 1.2rem;
+  border-radius: 2px;
+  background: #c9a24f;
+}
+[data-motif="tendedero"] .motif-sprig::after {
+  content: "Pinza " counter(pinza);
+}
+[data-motif="tendedero"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="tendedero"] .motif-closing::before {
+  content: "Recogido y planchado";
+}
+/* Máquina de chicles: cada sección es una bola. */
+[data-motif="chicles"] {
+  counter-reset: bola;
+}
+[data-motif="chicles"] .motif-hero {
+  background: repeating-linear-gradient(45deg, var(--color-paper) 0 20px, #f8dde4 20px 40px);
+}
+[data-motif="chicles"] section[id] {
+  counter-increment: bola;
+}
+[data-motif="chicles"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="chicles"] .motif-sprig::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 15%, var(--color-gold) 20%);
+}
+[data-motif="chicles"] .motif-sprig::after {
+  content: "Bola " counter(bola);
+}
+[data-motif="chicles"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="chicles"] .motif-closing::before {
+  content: "Otra bola, por favor";
+}
+/* Diana: cada sección es un tiro. */
+[data-motif="dardos"] {
+  counter-reset: tiro;
+}
+[data-motif="dardos"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, #3a2a1e, var(--color-paper) 70%);
+}
+[data-motif="dardos"] section[id] {
+  counter-increment: tiro;
+}
+[data-motif="dardos"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="dardos"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c62828 0 20%, #f3ead2 22% 40%, #2f7a4f 42% 60%, #1e1e1e 62%);
+}
+[data-motif="dardos"] .motif-sprig::after {
+  content: "Tiro " counter(tiro);
+}
+[data-motif="dardos"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="dardos"] .motif-closing::before {
+  content: "¡Diana!";
+}
+/* Linterna: cada sección es un rincón. */
+[data-motif="linterna"] {
+  counter-reset: rincon;
+}
+[data-motif="linterna"] .motif-hero {
+  background: radial-gradient(circle at 50% 30%, rgb(255 243 196 / 0.15), var(--color-paper) 60%);
+}
+[data-motif="linterna"] section[id] {
+  counter-increment: rincon;
+}
+[data-motif="linterna"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="linterna"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-gold) 0 30%, transparent 70%);
+}
+[data-motif="linterna"] .motif-sprig::after {
+  content: "Rincón " counter(rincon);
+}
+[data-motif="linterna"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="linterna"] .motif-closing::before {
+  content: "Que no se apague";
+}
+/* Caja fuerte: cada sección es una rueda. */
+[data-motif="cajafuerte"] {
+  counter-reset: rueda;
+}
+[data-motif="cajafuerte"] .motif-hero {
+  background: linear-gradient(180deg, #2a2f38, var(--color-paper) 70%);
+}
+[data-motif="cajafuerte"] section[id] {
+  counter-increment: rueda;
+}
+[data-motif="cajafuerte"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="cajafuerte"] .motif-sprig::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  background: linear-gradient(var(--color-gold), var(--color-gold)) 50% 10% / 2px 40% no-repeat;
+}
+[data-motif="cajafuerte"] .motif-sprig::after {
+  content: "Rueda " counter(rueda);
+}
+[data-motif="cajafuerte"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="cajafuerte"] .motif-closing::before {
+  content: "Combinación guardada";
+}
+/* Patines: cada sección es un impulso. */
+[data-motif="patines"] {
+  counter-reset: impulso;
+}
+[data-motif="patines"] .motif-hero {
+  background: linear-gradient(180deg, #ffe3ef, var(--color-paper) 70%);
+}
+[data-motif="patines"] section[id] {
+  counter-increment: impulso;
+}
+[data-motif="patines"] .motif-sprig {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-motif="patines"] .motif-sprig::before {
+  content: "";
+  width: 1.2rem;
+  height: 1rem;
+  background:
+    radial-gradient(circle at 25% 90%, #f4c542 0 0.14rem, transparent 0.16rem),
+    radial-gradient(circle at 75% 90%, #f4c542 0 0.14rem, transparent 0.16rem),
+    linear-gradient(var(--color-gold), var(--color-gold)) 0 0 / 100% 70% no-repeat;
+}
+[data-motif="patines"] .motif-sprig::after {
+  content: "Impulso " counter(impulso);
+}
+[data-motif="patines"] .motif-closing {
+  display: block;
+  padding-top: 3rem;
+  text-align: center;
+  color: var(--color-gold);
+  font: italic 400 1.75rem / 1 var(--font-display);
+}
+[data-motif="patines"] .motif-closing::before {
+  content: "¡A la pista!";
+}
+@keyframes musicbox-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes boat-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes faro-sweep {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes globe-shake {
+  25% {
+    transform: rotate(-6deg) translateX(-4px);
+  }
+  75% {
+    transform: rotate(6deg) translateX(4px);
+  }
+}
+
 /* ── Carta, pase y apertura de las plantillas de concepto ── */
 
 /* Membrete y despedida de la carta: una línea impresa arriba y otra abajo. */
@@ -1341,6 +5715,597 @@
 [data-motif="semillas"] .concept-carrier-label {
   border-color: transparent;
   color: var(--color-paper);
+}
+
+/* Instantánea: el marco blanco de la foto con su margen ancho abajo. */
+[data-motif="instantanea"] .concept-carrier {
+  background:
+    linear-gradient(var(--color-sand), var(--color-taupe)) 0.8rem 0.8rem / calc(100% - 1.6rem)
+      calc(100% - 4.6rem) no-repeat,
+    #fff;
+  border: 0;
+}
+[data-motif="instantanea"] .concept-carrier-label {
+  border-color: transparent;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+/* Abanico: seda roja con encaje. */
+[data-motif="abanico"] .concept-carrier {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.28) 0 1.5px, transparent 2px) 0 0 / 12px 12px,
+    var(--color-gold);
+  border: 0;
+}
+[data-motif="abanico"] .concept-carrier-label {
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+}
+
+/* Cerillas: la funda azul con la etiqueta de borde rojo. */
+[data-motif="cerillas"] .concept-carrier {
+  background: var(--color-ink);
+  border: 0;
+}
+[data-motif="cerillas"] .concept-carrier-label {
+  border: 2px solid var(--color-gold);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Galleta: papel de arroz con borde rojo. */
+[data-motif="galleta"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Casete: la carcasa negra con la etiqueta crema. */
+[data-motif="casete"] .concept-carrier {
+  background: var(--color-ink);
+  border: 0;
+}
+[data-motif="casete"] .concept-carrier-label {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+/* Botella: vidrio verde. */
+[data-motif="botella"] .concept-carrier {
+  background: linear-gradient(
+    90deg,
+    rgb(90 150 130 / 0.6),
+    rgb(225 245 238 / 0.85) 40%,
+    rgb(90 150 130 / 0.6)
+  );
+  border: 0;
+}
+
+/* Crucigrama: hoja de periódico. */
+[data-motif="crucigrama"] .concept-carrier {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+/* Tren: cartón verde de billete. */
+[data-motif="tren"] .concept-carrier {
+  background: #cfe0c3;
+  border: 0;
+}
+/* Receta: ficha de cocina con renglones. */
+[data-motif="receta"] .concept-carrier {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.5rem,
+      rgb(110 150 190 / 0.3) 1.5rem calc(1.5rem + 1px)
+    ),
+    var(--color-paper);
+  border: 0;
+}
+
+/* Concierto: entrada de papel sobre negro de escenario. */
+[data-motif="concierto"] .concept-carrier {
+  background: #f4f1ea;
+  border: 0;
+}
+[data-motif="concierto"] .concept-carrier-label {
+  color: #16121f;
+  border-color: #16121f;
+}
+/* Feria: cartel con doble borde rojo. */
+[data-motif="feria"] .concept-carrier {
+  background: var(--color-paper);
+  border: 6px double var(--color-gold);
+}
+/* Biblioteca: el bolsillo de cartón del libro. */
+[data-motif="biblioteca"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 0;
+}
+
+/* Llave: placa de terciopelo granate con borde de latón. */
+[data-motif="llave"] .concept-carrier {
+  background: var(--color-gold);
+  border: 3px solid #9c7430;
+}
+[data-motif="llave"] .concept-carrier-label {
+  color: var(--color-paper);
+  border-color: var(--color-paper);
+}
+/* Partitura: papel pautado. */
+[data-motif="partitura"] .concept-carrier {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 0.6rem,
+      rgb(43 38 32 / 0.3) 0.6rem calc(0.6rem + 1px)
+    ),
+    var(--color-paper);
+  border: 0;
+}
+/* Brújula: pergamino de carta náutica. */
+[data-motif="brujula"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-ink);
+}
+
+/* Lacre: papel de carta con un gran lacre burdeos. */
+[data-motif="lacre"] .concept-carrier {
+  background:
+    radial-gradient(
+      circle at 50% 70%,
+      #a83242 0 1.6rem,
+      var(--color-gold) 1.7rem 2.2rem,
+      transparent 2.3rem
+    ),
+    var(--color-ivory);
+  border: 0;
+}
+
+/* Póker: tapete verde. */
+[data-motif="poker"] .concept-carrier {
+  background: radial-gradient(80% 60% at 50% 35%, #1f6b46, #0f3a26 75%);
+  border: 2px solid var(--color-gold);
+}
+/* Calendario de puertas: azul de calendario. */
+[data-motif="adviento"] .concept-carrier {
+  background: var(--color-ink);
+  border: 0;
+}
+[data-motif="adviento"] .concept-carrier-label {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+/* Horóscopo: hoja de periódico. */
+[data-motif="horoscopo"] .concept-carrier {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+
+/* Metro: plano blanco con la línea roja. */
+[data-motif="metro"] .concept-carrier {
+  background:
+    linear-gradient(90deg, transparent 1.2rem, var(--color-gold) 1.2rem 1.7rem, transparent 1.7rem),
+    #fff;
+  border: 0;
+}
+/* Equipaje: cartón de etiqueta. */
+[data-motif="equipaje"] .concept-carrier {
+  background: #e9d7b0;
+  border: 0;
+}
+/* Fidelidad: tarjeta de cartón con borde. */
+[data-motif="fidelidad"] .concept-carrier {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+
+/* Diploma: pergamino con lazo. */
+[data-motif="diploma"] .concept-carrier {
+  background:
+    linear-gradient(90deg, transparent 45%, var(--color-gold) 45% 55%, transparent 55%),
+    var(--color-ivory);
+  border: 0;
+}
+/* Cromos: sobre rojo. */
+[data-motif="cromos"] .concept-carrier {
+  background: linear-gradient(160deg, #e23545, #a3121f);
+  border: 0;
+}
+[data-motif="cromos"] .concept-carrier-label {
+  color: #fff6d8;
+  border-color: #fff6d8;
+}
+/* Bombones: caja de chocolate con papel dorado. */
+[data-motif="bombones"] .concept-carrier {
+  background: #3b1f17;
+  border: 3px solid #d9b25e;
+}
+[data-motif="bombones"] .concept-carrier-label {
+  color: #f3e6d0;
+  border-color: #d9b25e;
+}
+
+/* Teléfono: baquelita roja. */
+[data-motif="telefono"] .concept-carrier {
+  background: var(--color-gold);
+  border: 0;
+}
+[data-motif="telefono"] .concept-carrier-label {
+  color: var(--color-paper);
+  border-color: var(--color-paper);
+}
+/* Radio: madera. */
+[data-motif="radio"] .concept-carrier {
+  background: linear-gradient(180deg, #8a5a2c, #5f3b1c);
+  border: 0;
+}
+[data-motif="radio"] .concept-carrier-label {
+  color: #f6e7c0;
+  border-color: #f6e7c0;
+}
+/* Máquina: hoja de papel. */
+[data-motif="maquina"] .concept-carrier {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+
+/* Puzle: caja de cartón. */
+[data-motif="puzle"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-ink);
+}
+/* Tarta: caja de pastelería con lazo. */
+[data-motif="tarta"] .concept-carrier {
+  background:
+    linear-gradient(90deg, transparent 45%, var(--color-gold) 45% 55%, transparent 55%), #fff;
+  border: 0;
+}
+/* Cine: entrada de color crema. */
+[data-motif="taquilla"] .concept-carrier {
+  background: #f3dfc0;
+  border: 0;
+}
+[data-motif="taquilla"] .concept-carrier-label {
+  color: #3a0f16;
+  border-color: #3a0f16;
+}
+
+/* Globo: tela de rayas roja y amarilla. */
+[data-motif="globo"] .concept-carrier {
+  background: repeating-linear-gradient(90deg, var(--color-gold) 0 1.2rem, #f2c230 1.2rem 2.4rem);
+  border: 0;
+}
+[data-motif="globo"] .concept-carrier-label {
+  background: var(--color-paper);
+}
+/* Bola de nieve: caja de recuerdo. */
+[data-motif="nieve"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-ink);
+}
+/* Brindis: caja de cava. */
+[data-motif="brindis"] .concept-carrier {
+  background: #1d1835;
+  border: 2px solid var(--color-gold);
+}
+
+/* Cometa: sobre de papel de cometa. */
+[data-motif="cometa"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Reloj de arena: estuche de madera. */
+[data-motif="reloj"] .concept-carrier {
+  background: var(--color-cream);
+  border: 3px double var(--color-gold);
+}
+/* Faro: cuaderno del farero. */
+[data-motif="faro"] .concept-carrier {
+  background: #18264a;
+  border: 2px solid var(--color-gold);
+}
+
+/* Caja de música: estuche de terciopelo. */
+[data-motif="musica"] .concept-carrier {
+  background: var(--color-cream);
+  border: 2px solid var(--color-gold);
+}
+/* Farolillo: papel de seda. */
+[data-motif="farolillo"] .concept-carrier {
+  background: #251c44;
+  border: 2px solid var(--color-gold);
+}
+/* Barco de papel: hoja doblada. */
+[data-motif="barco"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-ink);
+}
+
+/* Rama prensada: pliego de herbario. */
+[data-motif="prensado"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid #6b5a3c;
+}
+/* Cartas atadas: sobre de correo. */
+[data-motif="cartas"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Ramo de novia: papel de floristería. */
+[data-motif="ramo"] .concept-carrier {
+  background: var(--color-cream);
+  border: 2px solid var(--color-gold);
+}
+
+/* Estuche de anillos: caja de joyería. */
+[data-motif="anillos"] .concept-carrier {
+  background: #2a1822;
+  border: 2px solid var(--color-gold);
+}
+/* Carné de baile: tarjeta del salón. */
+[data-motif="baile"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Cápsula del tiempo: lata de galletas. */
+[data-motif="capsula"] .concept-carrier {
+  background: var(--color-cream);
+  border: 3px double #5d6b70;
+}
+
+/* Pliego de sellos: sobre certificado. */
+[data-motif="sellos"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Bola de discoteca: lista de la puerta. */
+[data-motif="disco"] .concept-carrier {
+  background: #1d1430;
+  border: 2px solid var(--color-gold);
+}
+/* Cuaderno de viaje: tapa de cuero. */
+[data-motif="cuaderno"] .concept-carrier {
+  background: var(--color-cream);
+  border: 3px solid var(--color-gold);
+}
+
+/* Piñata: bolsa de caramelos. */
+[data-motif="pinata"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Lluvia de arroz: cucurucho de papel. */
+[data-motif="arroz"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Vela: caja de cerillas. */
+[data-motif="vela"] .concept-carrier {
+  background: #271b12;
+  border: 2px solid var(--color-gold);
+}
+
+/* Columpio: tabla de madera. */
+[data-motif="columpio"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid #a8764a;
+}
+/* Semáforo: señal de tráfico. */
+[data-motif="semaforo"] .concept-carrier {
+  background: #252931;
+  border: 2px solid var(--color-gold);
+}
+/* Paraguas: funda de paraguas. */
+[data-motif="paraguas"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+
+/* Cascanueces: caja de juguetes. */
+[data-motif="cascanueces"] .concept-carrier {
+  background: #1b3527;
+  border: 2px solid var(--color-gold);
+}
+/* Hamaca: postal de playa. */
+[data-motif="hamaca"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Cesta de pícnic: mantel de cuadros. */
+[data-motif="picnic"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+
+/* Molinillo: bolsa de la feria. */
+[data-motif="molinillo"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Candado del amor: placa del puente. */
+[data-motif="candado"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Gramola: carátula del disco. */
+[data-motif="gramola"] .concept-carrier {
+  background: #26121c;
+  border: 2px solid var(--color-gold);
+}
+
+/* Huellas en la arena: concha de la orilla. */
+[data-motif="huellas"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Nevera: nota con imán. */
+[data-motif="nevera"] .concept-carrier {
+  background: #fff7a8;
+  border: 2px solid var(--color-gold);
+}
+/* Tetera: caja de té. */
+[data-motif="tetera"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+
+/* Pompas de jabón: bote de pompas. */
+[data-motif="pompas"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Herradura: saco de la suerte. */
+[data-motif="herradura"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+/* Grulla de papel: papel doblado. */
+[data-motif="grulla"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+
+/* Campanas: pregón del campanario. */
+[data-motif="campanas"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+/* Hilo rojo: ovillo de hilo. */
+[data-motif="hilo"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Pajarera: jaula abierta. */
+[data-motif="pajarera"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+
+/* Persiana: bajo la ventana. */
+[data-motif="persiana"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Reloj de cuco: caja del relojero. */
+[data-motif="cuco"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+/* Pizarra: cuaderno de clase. */
+[data-motif="tiza"] .concept-carrier {
+  background: #253a2f;
+  border: 4px solid #8a5a2c;
+}
+
+/* Noria: ticket de la feria. */
+[data-motif="noria"] .concept-carrier {
+  background: #2e2250;
+  border: 2px dashed var(--color-gold);
+}
+/* Sombrero de mago: caja de trucos. */
+[data-motif="mago"] .concept-carrier {
+  background: #2c1622;
+  border: 2px solid var(--color-gold);
+}
+/* Postre flambeado: carta de postres. */
+[data-motif="flambeado"] .concept-carrier {
+  background: #261910;
+  border: 2px solid var(--color-gold);
+}
+
+/* Acuario: bolsa de agua. */
+[data-motif="acuario"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Huerto: cesta de la cosecha. */
+[data-motif="huerto"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Telefonillo: buzón del portal. */
+[data-motif="portero"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+
+/* Trenecito: caja de juguetes. */
+[data-motif="trenecito"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Tarro de luciérnagas: tarro de cristal. */
+[data-motif="tarro"] .concept-carrier {
+  background: #1a2c36;
+  border: 2px solid var(--color-gold);
+}
+/* Caleidoscopio: tubo de cristales. */
+[data-motif="caleidoscopio"] .concept-carrier {
+  background: #221832;
+  border: 2px solid var(--color-gold);
+}
+
+/* Ramo de globos: bolsa de globos. */
+[data-motif="globos"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Peonza: caja de juguetes. */
+[data-motif="peonza"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 3px double var(--color-gold);
+}
+/* Castillo de arena: cubo de playa. */
+[data-motif="castillo"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+
+/* Cámara de carrete: sobre de revelado. */
+[data-motif="carrete"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Buzón: carta certificada. */
+[data-motif="buzon"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Termómetro del amor: botiquín del amor. */
+[data-motif="termometro"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+
+/* Tendedero: cesta de la colada. */
+[data-motif="tendedero"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
+}
+/* Máquina de chicles: bolsa de chuches. */
+[data-motif="chicles"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px solid var(--color-gold);
+}
+/* Diana: caja de dardos. */
+[data-motif="dardos"] .concept-carrier {
+  background: #2a1e14;
+  border: 2px solid var(--color-gold);
+}
+
+/* Linterna: caja de pilas. */
+[data-motif="linterna"] .concept-carrier {
+  background: #1a1e27;
+  border: 2px solid var(--color-gold);
+}
+/* Caja fuerte: expediente secreto. */
+[data-motif="cajafuerte"] .concept-carrier {
+  background: #242830;
+  border: 3px double var(--color-gold);
+}
+/* Patines: bolsa de patinar. */
+[data-motif="patines"] .concept-carrier {
+  background: var(--color-ivory);
+  border: 2px dashed var(--color-gold);
 }
 
 [data-motif-kind="concepto"] .motif-closing > * {

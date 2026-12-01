@@ -122,9 +122,9 @@ const sans = Jost({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Invitaciones eFeLe (demo)", template: "%s | Invitaciones eFeLe" },
-  description: "Prototipo de invitaciones digitales premium para bodas y eventos.",
-  // Prototipo con datos ficticios: no debe indexarse.
+  title: { default: "Invitaciones eFeLe", template: "%s | Invitaciones eFeLe" },
+  description: "Invitaciones de boda digitales que se abren como una carta: sobre, lacre y carta.",
+  // Por defecto nada se indexa; la venta, los ejemplos y los textos legales lo activan con dominio.
   robots: { index: false, follow: false },
 };
 

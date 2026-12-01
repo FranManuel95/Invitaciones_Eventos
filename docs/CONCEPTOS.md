@@ -8,9 +8,38 @@ Rama de trabajo: `claude/tender-franklin-isgz7b` (PR #6 contra `main`, sin fusio
 continuación (Telegrama y Postal, ronda 19) está en `claude/exciting-franklin-43k083`, que parte
 de esa rama y la contiene entera.
 
-**Hechas las quince**: Gaceta, Embarque y Premio (ronda 18), Telegrama y Postal (ronda 19) y
-las diez restantes (ronda 20): Vinilo, Pasaporte, Carta, Mapa, Constelación, Cómic, Cosecha,
-Tarot, Arcade y Semillas. Las fichas de abajo se conservan como referencia de lo que se
+**Hechas las ciento nueve**: Gaceta, Embarque y Premio (ronda 18), Telegrama y Postal (ronda 19),
+las diez de la ronda 20 (Vinilo, Pasaporte, Carta, Mapa, Constelación, Cómic, Cosecha, Tarot,
+Arcade y Semillas) e Instantánea, Abanico, Cerillas, Galleta de la suerte, Casete y Mensaje en una botella (ronda
+38, en `cover/concepts-new.tsx`) y Crucigrama, Billete de tren y Receta de la abuela (ronda 38, en
+`cover/concepts-new2.tsx`) y Entrada de concierto, Cartel de feria y Ficha de biblioteca (ronda
+38, en `cover/concepts-new3.tsx`) y Llave de hotel, Partitura, Brújula y Lacre (ronda 38, en
+`cover/concepts-new4.tsx`) y Póker, Calendario de puertas y Horóscopo (ronda 38, en
+`cover/concepts-new5.tsx`) y Plano de metro, Etiqueta de equipaje y Tarjeta de fidelidad (ronda
+38, en `cover/concepts-new6.tsx`) y Diploma, Sobre de cromos y Caja de bombones (ronda 38, en
+`cover/concepts-new7.tsx`) y Teléfono de disco, Radio antigua y Máquina de escribir (ronda 38, en
+`cover/concepts-new8.tsx`) y Puzle, Tarta nupcial y Entrada de cine (ronda 38, en
+`cover/concepts-new9.tsx`) y Globo aerostático, Bola de nieve y Brindis (ronda 38, en
+`cover/concepts-new10.tsx`) y Cometa, Reloj de arena y Faro (ronda 38, en
+`cover/concepts-new11.tsx`) y Caja de música, Farolillo de papel y Barco de papel (ronda 38, en
+`cover/concepts-new12.tsx`) y Rama prensada, Cartas atadas y Ramo de novia (ronda 38, en
+`cover/concepts-new13.tsx`) y Estuche de anillos, Carné de baile y Cápsula del tiempo (ronda 38,
+en `cover/concepts-new14.tsx`) y Pliego de sellos, Bola de discoteca y Cuaderno de viaje (ronda 38,
+en `cover/concepts-new15.tsx`) y Piñata, Lluvia de arroz y Vela (ronda 38, en
+`cover/concepts-new16.tsx`) y Columpio, Semáforo y Paraguas (ronda 38, en
+`cover/concepts-new17.tsx`) y Cascanueces, Hamaca y Cesta de pícnic (ronda 38, en
+`cover/concepts-new18.tsx`) y Molinillo de viento, Candado del amor y Gramola (ronda 38, en
+`cover/concepts-new19.tsx`) y Huellas en la arena, Nevera y Tetera (ronda 38, en
+`cover/concepts-new20.tsx`) y Pompas de jabón, Herradura y Grulla de papel (ronda 38, en
+`cover/concepts-new21.tsx`) y Campanas, Hilo rojo y Pajarera (ronda 38, en
+`cover/concepts-new22.tsx`) y Persiana, Reloj de cuco y Pizarra (ronda 38, en
+`cover/concepts-new23.tsx`) y Noria, Sombrero de mago y Postre flambeado (ronda 38, en
+`cover/concepts-new24.tsx`) y Acuario, Huerto y Telefonillo (ronda 38, en
+`cover/concepts-new25.tsx`) y Trenecito, Tarro de luciérnagas y Caleidoscopio (ronda 38, en
+`cover/concepts-new26.tsx`) y Ramo de globos, Peonza y Castillo de arena (ronda 38, en
+`cover/concepts-new27.tsx`) y Cámara de carrete, Buzón y Termómetro del amor (ronda 38, en
+`cover/concepts-new28.tsx`) y Tendedero, Máquina de chicles y Diana (ronda 38, en
+`cover/concepts-new29.tsx`). Las fichas de abajo se conservan como referencia de lo que se
 construyó; lo que queda es lo de «Pendiente en las que ya existen», que vale para todas.
 
 Dónde está cada cosa ahora: piezas comunes en `cover/concept-kit.tsx`; portadas en
@@ -361,6 +390,31 @@ las pruebas de contraste y ajustar.
   pampa) sirven de ilustración; están recortadas en `public/acuarelas/` (tres) y el resto, en la
   cuenta de Higgsfield. Enlaza con un detalle real: regalar semillas a los invitados.
 - **Dificultad**: media.
+
+## Ideas para la siguiente tanda (después de la ronda 38)
+
+Objetos reconocibles en un segundo y con un gesto que solo tiene sentido en ellos:
+
+Hechas en la ronda 38: Galleta de la suerte, Casete, Crucigrama, Receta, Billete de tren,
+Entrada de concierto, Cartel de feria, Ficha de biblioteca, Llave de hotel, Partitura, Brújula,
+Cometa, Reloj de arena, Faro, Caja de música, Farolillo de papel, Barco de papel, Rama prensada,
+Cartas atadas, Ramo de novia, Estuche de anillos, Carné de baile, Cápsula del tiempo, Pliego de
+sellos, Bola de discoteca, Cuaderno de viaje, Piñata, Lluvia de arroz, Vela, Columpio, Semáforo y
+Paraguas, Cascanueces, Hamaca, Cesta de pícnic, Molinillo de viento, Candado del amor, Gramola,
+Huellas en la arena, Nevera, Tetera, Pompas de jabón, Herradura, Grulla de papel, Campanas, Hilo
+rojo, Pajarera, Persiana, Reloj de cuco, Pizarra, Noria, Sombrero de mago, Postre flambeado,
+Acuario, Huerto, Telefonillo, Trenecito, Tarro de luciérnagas, Caleidoscopio, Ramo de globos,
+Peonza y Castillo de arena. El vídeo del lacre que se estampa ya es la portada Lacre. Quedan por
+probar:
+
+Hechas también Cámara de carrete, Buzón, Termómetro del amor, Tendedero, Máquina de chicles y
+Diana (el barco en una botella se descarta por parecerse a Mensaje en una botella). Siguientes:
+
+Hechas también Linterna, Caja fuerte y Patines. **Se acabó la cantidad**: las últimas tandas
+salieron con el mismo esqueleto, gestos de solo botón y dibujos planos. Se ocultan del muestrario
+(siguen funcionando con `?plantilla=` y en los eventos que ya las usan): Cometa, Reloj de arena, Barco de papel, Ramo de novia, Estuche de anillos, Piñata, Lluvia de arroz, Columpio, Hamaca, Molinillo de viento, Candado del amor, Huellas en la arena, Nevera, Pompas de jabón, Herradura, Grulla de papel, Hilo rojo, Pizarra, Postre flambeado, Acuario, Huerto, Telefonillo, Trenecito, Tarro de luciérnagas, Ramo de globos, Peonza, Castillo de arena, Cámara de carrete, Termómetro del amor, Tendedero, Máquina de chicles, Diana, Linterna, Caja fuerte y Patines. Se quedan
+25 de las nuevas, que son las que se pulen: un gesto de verdad con el dedo, más detalle en el
+dibujo y un interior propio. Antes de añadir otra, que esté al nivel de las primeras.
 
 ## Por dónde empezar
 

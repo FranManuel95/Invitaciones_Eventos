@@ -22,6 +22,36 @@ import {
   yearOf,
   type ConceptProps,
 } from "./concept-kit";
+import { NEW_COVERS } from "./concepts-new";
+import { MORE_NEW_COVERS } from "./concepts-new2";
+import { THIRD_NEW_COVERS } from "./concepts-new3";
+import { FOURTH_NEW_COVERS } from "./concepts-new4";
+import { FIFTH_NEW_COVERS } from "./concepts-new5";
+import { SIXTH_NEW_COVERS } from "./concepts-new6";
+import { SEVENTH_NEW_COVERS } from "./concepts-new7";
+import { EIGHTH_NEW_COVERS } from "./concepts-new8";
+import { NINTH_NEW_COVERS } from "./concepts-new9";
+import { TENTH_NEW_COVERS } from "./concepts-new10";
+import { ELEVENTH_NEW_COVERS } from "./concepts-new11";
+import { TWELFTH_NEW_COVERS } from "./concepts-new12";
+import { THIRTEENTH_NEW_COVERS } from "./concepts-new13";
+import { FOURTEENTH_NEW_COVERS } from "./concepts-new14";
+import { FIFTEENTH_NEW_COVERS } from "./concepts-new15";
+import { SIXTEENTH_NEW_COVERS } from "./concepts-new16";
+import { SEVENTEENTH_NEW_COVERS } from "./concepts-new17";
+import { EIGHTEENTH_NEW_COVERS } from "./concepts-new18";
+import { NINETEENTH_NEW_COVERS } from "./concepts-new19";
+import { TWENTIETH_NEW_COVERS } from "./concepts-new20";
+import { TWENTYFIRST_NEW_COVERS } from "./concepts-new21";
+import { TWENTYSECOND_NEW_COVERS } from "./concepts-new22";
+import { TWENTYTHIRD_NEW_COVERS } from "./concepts-new23";
+import { TWENTYFOURTH_NEW_COVERS } from "./concepts-new24";
+import { TWENTYFIFTH_NEW_COVERS } from "./concepts-new25";
+import { TWENTYSIXTH_NEW_COVERS } from "./concepts-new26";
+import { TWENTYSEVENTH_NEW_COVERS } from "./concepts-new27";
+import { TWENTYEIGHTH_NEW_COVERS } from "./concepts-new28";
+import { TWENTYNINTH_NEW_COVERS } from "./concepts-new29";
+import { THIRTIETH_NEW_COVERS } from "./concepts-new30";
 import { MAP_COVERS } from "./concepts-play";
 
 /*
@@ -953,4 +983,34 @@ export const MORE_COVERS = {
   cosecha: VintageCover,
   tarot: TarotCover,
   ...MAP_COVERS,
+  ...NEW_COVERS,
+  ...MORE_NEW_COVERS,
+  ...THIRD_NEW_COVERS,
+  ...FOURTH_NEW_COVERS,
+  ...FIFTH_NEW_COVERS,
+  ...SIXTH_NEW_COVERS,
+  ...SEVENTH_NEW_COVERS,
+  ...EIGHTH_NEW_COVERS,
+  ...NINTH_NEW_COVERS,
+  ...TENTH_NEW_COVERS,
+  ...ELEVENTH_NEW_COVERS,
+  ...TWELFTH_NEW_COVERS,
+  ...THIRTEENTH_NEW_COVERS,
+  ...FOURTEENTH_NEW_COVERS,
+  ...FIFTEENTH_NEW_COVERS,
+  ...SIXTEENTH_NEW_COVERS,
+  ...SEVENTEENTH_NEW_COVERS,
+  ...EIGHTEENTH_NEW_COVERS,
+  ...NINETEENTH_NEW_COVERS,
+  ...TWENTIETH_NEW_COVERS,
+  ...TWENTYFIRST_NEW_COVERS,
+  ...TWENTYSECOND_NEW_COVERS,
+  ...TWENTYTHIRD_NEW_COVERS,
+  ...TWENTYFOURTH_NEW_COVERS,
+  ...TWENTYFIFTH_NEW_COVERS,
+  ...TWENTYSIXTH_NEW_COVERS,
+  ...TWENTYSEVENTH_NEW_COVERS,
+  ...TWENTYEIGHTH_NEW_COVERS,
+  ...TWENTYNINTH_NEW_COVERS,
+  ...THIRTIETH_NEW_COVERS,
 };
