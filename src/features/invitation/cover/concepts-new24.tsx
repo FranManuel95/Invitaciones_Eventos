@@ -240,13 +240,26 @@ function FerrisWheelCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Sombrero de mago: un toque de varita y sale el conejo ─────────────── */
 
+/** Lo que hay que agitar la varita sobre el sombrero (en píxeles) para que salga el conejo. */
+const WAVE_NEEDED = 520;
+
 function MagicHatCover({ event, onOpen, reduce }: ConceptProps) {
+  // La varita sigue al dedo y deja chispas; agitándola sobre el sombrero, sale el conejo.
   const [done, setDone] = useState(false);
+  const [wand, setWand] = useState<{ x: number; y: number } | null>(null);
+  const [sparks, setSparks] = useState<{ x: number; y: number; id: number }[]>([]);
+  const waved = useRef(0);
+  const last = useRef<{ x: number; y: number; id: number } | null>(null);
   const tap = () => {
     if (done) return;
     setDone(true);
+    setWand(null);
     haptic([8, 20, 40]);
     playNotes([1318, 1568, 2093], "sine", 0.08);
+  };
+  const at = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
   };
 
   return (
@@ -254,6 +267,15 @@ function MagicHatCover({ event, onOpen, reduce }: ConceptProps) {
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,#5a1a2e,#1e0a14_75%)]"
+      />
+      {/* El telón de terciopelo a los lados y el foco sobre el escenario. */}
+      <div
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-[14%] bg-[repeating-linear-gradient(90deg,#8a1f3a_0_10px,#6a1428_10px_20px)] shadow-[6px_0_14px_rgb(0_0_0/0.5)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-y-0 right-0 w-[14%] bg-[repeating-linear-gradient(90deg,#6a1428_0_10px,#8a1f3a_10px_20px)] shadow-[-6px_0_14px_rgb(0_0_0/0.5)]"
       />
       <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-[#fbefe4]">
         <p className="text-[0.75rem] tracking-[0.22em] uppercase">Y para el último truco…</p>
@@ -270,10 +292,41 @@ function MagicHatCover({ event, onOpen, reduce }: ConceptProps) {
           data-mago={done ? "conejo" : "sombrero"}
           onPointerDown={(e) => {
             stop(e);
-            tap();
+            if (done) return;
+            const p = at(e);
+            last.current = { x: p.x, y: p.y, id: 0 };
+            setWand({ x: p.x, y: p.y });
+            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          className="relative mt-6 h-72 w-full cursor-pointer"
+          onPointerMove={(e) => {
+            const prev = last.current;
+            if (!prev || done) return;
+            e.stopPropagation();
+            const p = at(e);
+            const step = Math.hypot(p.x - prev.x, p.y - prev.y);
+            // Solo cuenta lo que se agita por encima del sombrero (la mitad de abajo).
+            if (p.y > p.h * 0.4) waved.current += step;
+            setWand({ x: p.x, y: p.y });
+            if (step > 14) {
+              const id = prev.id + 1;
+              last.current = { x: p.x, y: p.y, id };
+              setSparks((list) => [...list.slice(-9), { x: p.x, y: p.y, id }]);
+            }
+            if (waved.current >= WAVE_NEEDED) tap();
+          }}
+          onPointerUp={() => {
+            const moved = waved.current;
+            last.current = null;
+            // Un toque sin agitar hace el truco igual.
+            if (moved < 6) tap();
+          }}
+          className={`relative mt-6 h-72 w-full touch-none ${done ? "" : "cursor-crosshair"}`}
         >
+          {/* El foco sobre el escenario, bajo el sombrero. */}
+          <span
+            aria-hidden
+            className="absolute -bottom-3 left-1/2 block h-12 w-72 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgb(255_240_200/0.28),transparent_70%)]"
+          />
           {/* El conejo sube del sombrero con un cartel en las patas. */}
           <div
             className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center transition-[bottom] duration-700"
@@ -292,12 +345,20 @@ function MagicHatCover({ event, onOpen, reduce }: ConceptProps) {
               <circle cx="24" cy="44" r="2" fill="#1e0a14" />
               <circle cx="36" cy="44" r="2" fill="#1e0a14" />
               <circle cx="30" cy="50" r="2.4" fill="#f2b8c6" />
+              <path d="M30 53v3M24 52l-8-2M36 52l8-2" stroke="#d8c8c0" strokeWidth="1" />
             </svg>
             <span className="-mt-1 rounded-[3px] bg-[#fbf7f2] px-2 py-0.5 text-[0.75rem] font-semibold text-[#1e0a14]">
               ¡Sí, quiero!
             </span>
           </div>
-          {/* El sombrero de copa, por delante del conejo. */}
+          {/* La nube de humo del truco. */}
+          {done && !reduce ? (
+            <span
+              aria-hidden
+              className="absolute bottom-[24%] left-1/2 block h-20 w-48 -translate-x-1/2 animate-[humo-magia_1s_ease-out_both] rounded-[50%] bg-[radial-gradient(ellipse,rgb(255_255_255/0.6),transparent_70%)]"
+            />
+          ) : null}
+          {/* El sombrero de copa, con su cinta de raso, por delante del conejo. */}
           <svg
             viewBox="0 0 120 90"
             aria-hidden
@@ -305,33 +366,46 @@ function MagicHatCover({ event, onOpen, reduce }: ConceptProps) {
           >
             <ellipse cx="60" cy="16" rx="56" ry="12" fill="#111" />
             <path d="M22 16h76v66c0 4-17 8-38 8s-38-4-38-8z" fill="#1a1a1a" />
+            <path d="M30 22v58" stroke="#2e2e2e" strokeWidth="6" />
             <rect x="22" y="58" width="76" height="10" fill="#8a1f3a" />
+            <rect x="22" y="59" width="76" height="2" fill="#c04a64" />
             <ellipse cx="60" cy="16" rx="38" ry="7" fill="#000" />
           </svg>
-          {/* La varita, que se inclina al dar el toque. */}
+          {/* Las chispas que deja la varita al moverse. */}
+          {sparks.map((sp) => (
+            <span
+              key={sp.id}
+              aria-hidden
+              className="pointer-events-none absolute animate-[chispa_0.7s_ease-out_both] text-[0.875rem] text-[#ffd97a]"
+              style={{ left: sp.x - 6, top: sp.y - 10 }}
+            >
+              ✦
+            </span>
+          ))}
+          {/* La varita: quieta a un lado o en la mano, siguiendo al dedo. */}
           <svg
             viewBox="0 0 80 12"
             aria-hidden
-            className="absolute right-[6%] bottom-[30%] w-24 origin-right transition-transform duration-300"
-            style={{ transform: done ? "rotate(-28deg)" : "rotate(-8deg)" }}
+            className="pointer-events-none absolute w-24 origin-left"
+            style={
+              wand
+                ? { left: wand.x, top: wand.y - 6, transform: "rotate(-30deg) translateX(-6px)" }
+                : {
+                    right: "6%",
+                    bottom: "30%",
+                    transform: done ? "rotate(-28deg)" : "rotate(-8deg)",
+                  }
+            }
           >
             <rect x="0" y="3" width="68" height="6" rx="2" fill="#111" />
             <rect x="0" y="3" width="10" height="6" rx="2" fill="#fbf7f2" />
             <rect x="58" y="3" width="10" height="6" rx="2" fill="#fbf7f2" />
           </svg>
-          {done ? (
-            <span
-              aria-hidden
-              className={`absolute right-[30%] bottom-[44%] text-[1.5rem] text-[#ffd97a] ${reduce ? "" : "animate-pulse"}`}
-            >
-              ✦
-            </span>
-          ) : null}
         </div>
         <After reduce={reduce} className="mt-2 text-[0.9375rem]">
           {done
             ? `¡Tachán! Y el gran final será en ${event.city}.`
-            : "Toca el sombrero con la varita."}
+            : "Agita la varita sobre el sombrero con el dedo."}
           <span className="block text-[1.0625rem] font-semibold">
             <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time>
           </span>

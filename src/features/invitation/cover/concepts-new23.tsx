@@ -111,11 +111,11 @@ function ShutterCover({ event, onOpen, reduce }: ConceptProps) {
                 <path d="M164 70c-3-10-2-22 2-28 4 6 5 18 2 28z" fill="#5f6b3a" />
               </svg>
 
-            {/* El parteluz de la ventana, detrás del cartel del lugar. */}
-            <span
-              aria-hidden
-              className="absolute inset-y-0 left-1/2 w-[6px] -translate-x-1/2 bg-[#fbf8f2]"
-            />
+              {/* El parteluz de la ventana, detrás del cartel del lugar. */}
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-1/2 w-[6px] -translate-x-1/2 bg-[#fbf8f2]"
+              />
               <span className="relative rounded-[4px] bg-[#fffaf0] px-2 py-1 text-[0.8125rem] font-semibold">
                 {event.venues.at(-1)?.name ?? event.city}
               </span>
@@ -218,18 +218,41 @@ function ShutterCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Reloj de cuco: se tira de la pesa y canta ─────────────── */
 
+/** Redondea a centésimas: el servidor y el navegador no dan los mismos últimos decimales. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+/** Lo que hay que bajar la piña (en píxeles) para dar la hora. */
+const WEIGHT_PULL = 90;
+
 function CuckooCover({ event, onOpen, reduce }: ConceptProps) {
+  // Se tira de la piña de la derecha: la cadena baja y, al final, sale el cuco y canta la hora.
   const [sang, setSang] = useState(false);
+  const [pullDown, setPullDown] = useState(0);
+  const drag = useRef<{ y: number; moved: boolean } | null>(null);
   const pull = () => {
     if (sang) return;
     setSang(true);
+    setPullDown(1);
     haptic([20, 40, 20]);
     playNotes([988, 784, 988, 784], "sine", 0.25);
+  };
+  const letGo = (from: number) => {
+    if (from >= 0.6) return pull();
+    if (reduce) return setPullDown(0);
+    animate(from, 0, { duration: 0.3, ease: "easeOut", onUpdate: setPullDown });
   };
   const ceremony = event.program[0]?.time ?? "12:00";
   const [hh = 12, mm = 0] = ceremony.split(":").map(Number);
   const hourAngle = ((hh % 12) + mm / 60) * 30;
   const minuteAngle = mm * 6;
+  const pinecone = (drop: number) => (
+    <svg viewBox="0 0 20 40" aria-hidden className="w-5" style={{ marginTop: drop }}>
+      <path d="M10 0v6" stroke="#3a2614" strokeWidth="1.5" />
+      <path d="M10 6c6 4 8 12 8 18s-4 14-8 14-8-8-8-14 2-14 8-18z" fill="#5a3a20" />
+      {[12, 18, 24, 30].map((y) => (
+        <path key={y} d={`M4 ${y}q6 4 12 0`} stroke="#3a2614" strokeWidth="1" fill="none" />
+      ))}
+    </svg>
+  );
 
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
@@ -252,70 +275,136 @@ function CuckooCover({ event, onOpen, reduce }: ConceptProps) {
         </h1>
         <div
           data-cuco={sang ? "cantando" : "dormido"}
-          onPointerDown={(e) => {
-            stop(e);
-            pull();
-          }}
-          className="relative mt-4 flex cursor-pointer flex-col items-center"
+          className="relative mt-3 flex flex-col items-center"
         >
-          {/* La casita de madera con su tejado, la puertecita del cuco y la esfera. */}
-          <svg viewBox="0 0 140 170" aria-hidden className="w-48">
-            <path d="M4 56L70 6l66 50z" fill="#5a3a20" />
-            <path d="M18 54h104v96H18z" fill="#8a5a2c" />
+          {/* La casita de la Selva Negra: tejado tallado con hojas, pajarito, puerta y esfera. */}
+          <svg viewBox="0 0 150 180" aria-hidden className="w-52">
+            <path d="M75 2l4 6h-8z" fill="#3a2614" />
+            <ellipse cx="75" cy="12" rx="7" ry="4" fill="#6b4320" />
+            <path d="M2 62L75 10l73 52z" fill="#5a3a20" />
+            <path d="M10 60L75 16l65 44" stroke="#3a2614" strokeWidth="2" fill="none" />
+            {[24, 40, 56, 94, 110, 126].map((x) => (
+              <ellipse
+                key={x}
+                cx={x}
+                cy={x < 75 ? 52 - (x - 24) * 0.55 : 52 - (126 - x) * 0.55}
+                rx="7"
+                ry="3.5"
+                fill="#6b8a3a"
+                transform={`rotate(${x < 75 ? -32 : 32} ${x} ${x < 75 ? 52 - (x - 24) * 0.55 : 52 - (126 - x) * 0.55})`}
+              />
+            ))}
+            <path d="M22 60h106v96H22z" fill="#8a5a2c" />
+            <path d="M22 60h106v96H22z" fill="url(#vetas)" />
+            <defs>
+              <pattern id="vetas" width="6" height="40" patternUnits="userSpaceOnUse">
+                <path d="M3 0q2 20 0 40" stroke="#7a4a20" strokeWidth="1" fill="none" />
+              </pattern>
+            </defs>
+            {/* La puertecita y el cuco que sale. */}
+            <rect x="62" y="64" width="26" height="24" fill="#2f1f12" />
             <rect
-              x="58"
-              y="58"
-              width="24"
-              height="22"
-              fill="#2f1f12"
+              x="62"
+              y="64"
+              width="26"
+              height="24"
+              fill="#6b4320"
               className="transition-transform duration-300"
-              style={{ transformOrigin: "58px 58px", transform: sang ? "scaleX(0.15)" : "none" }}
+              style={{ transformOrigin: "62px 64px", transform: sang ? "scaleX(0.15)" : "none" }}
             />
             {sang ? (
               <g className={reduce ? "" : "animate-[cuckoo-out_0.6s_ease-out_both]"}>
-                <ellipse cx="70" cy="68" rx="11" ry="8" fill="#e9b949" />
-                <path d="M80 66l9-2-8 5z" fill="#d9572b" />
-                <circle cx="74" cy="65" r="1.4" fill="#1a1a1a" />
+                <ellipse cx="75" cy="76" rx="11" ry="8" fill="#e9b949" />
+                <path d="M85 74l9-2-8 5z" fill="#d9572b" />
+                <circle cx="79" cy="73" r="1.4" fill="#1a1a1a" />
               </g>
             ) : null}
-            <circle cx="70" cy="112" r="26" fill="#f6ecd8" stroke="#3a2614" strokeWidth="3" />
-            {Array.from({ length: 12 }, (_, i) => (
+            <circle cx="75" cy="120" r="27" fill="#f6ecd8" stroke="#3a2614" strokeWidth="3" />
+            {Array.from({ length: 12 }, (_, k) => (
               <circle
-                key={i}
-                cx={70 + Math.sin((i * Math.PI) / 6) * 21}
-                cy={112 - Math.cos((i * Math.PI) / 6) * 21}
-                r="1.3"
+                key={k}
+                cx={r2(75 + Math.sin((k * Math.PI) / 6) * 22)}
+                cy={r2(120 - Math.cos((k * Math.PI) / 6) * 22)}
+                r={k % 3 ? 1.2 : 2}
                 fill="#3a2614"
               />
             ))}
             <path
-              d="M70 112V98"
+              d="M75 120V106"
               stroke="#2f1f12"
               strokeWidth="3"
               strokeLinecap="round"
-              transform={`rotate(${hourAngle} 70 112)`}
+              transform={`rotate(${hourAngle} 75 120)`}
             />
             <path
-              d="M70 112V92"
+              d="M75 120V99"
               stroke="#2f1f12"
               strokeWidth="2"
               strokeLinecap="round"
-              transform={`rotate(${minuteAngle} 70 112)`}
+              transform={`rotate(${minuteAngle} 75 120)`}
             />
-            <path d="M40 150v20M100 150v14" stroke="#3a2614" strokeWidth="2" />
+            <circle cx="75" cy="120" r="2.5" fill="#2f1f12" />
+            {/* El péndulo, que se mece cuando el reloj anda. */}
+            <g
+              className={
+                sang && !reduce
+                  ? "origin-[75px_156px] animate-[pendulo_1.2s_ease-in-out_infinite_alternate]"
+                  : ""
+              }
+            >
+              <path d="M75 156v14" stroke="#3a2614" strokeWidth="2" />
+              <circle cx="75" cy="174" r="5" fill="#c9a65d" />
+            </g>
           </svg>
-          {/* Las pesas en forma de piña. */}
-          <div className="-mt-1 flex w-28 justify-between">
-            <span aria-hidden className="block h-8 w-4 rounded-b-full bg-[#5a3a20]" />
-            <span
+          {/* Las cadenas con sus piñas; la de la derecha se baja con el dedo. */}
+          <div className="-mt-6 flex w-40 justify-between px-6">
+            <div aria-hidden className="flex flex-col items-center">
+              <span className="block h-10 w-px border-l-2 border-dotted border-[#3a2614]" />
+              {pinecone(0)}
+            </div>
+            <div
               aria-hidden
-              className="block h-8 w-4 rounded-b-full bg-[#5a3a20] transition-transform duration-300"
-              style={{ transform: sang ? "translateY(10px)" : "none" }}
-            />
+              onPointerDown={(e) => {
+                stop(e);
+                if (sang) return;
+                drag.current = { y: e.clientY, moved: false };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                const d = drag.current;
+                if (!d) return;
+                e.stopPropagation();
+                const dy = e.clientY - d.y;
+                if (Math.abs(dy) > 4) d.moved = true;
+                const next = Math.min(1, Math.max(0, dy / WEIGHT_PULL));
+                if (next >= 1) {
+                  drag.current = null;
+                  return pull();
+                }
+                setPullDown(next);
+              }}
+              onPointerUp={() => {
+                const d = drag.current;
+                drag.current = null;
+                if (!d) return;
+                // Un toque sin tirar da la hora igual.
+                if (!d.moved) return pull();
+                letGo(pullDown);
+              }}
+              className={`flex h-32 w-10 touch-none flex-col items-center ${sang ? "" : "cursor-grab active:cursor-grabbing"}`}
+            >
+              <span
+                className="block w-px border-l-2 border-dotted border-[#3a2614]"
+                style={{ height: 40 + pullDown * 36 }}
+              />
+              {pinecone(0)}
+            </div>
           </div>
         </div>
-        <After reduce={reduce} className="mt-4 rounded-[6px] bg-[#efe3cc] px-2 text-[0.9375rem]">
-          {sang ? `¡Cucú! A las ${ceremony} del` : "Tira de la pesa y escucha qué hora es."}
+        <After reduce={reduce} className="mt-1 rounded-[6px] bg-[#efe3cc] px-2 text-[0.9375rem]">
+          {sang
+            ? `¡Cucú! A las ${ceremony} del`
+            : "Baja la piña de la derecha y escucha qué hora es."}
           <span className="block text-[1.0625rem] font-semibold">
             <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time>, en {event.city}
           </span>

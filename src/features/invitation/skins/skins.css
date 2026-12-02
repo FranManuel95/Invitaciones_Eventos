@@ -6343,3 +6343,48 @@
     opacity: 1;
   }
 }
+
+/* Pajarera: los periquitos baten las alas al salir volando. */
+@keyframes aleteo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-35deg);
+  }
+}
+
+/* Reloj de cuco: el péndulo se mece de un lado a otro. */
+@keyframes pendulo {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+/* Sombrero de mago: chispas que deja la varita y la nube de humo del truco. */
+@keyframes chispa {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-14px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes humo-magia {
+  0% {
+    transform: translateX(-50%) scale(0.3);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0;
+  }
+}

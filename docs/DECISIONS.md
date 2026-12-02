@@ -1683,6 +1683,16 @@ olivo.
   mandíbula sube y, al final, la nuez se parte y sale el corazón de la nuez. **Cesta de pícnic**:
   mimbre tejido y correas con hebilla; la tapa se levanta con el dedo y, pasada la mitad, se abre
   y asoman el forro de cuadros, el pan y la botella.
+- **Pulido, séptima pasada** (02/12/2026), con la que quedan pulidas las 25 nuevas que siguen a la
+  vista: **Tetera**: se inclina con el dedo y, mientras está inclinada, sale el chorro y la taza se
+  llena; llena, la tetera vuelve y los posos forman un corazón; porcelana con florecitas y vapor.
+  **Campanas**: espadaña de sillares con un arco para cada campana de bronce en su yugo; se baja la
+  cuerda por la borla, las campanas se inclinan con ella y, soltada abajo, repican. **Pajarera**:
+  cúpula con remate, barrotes, palo, comedero e hiedra; la puertecita de guillotina se sube con el
+  dedo y salen dos periquitos batiendo las alas. **Reloj de cuco**: casita de la Selva Negra con
+  hojas talladas y vetas, péndulo que se mece al dar la hora; se baja la piña de la derecha y sale
+  el cuco. **Sombrero de mago**: telón de terciopelo y foco; la varita sigue al dedo dejando
+  chispas y, agitada sobre el sombrero, sale el conejo con una nube de humo.
 - **Senos y cosenos redondeados**: el servidor y el navegador no daban los mismos últimos
   decimales en las coordenadas calculadas (bola, noria, caleidoscopio, paraguas) y React avisaba de
   una hidratación distinta. Se redondean a centésimas (`r2`).
