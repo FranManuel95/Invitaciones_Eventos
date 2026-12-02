@@ -278,7 +278,7 @@ function CuckooCover({ event, onOpen, reduce }: ConceptProps) {
           className="relative mt-3 flex flex-col items-center"
         >
           {/* La casita de la Selva Negra: tejado tallado con hojas, pajarito, puerta y esfera. */}
-          <svg viewBox="0 0 150 180" aria-hidden className="w-52">
+          <svg viewBox="0 0 150 180" aria-hidden className="w-52 [@media(max-height:720px)]:w-40">
             <path d="M75 2l4 6h-8z" fill="#3a2614" />
             <ellipse cx="75" cy="12" rx="7" ry="4" fill="#6b4320" />
             <path d="M2 62L75 10l73 52z" fill="#5a3a20" />
@@ -391,7 +391,7 @@ function CuckooCover({ event, onOpen, reduce }: ConceptProps) {
                 if (!d.moved) return pull();
                 letGo(pullDown);
               }}
-              className={`flex h-32 w-10 touch-none flex-col items-center ${sang ? "" : "cursor-grab active:cursor-grabbing"}`}
+              className={`flex h-32 w-10 touch-none flex-col items-center [@media(max-height:720px)]:h-24 ${sang ? "" : "cursor-grab active:cursor-grabbing"}`}
             >
               <span
                 className="block w-px border-l-2 border-dotted border-[#3a2614]"

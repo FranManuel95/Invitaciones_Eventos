@@ -179,7 +179,11 @@ function TrafficLightCover({ event, onOpen, reduce }: ConceptProps) {
           <div className="flex flex-col items-center">
             <div className="flex flex-col gap-2.5 rounded-[16px] bg-[#111317] p-3.5 ring-4 ring-[#3a3f4a]">
               {LIGHTS.map((light, k) => (
-                <span key={light.id} aria-hidden className="relative block size-14">
+                <span
+                  key={light.id}
+                  aria-hidden
+                  className="relative block size-14 [@media(max-height:720px)]:size-11"
+                >
                   <span
                     className="absolute inset-0 rounded-full transition-[background,box-shadow] duration-300"
                     style={{
@@ -198,7 +202,7 @@ function TrafficLightCover({ event, onOpen, reduce }: ConceptProps) {
                 </span>
               ))}
             </div>
-            <span aria-hidden className="h-24 w-3 bg-[#3a3f4a]" />
+            <span aria-hidden className="h-24 w-3 bg-[#3a3f4a] [@media(max-height:720px)]:h-10" />
           </div>
           {/* El de peatones con su muñequito y, debajo, el pulsador amarillo. */}
           <div className="mt-8 flex flex-col items-center gap-3">

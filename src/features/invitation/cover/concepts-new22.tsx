@@ -103,7 +103,7 @@ function BellsCover({ event, onOpen, reduce }: ConceptProps) {
             {[hosts.first, hosts.second ?? hosts.first].map((name, k) => (
               <div
                 key={k}
-                className="flex h-36 w-28 justify-center rounded-t-full bg-[#2e2a24]/85 pt-1 shadow-[inset_0_6px_10px_rgb(0_0_0/0.5)]"
+                className="flex h-36 w-28 justify-center rounded-t-full bg-[#2e2a24]/85 pt-1 shadow-[inset_0_6px_10px_rgb(0_0_0/0.5)] [@media(max-height:720px)]:h-28"
               >
                 {bell(name, k === 0 ? "l" : "r")}
               </div>
@@ -135,7 +135,7 @@ function BellsCover({ event, onOpen, reduce }: ConceptProps) {
               if (!d.moved) return ring();
               letGo(pull);
             }}
-            className={`flex h-40 w-14 touch-none flex-col items-center ${ringing ? "" : "cursor-grab active:cursor-grabbing"}`}
+            className={`flex h-40 w-14 touch-none flex-col items-center [@media(max-height:720px)]:h-28 ${ringing ? "" : "cursor-grab active:cursor-grabbing"}`}
           >
             <span
               className="block w-1.5 rounded-b-full bg-[repeating-linear-gradient(160deg,#a8865a_0_4px,#7a5a36_4px_7px)]"

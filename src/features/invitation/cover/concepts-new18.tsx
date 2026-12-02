@@ -97,7 +97,7 @@ function NutcrackerCover({ event, onOpen, reduce }: ConceptProps) {
             if (!d.moved) return pull();
             letGo(press);
           }}
-          className={`relative mt-4 w-full max-w-[18rem] touch-none ${cracked ? "" : "cursor-grab active:cursor-grabbing"}`}
+          className={`relative mt-4 w-full max-w-[18rem] touch-none [@media(max-height:720px)]:max-w-[12.5rem] ${cracked ? "" : "cursor-grab active:cursor-grabbing"}`}
         >
           <svg viewBox="0 0 170 230" aria-hidden className="w-full overflow-visible">
             {/* La palanca, detrás de la cabeza, con su pomo. */}
