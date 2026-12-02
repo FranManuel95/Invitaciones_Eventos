@@ -1650,6 +1650,14 @@ olivo.
   se arrastra desde el otro lado hasta la ranura. **Cartas atadas**: atadas solo se ve el sobre de
   arriba («Para ti», sello y matasellos), así el lazo ya no tapa la fecha; se tira del cabo suelto
   de la cinta, el lazo se deshace poco a poco y, pasada la mitad, las cartas se sueltan.
+- **Pulido, tercera pasada** (02/12/2026): **Vela**: se sopla pasando el dedo de lado a lado
+  por delante de la llama, que se inclina con el aire y se achica; al apagarse queda la brasa en la
+  mecha y sube un hilo de humo rizado; candelero de latón con asa y cera derretida. **Caja de
+  música**: llave de mariposa que se gira con el dedo, tres vueltas enteras; con la tercera, la tapa
+  (cerrada se ve por fuera, abierta el espejo) se levanta y sube la bailarina. **Farolillo**: se
+  coge y prende al tocarlo; se sube con el dedo y, soltado alto, se va al cielo con los demás
+  (soltado bajo vuelve a las manos); papel arrugado con varillas, aro, alambre y mecha, y el pueblo
+  a contraluz.
 - **Precios confirmados** (01/12/2026): 79 €, 99 € y 149 €, más la **invitación a medida** sin
   precio, con «Pedir información», que llega marcada en la solicitud.
 

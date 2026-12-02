@@ -1138,6 +1138,57 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
     );
   });
 
+  test("vela, caja de música y farolillo: también con el dedo", async ({ page }) => {
+    // Vela: se pasa el dedo de lado a lado por delante de la llama hasta apagarla.
+    await page.goto("/i/familia-garcia?plantilla=vela");
+    const candle = cover(page, "vela").locator("[data-vela]");
+    let box = (await candle.boundingBox())!;
+    let x = box.x + box.width / 2;
+    let y = box.y + box.height * 0.3;
+    await page.mouse.move(x - 60, y);
+    await page.mouse.down();
+    for (let k = 0; k < 4; k++) {
+      await page.mouse.move(x + 60, y, { steps: 6 });
+      await page.mouse.move(x - 60, y, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(candle).toHaveAttribute("data-vela", "apagada");
+
+    // Caja de música: tres vueltas a la llave.
+    await page.goto("/i/familia-garcia?plantilla=musica");
+    const key = cover(page, "musica").locator("[data-musicbox] .size-20");
+    box = (await key.boundingBox())!;
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const r = box.width * 0.4;
+    const at = (a: number) =>
+      [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)] as const;
+    await page.mouse.move(...at(0));
+    await page.mouse.down();
+    for (let a = 5; a <= 1110; a += 5) await page.mouse.move(...at(a));
+    await page.mouse.up();
+    await expect(cover(page, "musica").locator("[data-musicbox]")).toHaveAttribute(
+      "data-musicbox",
+      "sonando",
+    );
+
+    // Farolillo: se coge, se sube con el dedo y se suelta alto.
+    await page.goto("/i/familia-garcia?plantilla=farolillo");
+    const lantern = cover(page, "farolillo").locator("[data-lantern] .cursor-grab");
+    box = (await lantern.boundingBox())!;
+    x = box.x + box.width / 2;
+    y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 120, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "farolillo").locator("[data-lantern]")).toHaveAttribute(
+      "data-lantern",
+      "en-el-cielo",
+      { timeout: 8000 },
+    );
+  });
+
   test("reloj de cuco: canta la hora de la ceremonia", async ({ page }) => {
     await page.goto("/i/familia-garcia?plantilla=cuco");
     const stage = cover(page, "cuco");
