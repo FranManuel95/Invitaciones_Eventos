@@ -13,8 +13,16 @@ Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Compl
   las rondas 36 a 38 y lo del 22/11 (paquetes de precio, recursos de Higgsfield, plantillas de
   concepto, criba y pulido). Incluye que `/ejemplos` se indexe (el sitemap ya lo anunciaba pero la
   página decía `noindex`) y que la descripción por defecto deje de decir «Prototipo».
-- **Pendiente del usuario**: precios definitivos (79/99/149 € siguen provisionales en
-  `src/lib/sales/plans.ts`); decidir `SIGNUP_OPEN`.
+- **PR #9 fusionado** (01/12/2026): todo lo anterior está en producción, más la **invitación a
+  medida** («Pedir información», sin precio). Precios confirmados: 79, 99 y 149 €.
+- **Pulido terminado** (en la rama, pendiente de PR, se suben todas juntas): las 25 plantillas de
+  concepto nuevas que siguen a la vista tienen ya gesto de verdad con el dedo, dibujo con más
+  detalle y su prueba E2E del gesto (ver «Pulido» en `docs/DECISIONS.md`): Persiana, Noria,
+  Caleidoscopio, Buzón, Paraguas, Faro, Gramola, Cartas atadas, Vela, Caja de música, Farolillo,
+  Rama prensada, Carné de baile, Cápsula, Pliego de sellos, Bola de discoteca, Cuaderno de viaje,
+  Semáforo, Cascanueces, Cesta de pícnic, Tetera, Campanas, Pajarera, Reloj de cuco y Sombrero de
+  mago. Siguiente paso: PR a `main` con todo.
+- **Pendiente del usuario**: decidir `SIGNUP_OPEN`.
 
 ## Estado a 22/11/2026: calidad de las plantillas de concepto
 

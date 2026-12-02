@@ -1,7 +1,7 @@
 "use client";
 
 import { animate } from "motion/react";
-import { useState, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
 import { hostNames, hostsOf } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
@@ -230,14 +230,63 @@ function FridgeCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Tetera: se sirve el té y aparecen los posos ─────────────── */
 
+/** El punto sobre el que gira la tetera y la punta del pitorro, en el dibujo. */
+const TEAPOT_PIVOT = { x: 104, y: 112 };
+const SPOUT_TIP = { x: 178, y: 58 };
+/** Redondea a centésimas: el servidor y el navegador no dan los mismos últimos decimales. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 function TeapotCover({ event, onOpen, reduce }: ConceptProps) {
+  // La tetera se inclina con el dedo; mientras está inclinada, sale el chorro y la taza se llena.
+  const [tilt, setTilt] = useState(0);
+  const [fill, setFill] = useState(0);
   const [poured, setPoured] = useState(false);
-  const pour = () => {
-    if (poured) return;
+  const drag = useRef<{ y: number; moved: boolean } | null>(null);
+  const pouring = !poured && tilt > 0.55;
+  const finish = () => {
     setPoured(true);
+    setFill(1);
     playPaper(0.7);
     haptic([8, 20, 8]);
+    if (reduce) return setTilt(0);
+    animate(tilt, 0, { duration: 0.5, ease: "easeOut", onUpdate: setTilt });
   };
+  // Mientras cae el chorro, la taza se va llenando; llena, la tetera vuelve a su sitio.
+  const fillRef = useRef(0);
+  const onFull = useEffectEvent(finish);
+  useEffect(() => {
+    if (!pouring) return;
+    const id = window.setInterval(() => {
+      fillRef.current = Math.min(1, fillRef.current + 0.06);
+      setFill(fillRef.current);
+      if (fillRef.current >= 1) {
+        window.clearInterval(id);
+        onFull();
+      }
+    }, 60);
+    return () => window.clearInterval(id);
+  }, [pouring]);
+  const pour = () => {
+    if (poured) return;
+    if (reduce) return finish();
+    // Se inclina sola; el chorro llena la taza como con el dedo.
+    animate(tilt, 1, { duration: 0.4, ease: "easeOut", onUpdate: setTilt });
+  };
+  const angle = tilt * 42;
+  const rad = (angle * Math.PI) / 180;
+  const tip = {
+    x: r2(
+      TEAPOT_PIVOT.x +
+        (SPOUT_TIP.x - TEAPOT_PIVOT.x) * Math.cos(rad) -
+        (SPOUT_TIP.y - TEAPOT_PIVOT.y) * Math.sin(rad),
+    ),
+    y: r2(
+      TEAPOT_PIVOT.y +
+        (SPOUT_TIP.x - TEAPOT_PIVOT.x) * Math.sin(rad) +
+        (SPOUT_TIP.y - TEAPOT_PIVOT.y) * Math.cos(rad),
+    ),
+  };
+  const teaTop = r2(228 - fill * 46);
 
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
@@ -260,70 +309,161 @@ function TeapotCover({ event, onOpen, reduce }: ConceptProps) {
           data-tetera={poured ? "servida" : "llena"}
           onPointerDown={(e) => {
             stop(e);
-            pour();
+            if (poured) return;
+            drag.current = { y: e.clientY, moved: false };
+            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          className="relative mt-6 h-64 w-full cursor-pointer"
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d || poured) return;
+            e.stopPropagation();
+            const dy = e.clientY - d.y;
+            if (Math.abs(dy) > 4) d.moved = true;
+            setTilt(Math.min(1, Math.max(0, dy / 110)));
+          }}
+          onPointerUp={() => {
+            const d = drag.current;
+            drag.current = null;
+            if (!d || poured) return;
+            // Un toque sin inclinarla sirve el té de una vez.
+            if (!d.moved) return pour();
+            if (reduce) return setTilt(0);
+            animate(tilt, 0, { duration: 0.35, ease: "easeOut", onUpdate: setTilt });
+          }}
+          className={`relative mt-4 w-full max-w-[21rem] touch-none ${poured ? "" : "cursor-grab active:cursor-grabbing"}`}
         >
-          {/* La tetera de porcelana con flores, que se inclina para servir. */}
-          <svg
-            viewBox="0 0 140 100"
-            aria-hidden
-            className="absolute top-0 left-[8%] w-44 origin-[70%_60%] transition-transform duration-700"
-            style={{
-              transform: poured ? "rotate(28deg)" : "none",
-              transitionDuration: reduce ? "0ms" : undefined,
-            }}
-          >
-            <path d="M30 40Q30 90 70 90T110 40Z" fill="#fdfbf6" stroke="#5a7aa6" strokeWidth="2" />
+          <svg viewBox="0 0 300 250" aria-hidden className="w-full overflow-visible">
+            <defs>
+              <clipPath id="taza">
+                <path d="M196 180h88q0 46-44 46t-44-46z" />
+              </clipPath>
+            </defs>
+            {/* El platillo y la taza, con el té que sube y los posos al fondo. */}
+            <ellipse cx="240" cy="230" rx="58" ry="8" fill="#5a7aa6" />
+            <ellipse cx="240" cy="227" rx="50" ry="5" fill="#e6eef8" />
             <path
-              d="M108 50Q130 40 136 22"
+              d="M196 180h88q0 46-44 46t-44-46z"
+              fill="#fdfbf6"
               stroke="#5a7aa6"
-              strokeWidth="6"
-              fill="none"
-              strokeLinecap="round"
+              strokeWidth="2.5"
             />
-            <path d="M32 50Q10 50 14 66Q18 78 34 72" stroke="#5a7aa6" strokeWidth="4" fill="none" />
-            <ellipse
-              cx="70"
-              cy="40"
-              rx="40"
-              ry="6"
-              fill="#e6eef8"
-              stroke="#5a7aa6"
-              strokeWidth="2"
-            />
-            <circle cx="70" cy="30" r="5" fill="#5a7aa6" />
-            {[50, 70, 90].map((cx) => (
-              <circle key={cx} cx={cx} cy="64" r="5" fill="#e8a7b3" />
-            ))}
+            <path d="M284 190q14 0 14 12t-18 12" stroke="#5a7aa6" strokeWidth="4" fill="none" />
+            <rect x="190" y={teaTop} width="100" height="60" fill="#b5652a" clipPath="url(#taza)" />
+            {poured ? (
+              <g fill="#5a2a0c" opacity="0.85">
+                {[
+                  [232, 190],
+                  [228, 186],
+                  [236, 186],
+                  [240, 190],
+                  [244, 186],
+                  [252, 186],
+                  [248, 190],
+                  [240, 198],
+                  [234, 194],
+                  [246, 194],
+                  [240, 204],
+                ].map(([x, y], k) => (
+                  <circle key={k} cx={x} cy={y} r="2" />
+                ))}
+              </g>
+            ) : null}
+            <path d="M196 180h88" stroke="#5a7aa6" strokeWidth="2.5" />
+            {/* El vapor, en cuanto hay té. */}
+            {fill > 0.3 && !reduce ? (
+              <g stroke="#c9b8a4" strokeWidth="2" fill="none" strokeLinecap="round">
+                <path
+                  d="M228 168q-6-10 0-18t0-18"
+                  className="animate-[smoke-rise_2.4s_ease-out_infinite]"
+                />
+                <path
+                  d="M252 168q6-10 0-18t0-18"
+                  className="animate-[smoke-rise_2.8s_ease-out_0.6s_infinite]"
+                />
+              </g>
+            ) : null}
+            {/* El chorro de té, del pitorro a la taza. */}
+            {pouring ? (
+              <path
+                d={`M${tip.x} ${tip.y}Q${tip.x + 14} ${r2((tip.y + teaTop) / 2)} 238 ${teaTop}`}
+                stroke="#b5652a"
+                strokeWidth="5"
+                fill="none"
+                strokeLinecap="round"
+              />
+            ) : null}
+            {/* La tetera de porcelana con flores azules, que gira sobre su base. */}
+            <g transform={`rotate(${r2(angle)} ${TEAPOT_PIVOT.x} ${TEAPOT_PIVOT.y})`}>
+              <path
+                d="M150 74q22-4 28-16"
+                stroke="#fdfbf6"
+                strokeWidth="11"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M150 74q22-4 28-16"
+                stroke="#5a7aa6"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path d="M58 62q-30 4-26 26t30 18" stroke="#5a7aa6" strokeWidth="6" fill="none" />
+              <path
+                d="M54 56q0 58 50 58t50-58z"
+                fill="#fdfbf6"
+                stroke="#5a7aa6"
+                strokeWidth="2.5"
+              />
+              <ellipse
+                cx="104"
+                cy="56"
+                rx="50"
+                ry="7"
+                fill="#e6eef8"
+                stroke="#5a7aa6"
+                strokeWidth="2.5"
+              />
+              <path d="M80 50q24-22 48 0z" fill="#fdfbf6" stroke="#5a7aa6" strokeWidth="2.5" />
+              <circle cx="104" cy="32" r="6" fill="#5a7aa6" />
+              {[
+                [80, 80],
+                [104, 92],
+                [128, 80],
+              ].map(([cx, cy]) => (
+                <g key={cx}>
+                  {[0, 72, 144, 216, 288].map((a) => (
+                    <ellipse
+                      key={a}
+                      cx={cx}
+                      cy={(cy ?? 0) - 4}
+                      rx="2.6"
+                      ry="4"
+                      fill="#e8a7b3"
+                      transform={`rotate(${a} ${cx} ${cy})`}
+                    />
+                  ))}
+                  <circle cx={cx} cy={cy} r="2" fill="#d4af37" />
+                </g>
+              ))}
+              <path
+                d="M70 70q6 4 0 8M138 70q-6 4 0 8"
+                stroke="#6a9a5a"
+                strokeWidth="2"
+                fill="none"
+              />
+            </g>
           </svg>
           {poured ? (
-            <span
-              aria-hidden
-              className="absolute top-[30%] left-[62%] block h-24 w-1.5 rounded-full bg-[#b5652a]/80"
-            />
+            <span className="absolute right-[6%] bottom-[2%] rounded-[4px] bg-[#c98a4f] px-1.5 text-[0.6875rem] font-semibold text-[#2a1608]">
+              Los posos dicen: boda
+            </span>
           ) : null}
-          {/* La taza: al servir, en el fondo se leen los posos. */}
-          <div className="absolute right-[10%] bottom-4 flex flex-col items-center">
-            <div className="flex h-20 w-28 items-center justify-center rounded-b-[48px] border-2 border-[#5a7aa6] bg-[#fdfbf6]">
-              <span
-                className="rounded-[4px] px-1 text-[0.6875rem] leading-tight font-semibold"
-                style={{
-                  background: poured ? "#c98a4f" : "transparent",
-                  color: poured ? "#2a1608" : "transparent",
-                }}
-                aria-hidden={!poured}
-              >
-                Los posos dicen:
-                <br />
-                boda
-              </span>
-            </div>
-            <span aria-hidden className="mt-1 block h-2 w-36 rounded-full bg-[#5a7aa6]" />
-          </div>
         </div>
-        <After reduce={reduce} className="mt-2 text-[0.9375rem]">
-          {poured ? "Los posos no mienten: hay boda el" : "Sirve el té y lee los posos."}
+        <After reduce={reduce} className="mt-4 text-[0.9375rem]">
+          {poured
+            ? "Los posos no mienten: hay boda el"
+            : "Inclina la tetera con el dedo hasta llenar la taza."}
           <span className="block text-[1.0625rem] font-semibold">
             <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time>, en {event.city}
           </span>

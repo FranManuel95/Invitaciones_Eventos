@@ -1642,6 +1642,62 @@ olivo.
   tercer giro, se juntan en una flor. **Buzón**: la carta se arrastra hasta la ranura, se cuela y la
   respuesta asoma por la misma ranura; el rótulo «Correos» (marca real) pasa a «Cartas» con una
   trompa dibujada a mano. **Paraguas**: se empuja el corredor por el mástil y los gajos, rojos y crudos, se abren en cúpula con sus varillas y tirantes; abajo, un charco con ondas que deja de tenerlas al salir el sol. Pruebas E2E nuevas para cada gesto.
+- **Pulido, segunda pasada** (01/12/2026): **Faro** se redibuja en SVG (estrellas, luna, mar con
+  olas, torre a rayas con galería, linterna y cúpula, acantilado con la casa del lugar); se toca
+  para encenderlo y el haz se barre con el dedo por el mar, lejos de los nombres, hasta dar con la
+  casa, que se ilumina y enseña el nombre del lugar. **Gramola**: arco de neón que se enciende de
+  colores, cúpula de cristal con el plato y un brazo que baja al sonar, rejilla y ranura; la moneda
+  se arrastra desde el otro lado hasta la ranura. **Cartas atadas**: atadas solo se ve el sobre de
+  arriba («Para ti», sello y matasellos), así el lazo ya no tapa la fecha; se tira del cabo suelto
+  de la cinta, el lazo se deshace poco a poco y, pasada la mitad, las cartas se sueltan.
+- **Pulido, tercera pasada** (02/12/2026): **Vela**: se sopla pasando el dedo de lado a lado
+  por delante de la llama, que se inclina con el aire y se achica; al apagarse queda la brasa en la
+  mecha y sube un hilo de humo rizado; candelero de latón con asa y cera derretida. **Caja de
+  música**: llave de mariposa que se gira con el dedo, tres vueltas enteras; con la tercera, la tapa
+  (cerrada se ve por fuera, abierta el espejo) se levanta y sube la bailarina. **Farolillo**: se
+  coge y prende al tocarlo; se sube con el dedo y, soltado alto, se va al cielo con los demás
+  (soltado bajo vuelve a las manos); papel arrugado con varillas, aro, alambre y mecha, y el pueblo
+  a contraluz.
+- **Pulido, cuarta pasada** (02/12/2026): **Rama prensada**: la tapa de tela (con trama,
+  cantoneras, ramita grabada y cinta de registro) se pasa con el dedo como la de un libro y, pasada
+  la mitad, se queda abierta; la rama va sujeta con tiras de papel engomado. **Carné de baile**: en
+  la línea libre de la rumba se firma con el dedo (se ve la tinta) y, con bastante, queda escrito el
+  nombre del invitado; lapicito colgado del cordón. **Cápsula del tiempo**: rehecha entera; el
+  jardín en corte con hierba, flores, capas de tierra, piedras y raíces; se cava frotando la tierra,
+  el hoyo baja y destapa la lata poco a poco y, al llegar al fondo, la lata sube sola; pala clavada
+  que se mueve al cavar.
+- **Pulido, quinta pasada** (02/12/2026): **Pliego de sellos**: pliego con margen impreso y
+  troquel de verdad; el sello de la esquina se coge y se tira, se estira con el dedo y, a los 70 px,
+  se rasga y le cae el matasellos con un golpe; grabado de dos anillos entre laurel y «Correo de
+  boda» en vez de «España». **Bola de discoteca**: bola de espejitos en SVG, en filas que se
+  acortan hacia los polos y giran con el dedo; con media vuelta y algo más se enciende, salen los
+  focos y los reflejos corren por la sala mientras sigue girando sola. **Cuaderno de viaje**: la
+  página de la derecha sigue al dedo hacia la izquierda, con su dorso, y pasada la mitad gira; a la
+  izquierda, cada día pega un recuerdo distinto (recortes, billete de ida, hoja de calendario con
+  el día rodeado y un trozo de mapa con la chincheta).
+- **Pulido, sexta pasada** (02/12/2026): **Semáforo**: focos con visera y lente de puntitos,
+  semáforo de peatones con muñequito rojo y verde, y el pulsador amarillo: se mantiene apretado
+  hasta que se llena el aro y el semáforo pasa solo por el ámbar al verde; paso de cebra abajo.
+  **Cascanueces**: redibujado en SVG (gorro con penacho, bigote y barba, charreteras, botones,
+  cinturón y peana) con la nuez en la boca; se baja la palanca de la espalda con el dedo, la
+  mandíbula sube y, al final, la nuez se parte y sale el corazón de la nuez. **Cesta de pícnic**:
+  mimbre tejido y correas con hebilla; la tapa se levanta con el dedo y, pasada la mitad, se abre
+  y asoman el forro de cuadros, el pan y la botella.
+- **Pulido, séptima pasada** (02/12/2026), con la que quedan pulidas las 25 nuevas que siguen a la
+  vista: **Tetera**: se inclina con el dedo y, mientras está inclinada, sale el chorro y la taza se
+  llena; llena, la tetera vuelve y los posos forman un corazón; porcelana con florecitas y vapor.
+  **Campanas**: espadaña de sillares con un arco para cada campana de bronce en su yugo; se baja la
+  cuerda por la borla, las campanas se inclinan con ella y, soltada abajo, repican. **Pajarera**:
+  cúpula con remate, barrotes, palo, comedero e hiedra; la puertecita de guillotina se sube con el
+  dedo y salen dos periquitos batiendo las alas. **Reloj de cuco**: casita de la Selva Negra con
+  hojas talladas y vetas, péndulo que se mece al dar la hora; se baja la piña de la derecha y sale
+  el cuco. **Sombrero de mago**: telón de terciopelo y foco; la varita sigue al dedo dejando
+  chispas y, agitada sobre el sombrero, sale el conejo con una nube de humo.
+- **Senos y cosenos redondeados**: el servidor y el navegador no daban los mismos últimos
+  decimales en las coordenadas calculadas (bola, noria, caleidoscopio, paraguas) y React avisaba de
+  una hidratación distinta. Se redondean a centésimas (`r2`).
+- **Precios confirmados** (01/12/2026): 79 €, 99 € y 149 €, más la **invitación a medida** sin
+  precio, con «Pedir información», que llega marcada en la solicitud.
 
 ## Pendiente para próximas fases
 

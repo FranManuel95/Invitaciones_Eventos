@@ -1107,6 +1107,286 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
     });
   });
 
+  test("faro, gramola y cartas: también con el dedo", async ({ page }) => {
+    const drag = async (id: string, sel: string, dx: number, dy: number) => {
+      await page.goto(`/i/familia-garcia?plantilla=${id}`);
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      const x = box.x + box.width / 2;
+      const y = box.y + Math.min(box.height / 2, 170);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y + dy, { steps: 14 });
+      await page.mouse.up();
+    };
+    // El haz se barre por el mar hasta la casa del lugar.
+    await drag("faro", "[data-lighthouse]", 170, 0);
+    await expect(cover(page, "faro").locator("[data-lighthouse]")).toHaveAttribute(
+      "data-lighthouse",
+      "encendido",
+    );
+    // La moneda se lleva hasta la ranura.
+    await drag("gramola", "[data-gramola] .size-12", 240, 140);
+    await expect(cover(page, "gramola").locator("[data-gramola]")).toHaveAttribute(
+      "data-gramola",
+      "sonando",
+    );
+    // Se tira del cabo de la cinta y el lazo se deshace.
+    await drag("cartas", "[data-cartas] .cursor-grab", 0, 110);
+    await expect(cover(page, "cartas").locator("[data-cartas]")).toHaveAttribute(
+      "data-cartas",
+      "sueltas",
+    );
+  });
+
+  test("vela, caja de música y farolillo: también con el dedo", async ({ page }) => {
+    // Vela: se pasa el dedo de lado a lado por delante de la llama hasta apagarla.
+    await page.goto("/i/familia-garcia?plantilla=vela");
+    const candle = cover(page, "vela").locator("[data-vela]");
+    let box = (await candle.boundingBox())!;
+    let x = box.x + box.width / 2;
+    let y = box.y + box.height * 0.3;
+    await page.mouse.move(x - 60, y);
+    await page.mouse.down();
+    for (let k = 0; k < 4; k++) {
+      await page.mouse.move(x + 60, y, { steps: 6 });
+      await page.mouse.move(x - 60, y, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(candle).toHaveAttribute("data-vela", "apagada");
+
+    // Caja de música: tres vueltas a la llave.
+    await page.goto("/i/familia-garcia?plantilla=musica");
+    const key = cover(page, "musica").locator("[data-musicbox] .size-20");
+    box = (await key.boundingBox())!;
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const r = box.width * 0.4;
+    const at = (a: number) =>
+      [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)] as const;
+    await page.mouse.move(...at(0));
+    await page.mouse.down();
+    for (let a = 5; a <= 1110; a += 5) await page.mouse.move(...at(a));
+    await page.mouse.up();
+    await expect(cover(page, "musica").locator("[data-musicbox]")).toHaveAttribute(
+      "data-musicbox",
+      "sonando",
+    );
+
+    // Farolillo: se coge, se sube con el dedo y se suelta alto.
+    await page.goto("/i/familia-garcia?plantilla=farolillo");
+    const lantern = cover(page, "farolillo").locator("[data-lantern] .cursor-grab");
+    box = (await lantern.boundingBox())!;
+    x = box.x + box.width / 2;
+    y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 120, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "farolillo").locator("[data-lantern]")).toHaveAttribute(
+      "data-lantern",
+      "en-el-cielo",
+      { timeout: 8000 },
+    );
+  });
+
+  test("herbario, carné de baile y cápsula: también con el dedo", async ({ page }) => {
+    const center = async (id: string, sel: string) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    // Herbario: la tapa se arrastra hacia la izquierda, como en un libro.
+    await page.goto("/i/familia-garcia?plantilla=prensado");
+    let p = await center("prensado", "[data-prensado]");
+    await page.mouse.move(p.x + 60, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x - 140, p.y, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "prensado").locator("[data-prensado]")).toHaveAttribute(
+      "data-prensado",
+      "abierto",
+    );
+
+    // Carné de baile: se firma con garabatos en la línea libre.
+    await page.goto("/i/familia-garcia?plantilla=baile");
+    p = await center("baile", "[data-firma]");
+    await page.mouse.move(p.x - 40, p.y);
+    await page.mouse.down();
+    for (let k = 0; k < 3; k++) {
+      await page.mouse.move(p.x + 40, p.y - 4, { steps: 5 });
+      await page.mouse.move(p.x - 40, p.y + 4, { steps: 5 });
+    }
+    await page.mouse.up();
+    await expect(cover(page, "baile").locator("[data-baile]")).toHaveAttribute(
+      "data-baile",
+      "apuntado",
+    );
+
+    // Cápsula: se frota la tierra hasta llegar a la lata, que sube sola.
+    await page.goto("/i/familia-garcia?plantilla=capsula");
+    p = await center("capsula", "[data-capsula]");
+    await page.mouse.move(p.x - 60, p.y);
+    await page.mouse.down();
+    for (let k = 0; k < 9; k++) {
+      await page.mouse.move(p.x + 60, p.y, { steps: 6 });
+      await page.mouse.move(p.x - 60, p.y, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(cover(page, "capsula").locator("[data-capsula]")).toHaveAttribute(
+      "data-capsula",
+      "desenterrada",
+    );
+  });
+
+  test("sellos, bola de discoteca y cuaderno: también con el dedo", async ({ page }) => {
+    const swipe = async (id: string, sel: string, dx: number, dy = 0) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y + dy, { steps: 12 });
+      await page.mouse.up();
+    };
+    // Sellos: se tira del de la esquina hasta que se rasga.
+    await page.goto("/i/familia-garcia?plantilla=sellos");
+    await swipe("sellos", "[data-sellos] .cursor-grab", 70, 50);
+    await expect(cover(page, "sellos").locator("[data-sellos]")).toHaveAttribute(
+      "data-sellos",
+      "arrancado",
+    );
+
+    // Bola de discoteca: se hace girar de lado a lado hasta que se enciende.
+    await page.goto("/i/familia-garcia?plantilla=disco");
+    const ball = (await cover(page, "disco").locator("[data-disco]").boundingBox())!;
+    const bx = ball.x + ball.width / 2;
+    const by = ball.y + ball.height * 0.6;
+    await page.mouse.move(bx - 60, by);
+    await page.mouse.down();
+    for (let k = 0; k < 4; k++) {
+      await page.mouse.move(bx + 60, by, { steps: 6 });
+      await page.mouse.move(bx - 60, by, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(cover(page, "disco").locator("[data-disco]")).toHaveAttribute(
+      "data-disco",
+      "encendida",
+    );
+
+    // Cuaderno: tres pasadas de página hacia la izquierda.
+    await page.goto("/i/familia-garcia?plantilla=cuaderno");
+    for (const n of [2, 3, 4]) {
+      await swipe("cuaderno", "[data-cuaderno]", -150);
+      await expect(cover(page, "cuaderno").getByText(`${n}/4`, { exact: true })).toBeVisible();
+    }
+    await expect(cover(page, "cuaderno").locator("[data-cuaderno]")).toHaveAttribute(
+      "data-cuaderno",
+      "llegada",
+    );
+  });
+
+  test("semáforo, cascanueces y pícnic: también con el dedo", async ({ page }) => {
+    const center = async (id: string, sel: string) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    // Semáforo: se mantiene apretado el pulsador y el semáforo pasa solo a verde.
+    await page.goto("/i/familia-garcia?plantilla=semaforo");
+    let p = await center("semaforo", "[data-semaforo] .touch-none");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.waitForTimeout(900);
+    await page.mouse.up();
+    await expect(cover(page, "semaforo").locator("[data-semaforo]")).toHaveAttribute(
+      "data-semaforo",
+      "verde",
+    );
+
+    // Cascanueces: se baja la palanca hasta que la nuez se parte.
+    await page.goto("/i/familia-garcia?plantilla=cascanueces");
+    p = await center("cascanueces", "[data-cascanueces]");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y + 130, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "cascanueces").locator("[data-cascanueces]")).toHaveAttribute(
+      "data-cascanueces",
+      "abierta",
+    );
+
+    // Pícnic: se levanta la tapa hacia arriba.
+    await page.goto("/i/familia-garcia?plantilla=picnic");
+    p = await center("picnic", "[data-picnic]");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y - 120, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "picnic").locator("[data-picnic]")).toHaveAttribute(
+      "data-picnic",
+      "abierta",
+    );
+  });
+
+  test("tetera, campanas, pajarera, cuco y sombrero de mago: también con el dedo", async ({
+    page,
+  }) => {
+    const center = async (id: string, sel: string) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2, box };
+    };
+    const state = (id: string, attr: string) => cover(page, id).locator(`[${attr}]`);
+
+    // Tetera: se inclina y se mantiene así hasta que se llena la taza.
+    await page.goto("/i/familia-garcia?plantilla=tetera");
+    let p = await center("tetera", "[data-tetera]");
+    await page.mouse.move(p.box.x + p.box.width * 0.3, p.box.y + p.box.height * 0.3);
+    await page.mouse.down();
+    await page.mouse.move(p.box.x + p.box.width * 0.3, p.box.y + p.box.height * 0.3 + 120, {
+      steps: 10,
+    });
+    await expect(state("tetera", "data-tetera")).toHaveAttribute("data-tetera", "servida");
+    await page.mouse.up();
+
+    // Campanas: se baja la cuerda.
+    await page.goto("/i/familia-garcia?plantilla=campanas");
+    p = await center("campanas", "[data-campanas] .cursor-grab");
+    await page.mouse.move(p.x, p.box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.box.y + 120, { steps: 10 });
+    await page.mouse.up();
+    await expect(state("campanas", "data-campanas")).toHaveAttribute("data-campanas", "repicando");
+
+    // Pajarera: se sube la puertecita.
+    await page.goto("/i/familia-garcia?plantilla=pajarera");
+    p = await center("pajarera", "[data-pajarera]");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y - 60, { steps: 10 });
+    await page.mouse.up();
+    await expect(state("pajarera", "data-pajarera")).toHaveAttribute("data-pajarera", "abierta");
+
+    // Reloj de cuco: se baja la piña de la derecha.
+    await page.goto("/i/familia-garcia?plantilla=cuco");
+    p = await center("cuco", "[data-cuco] .cursor-grab");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y + 100, { steps: 10 });
+    await page.mouse.up();
+    await expect(state("cuco", "data-cuco")).toHaveAttribute("data-cuco", "cantando");
+
+    // Sombrero de mago: se agita la varita sobre el sombrero.
+    await page.goto("/i/familia-garcia?plantilla=mago");
+    p = await center("mago", "[data-mago]");
+    const y = p.box.y + p.box.height * 0.7;
+    await page.mouse.move(p.x - 70, y);
+    await page.mouse.down();
+    for (let k = 0; k < 4; k++) {
+      await page.mouse.move(p.x + 70, y, { steps: 6 });
+      await page.mouse.move(p.x - 70, y, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(state("mago", "data-mago")).toHaveAttribute("data-mago", "conejo");
+  });
+
   test("reloj de cuco: canta la hora de la ceremonia", async ({ page }) => {
     await page.goto("/i/familia-garcia?plantilla=cuco");
     const stage = cover(page, "cuco");

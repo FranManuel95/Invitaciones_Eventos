@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
 import { hostNames, hostsOf } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
@@ -224,14 +224,24 @@ function RiceCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Vela: se sopla y el humo deja la fecha ─────────────── */
 
+/** Cuánto hay que pasar el dedo de lado a lado (en píxeles) para apagar la llama. */
+const BLOW_NEEDED = 640;
+
 function CandleCover({ event, onOpen, reduce }: ConceptProps) {
+  // Se sopla pasando el dedo por delante de la llama: se inclina con el aire y se va achicando.
   const [out, setOut] = useState(false);
+  const [wind, setWind] = useState(0);
+  const [lean, setLean] = useState(0);
+  const drag = useRef<{ x: number; moved: number } | null>(null);
   const blow = () => {
     if (out) return;
     setOut(true);
+    setWind(1);
+    setLean(0);
     playPaper(0.5);
     haptic(25);
   };
+  const size = 1 - wind * 0.6;
 
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
@@ -241,7 +251,7 @@ function CandleCover({ event, onOpen, reduce }: ConceptProps) {
         style={{
           background: out
             ? "radial-gradient(circle at 50% 45%, #2a2230, #120e16 70%)"
-            : "radial-gradient(circle at 50% 45%, #6a4a2a, #1e140c 70%)",
+            : `radial-gradient(circle at 50% 45%, rgb(${106 - wind * 40} ${74 - wind * 30} 42), #1e140c 70%)`,
         }}
       />
       <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-[#f6ead8]">
@@ -259,29 +269,95 @@ function CandleCover({ event, onOpen, reduce }: ConceptProps) {
           data-vela={out ? "apagada" : "encendida"}
           onPointerDown={(e) => {
             stop(e);
-            blow();
+            if (out) return;
+            drag.current = { x: e.clientX, moved: 0 };
+            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          className="relative mt-8 flex h-64 cursor-pointer flex-col items-center justify-end"
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d || out) return;
+            e.stopPropagation();
+            const dx = e.clientX - d.x;
+            d.x = e.clientX;
+            d.moved += Math.abs(dx);
+            setLean(Math.max(-1, Math.min(1, dx / 12)));
+            const next = wind + Math.abs(dx) / BLOW_NEEDED;
+            if (next >= 1) return blow();
+            setWind(next);
+          }}
+          onPointerUp={() => {
+            const d = drag.current;
+            drag.current = null;
+            setLean(0);
+            // Un toque sin soplar la apaga de un soplido.
+            if (d && d.moved < 6) blow();
+          }}
+          className="relative mt-6 flex h-72 w-full cursor-grab touch-none flex-col items-center justify-end active:cursor-grabbing"
         >
+          {/* La luz de la llama sobre la mesa. */}
+          <span
+            aria-hidden
+            className="absolute bottom-0 left-1/2 block h-10 w-64 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgb(255_190_100/0.35),transparent_70%)] transition-opacity duration-500"
+            style={{ opacity: out ? 0 : 1 - wind * 0.5 }}
+          />
           {out ? (
-            <span
-              aria-hidden
-              className={`absolute bottom-[11.5rem] h-16 w-6 rounded-full bg-[radial-gradient(ellipse,rgb(220_220_230/0.35),transparent_70%)] blur-[3px] ${reduce ? "" : "animate-[smoke-rise_2.4s_ease-out_infinite]"}`}
-            />
+            <>
+              {/* El humo que sube rizándose y la brasa de la mecha. */}
+              <svg
+                aria-hidden
+                viewBox="0 0 40 120"
+                className={`absolute bottom-[12.25rem] w-10 ${reduce ? "" : "animate-[smoke-rise_2.8s_ease-out_infinite]"}`}
+              >
+                <path
+                  d="M20 120c-8-14 10-22 2-36s-12-20-2-34 8-24 0-40"
+                  stroke="rgb(220 220 230 / 0.45)"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="absolute bottom-[12.1rem] block size-1.5 rounded-full bg-[#ff7a1a] shadow-[0_0_6px_2px_rgb(255_122_26/0.7)]" />
+            </>
           ) : (
             <span
               aria-hidden
-              className={`absolute bottom-[10.5rem] block h-10 w-5 rounded-[50%_50%_45%_45%] bg-[radial-gradient(ellipse_at_50%_75%,#fffbe0,#ffc24a_45%,#ff7a1a_80%)] shadow-[0_0_40px_14px_rgb(255_180_80/0.45)] ${reduce ? "" : "animate-[flame-flicker_1.4s_ease-in-out_infinite]"}`}
-            />
+              className="absolute bottom-[12.25rem] block origin-bottom"
+              style={{
+                transform: `skewX(${-lean * 28}deg) scale(${size})`,
+                transition: lean !== 0 ? "transform 0.08s" : "transform 0.4s",
+              }}
+            >
+              <span
+                className={`block h-12 w-6 rounded-[50%_50%_45%_45%/60%_60%_40%_40%] bg-[radial-gradient(ellipse_at_50%_78%,#fffbe0,#ffc24a_42%,#ff7a1a_78%,transparent_80%)] shadow-[0_0_40px_14px_rgb(255_180_80/0.45)] ${reduce ? "" : "animate-[flame-flicker_1.4s_ease-in-out_infinite]"}`}
+              >
+                <span className="mx-auto mt-8 block h-2.5 w-1.5 rounded-full bg-[#7a9cff]/40" />
+              </span>
+            </span>
           )}
           <span aria-hidden className="mb-0.5 h-3 w-0.5 bg-[#2a2018]" />
-          <span className="flex h-40 w-14 items-end justify-center rounded-t-[6px] bg-[linear-gradient(90deg,#efe4cf,#fffaf0_45%,#e2d4ba)] pb-3 text-[0.625rem] font-semibold tracking-[0.14em] text-[#5a3a20] uppercase [writing-mode:vertical-rl]">
+          {/* La vela, con la cera derretida arriba y dos gotas que bajan. */}
+          <span className="relative flex h-40 w-14 items-end justify-center rounded-t-[6px] bg-[linear-gradient(90deg,#efe4cf,#fffaf0_45%,#e2d4ba)] pb-3 text-[0.625rem] font-semibold tracking-[0.14em] text-[#5a3a20] uppercase [writing-mode:vertical-rl]">
+            <span
+              aria-hidden
+              className="absolute inset-x-0 top-0 block h-2 rounded-[50%] bg-[#e8dcc4]"
+            />
+            <span
+              aria-hidden
+              className="absolute top-1 right-1.5 block h-8 w-2 rounded-b-full bg-[#fffaf0] shadow-[1px_0_0_#e2d4ba]"
+            />
             Para siempre
           </span>
-          <span aria-hidden className="h-3 w-24 rounded-[50%] bg-[#c9a65d]" />
+          {/* El candelero de latón, con su plato y el asa. */}
+          <span
+            aria-hidden
+            className="relative block h-4 w-20 rounded-[50%] bg-[linear-gradient(180deg,#e8c66a,#a07a2a)]"
+          >
+            <span className="absolute top-0 -right-6 block size-7 rounded-full border-[3px] border-[#b8902f]" />
+          </span>
+          <span aria-hidden className="-mt-1 block h-3 w-28 rounded-[50%] bg-[#8a6418]" />
         </div>
         <After reduce={reduce} className="mt-5 text-[0.9375rem]">
-          {out ? "Deseo pedido. Se cumple el" : "Sopla la vela y pide un deseo."}
+          {out ? "Deseo pedido. Se cumple el" : "Pasa el dedo por la llama y sopla."}
           <span className="block text-[1.0625rem] font-semibold">
             <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time>, en {event.city}
           </span>

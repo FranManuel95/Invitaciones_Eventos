@@ -6311,3 +6311,80 @@
 [data-motif-kind="concepto"] .motif-closing > * {
   display: none;
 }
+
+/* Pliego de sellos: el matasellos cae con un golpe seco sobre el sello arrancado. */
+@keyframes sello-golpe {
+  0% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Cascanueces: las cáscaras y el corazón de la nuez saltan al partirse. */
+@keyframes nuez-sale {
+  0% {
+    transform: translateY(-90px) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Pajarera: los periquitos baten las alas al salir volando. */
+@keyframes aleteo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-35deg);
+  }
+}
+
+/* Reloj de cuco: el péndulo se mece de un lado a otro. */
+@keyframes pendulo {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+/* Sombrero de mago: chispas que deja la varita y la nube de humo del truco. */
+@keyframes chispa {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-14px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes humo-magia {
+  0% {
+    transform: translateX(-50%) scale(0.3);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0;
+  }
+}
