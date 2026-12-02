@@ -20,12 +20,21 @@ const stop = (e: PointerEvent) => e.stopPropagation();
 /* ─────────────── Herbario: se abre el cuaderno y aparece la rama prensada ─────────────── */
 
 function HerbariumCover({ event, onOpen, reduce }: ConceptProps) {
+  // La tapa se pasa con el dedo, como un libro: sigue al dedo y, pasada la mitad, se queda abierta.
   const [open, setOpen] = useState(false);
+  const [flip, setFlip] = useState(0);
+  const drag = useRef<{ x: number; width: number; moved: boolean } | null>(null);
   const turn = () => {
     if (open) return;
     setOpen(true);
+    setFlip(1);
     playPaper(0.5);
     haptic(12);
+  };
+  const letGo = (from: number) => {
+    if (from >= 0.45) return turn();
+    if (reduce) return setFlip(0);
+    animate(from, 0, { duration: 0.35, ease: "easeOut", onUpdate: setFlip });
   };
 
   return (
@@ -47,11 +56,42 @@ function HerbariumCover({ event, onOpen, reduce }: ConceptProps) {
           data-prensado={open ? "abierto" : "cerrado"}
           onPointerDown={(e) => {
             stop(e);
-            turn();
+            if (open) return;
+            drag.current = {
+              x: e.clientX,
+              width: e.currentTarget.getBoundingClientRect().width,
+              moved: false,
+            };
+            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          className="relative mt-6 aspect-[4/5] w-[min(17rem,72vw)] cursor-pointer [perspective:1200px]"
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d) return;
+            e.stopPropagation();
+            const dx = d.x - e.clientX;
+            if (Math.abs(dx) > 4) d.moved = true;
+            setFlip(Math.min(1, Math.max(0, dx / d.width)));
+          }}
+          onPointerUp={() => {
+            const d = drag.current;
+            drag.current = null;
+            if (!d) return;
+            // Un toque sin arrastrar pasa la tapa entera.
+            if (!d.moved) return turn();
+            letGo(flip);
+          }}
+          className={`relative mt-6 aspect-[4/5] w-[min(17rem,72vw)] touch-none [perspective:1200px] ${open ? "" : "cursor-grab active:cursor-grabbing"}`}
         >
           <div className="absolute inset-0 flex flex-col items-center rounded-[4px] bg-[#fbf8ef] px-4 pt-3 pb-3 shadow-[0_18px_30px_-18px_rgb(40_50_30/0.5)]">
+            {/* Dos tiras de papel engomado sujetan la rama a la hoja. */}
+            <span
+              aria-hidden
+              className="absolute top-[18%] left-[22%] z-[1] block h-3.5 w-12 -rotate-12 bg-[#e8d9b0]/85"
+            />
+            <span
+              aria-hidden
+              className="absolute top-[52%] right-[20%] z-[1] block h-3.5 w-12 rotate-[18deg] bg-[#e8d9b0]/85"
+            />
             <Image
               src="/acuarelas/olivo-herbario.webp"
               alt=""
@@ -79,12 +119,27 @@ function HerbariumCover({ event, onOpen, reduce }: ConceptProps) {
           </div>
           <div
             aria-hidden
-            className="absolute inset-0 flex origin-left flex-col items-center justify-center rounded-[4px] border-2 border-[#c9b98a] bg-[linear-gradient(135deg,#4f6145,#3a4a33)] text-[#f1e8cf] shadow-[0_18px_30px_-18px_rgb(40_50_30/0.6)] transition-transform duration-[900ms] [backface-visibility:hidden]"
+            className="absolute inset-0 z-[2] flex origin-left flex-col items-center justify-center rounded-[4px] border-2 border-[#c9b98a] bg-[linear-gradient(135deg,#4f6145,#3a4a33)] text-[#f1e8cf] shadow-[0_18px_30px_-18px_rgb(40_50_30/0.6)] transition-transform duration-[900ms] [backface-visibility:hidden]"
             style={{
-              transform: open ? "rotateY(-170deg)" : "none",
-              transitionDuration: reduce ? "0ms" : undefined,
+              transform: `rotateY(${-170 * flip}deg)`,
+              transition: open && !reduce ? "transform 0.6s ease-out" : "none",
             }}
           >
+            {/* Tela con su trama, cantoneras doradas y la cinta del registro. */}
+            <span className="absolute inset-0 rounded-[3px] bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.04)_0_2px,transparent_2px_4px)]" />
+            <span className="absolute top-0 right-0 block size-7 bg-[#c9a65d] [clip-path:polygon(0_0,100%_0,100%_100%)]" />
+            <span className="absolute right-0 bottom-0 block size-7 bg-[#c9a65d] [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
+            <span className="absolute -bottom-5 left-8 block h-8 w-2.5 bg-[#8e2a36] [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]" />
+            <svg viewBox="0 0 40 40" className="mb-3 w-10 opacity-80">
+              <path d="M20 36V8" stroke="#c9b98a" strokeWidth="1.5" />
+              {[12, 18, 24, 30].map((y, k) => (
+                <path
+                  key={y}
+                  d={k % 2 ? `M20 ${y}q8-6 12-2q-6 6-12 2` : `M20 ${y}q-8-6-12-2q6 6 12 2`}
+                  fill="#c9b98a"
+                />
+              ))}
+            </svg>
             <span
               className="border-y border-[#c9b98a] px-4 py-2 text-[1.25rem] tracking-[0.18em] uppercase"
               style={{ fontFamily: FRAUNCES }}
@@ -99,7 +154,7 @@ function HerbariumCover({ event, onOpen, reduce }: ConceptProps) {
         <After reduce={reduce} className="mt-4 text-[0.9375rem]">
           {open
             ? "Guardada para siempre, entre estas dos hojas."
-            : "Abre el cuaderno para ver qué guardamos."}
+            : "Pasa la tapa con el dedo para ver qué guardamos."}
         </After>
         <div className="mt-auto flex w-full flex-col items-center">
           <button

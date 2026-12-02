@@ -1658,6 +1658,14 @@ olivo.
   coge y prende al tocarlo; se sube con el dedo y, soltado alto, se va al cielo con los demás
   (soltado bajo vuelve a las manos); papel arrugado con varillas, aro, alambre y mecha, y el pueblo
   a contraluz.
+- **Pulido, cuarta pasada** (02/12/2026): **Rama prensada**: la tapa de tela (con trama,
+  cantoneras, ramita grabada y cinta de registro) se pasa con el dedo como la de un libro y, pasada
+  la mitad, se queda abierta; la rama va sujeta con tiras de papel engomado. **Carné de baile**: en
+  la línea libre de la rumba se firma con el dedo (se ve la tinta) y, con bastante, queda escrito el
+  nombre del invitado; lapicito colgado del cordón. **Cápsula del tiempo**: rehecha entera; el
+  jardín en corte con hierba, flores, capas de tierra, piedras y raíces; se cava frotando la tierra,
+  el hoyo baja y destapa la lata poco a poco y, al llegar al fondo, la lata sube sola; pala clavada
+  que se mueve al cavar.
 - **Precios confirmados** (01/12/2026): 79 €, 99 € y 149 €, más la **invitación a medida** sin
   precio, con «Pedir información», que llega marcada en la solicitud.
 

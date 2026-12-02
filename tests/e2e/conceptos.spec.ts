@@ -1189,6 +1189,54 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
     );
   });
 
+  test("herbario, carné de baile y cápsula: también con el dedo", async ({ page }) => {
+    const center = async (id: string, sel: string) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    // Herbario: la tapa se arrastra hacia la izquierda, como en un libro.
+    await page.goto("/i/familia-garcia?plantilla=prensado");
+    let p = await center("prensado", "[data-prensado]");
+    await page.mouse.move(p.x + 60, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x - 140, p.y, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "prensado").locator("[data-prensado]")).toHaveAttribute(
+      "data-prensado",
+      "abierto",
+    );
+
+    // Carné de baile: se firma con garabatos en la línea libre.
+    await page.goto("/i/familia-garcia?plantilla=baile");
+    p = await center("baile", "[data-firma]");
+    await page.mouse.move(p.x - 40, p.y);
+    await page.mouse.down();
+    for (let k = 0; k < 3; k++) {
+      await page.mouse.move(p.x + 40, p.y - 4, { steps: 5 });
+      await page.mouse.move(p.x - 40, p.y + 4, { steps: 5 });
+    }
+    await page.mouse.up();
+    await expect(cover(page, "baile").locator("[data-baile]")).toHaveAttribute(
+      "data-baile",
+      "apuntado",
+    );
+
+    // Cápsula: se frota la tierra hasta llegar a la lata, que sube sola.
+    await page.goto("/i/familia-garcia?plantilla=capsula");
+    p = await center("capsula", "[data-capsula]");
+    await page.mouse.move(p.x - 60, p.y);
+    await page.mouse.down();
+    for (let k = 0; k < 9; k++) {
+      await page.mouse.move(p.x + 60, p.y, { steps: 6 });
+      await page.mouse.move(p.x - 60, p.y, { steps: 6 });
+    }
+    await page.mouse.up();
+    await expect(cover(page, "capsula").locator("[data-capsula]")).toHaveAttribute(
+      "data-capsula",
+      "desenterrada",
+    );
+  });
+
   test("reloj de cuco: canta la hora de la ceremonia", async ({ page }) => {
     await page.goto("/i/familia-garcia?plantilla=cuco");
     const stage = cover(page, "cuco");

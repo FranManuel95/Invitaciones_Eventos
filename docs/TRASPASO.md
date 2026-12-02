@@ -15,9 +15,9 @@ Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Compl
   página decía `noindex`) y que la descripción por defecto deje de decir «Prototipo».
 - **PR #9 fusionado** (01/12/2026): todo lo anterior está en producción, más la **invitación a
   medida** («Pedir información», sin precio). Precios confirmados: 79, 99 y 149 €.
-- **Pulido, segunda y tercera pasada** (en la rama, pendiente de PR, se suben todas juntas): Faro,
-  Gramola, Cartas atadas, Vela, Caja de música y Farolillo con gesto de verdad (ver
-  `docs/DECISIONS.md`). Quedan por pulir: Rama prensada, Carné de baile, Cápsula, Pliego de sellos, Bola de discoteca, Cuaderno de viaje,
+- **Pulido, pasadas segunda a cuarta** (en la rama, pendiente de PR, se suben todas juntas): Faro,
+  Gramola, Cartas atadas, Vela, Caja de música, Farolillo, Rama prensada, Carné de baile y Cápsula
+  con gesto de verdad (ver `docs/DECISIONS.md`). Quedan por pulir: Pliego de sellos, Bola de discoteca, Cuaderno de viaje,
   Semáforo, Cascanueces, Cesta de pícnic, Tetera, Campanas, Pajarera, Reloj de cuco y Sombrero de
   mago.
 - **Pendiente del usuario**: decidir `SIGNUP_OPEN`.
