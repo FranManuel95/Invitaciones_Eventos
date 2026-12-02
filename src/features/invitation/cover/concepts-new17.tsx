@@ -107,20 +107,62 @@ const LIGHTS = [
 ] as const;
 
 function TrafficLightCover({ event, onOpen, reduce }: ConceptProps) {
+  // El pulsador de peatones se mantiene apretado hasta que se llena el aro; luego el semáforo
+  // pasa solo por el ámbar al verde y el muñequito echa a andar.
   const [step, setStep] = useState(0);
+  const [hold, setHold] = useState(0);
+  const [waiting, setWaiting] = useState(false);
+  const holding = useRef<{ stop: () => void } | null>(null);
   const go = step >= 2;
+  // El paso actual también en una ref: los temporizadores del ciclo lo leen sin quedarse atrás.
+  const stepRef = useRef(0);
   const next = () => {
-    if (go) return;
-    const n = step + 1;
-    setStep(n);
+    const n = stepRef.current;
+    if (n >= 2) return;
+    stepRef.current = n + 1;
+    setStep(n + 1);
     haptic(12);
-    playNotes(n >= 2 ? [660, 880] : [440], "sine", 0.12);
+    playNotes(n + 1 >= 2 ? [660, 880] : [440], "sine", 0.12);
+  };
+  const cycle = () => {
+    setWaiting(true);
+    if (reduce) {
+      stepRef.current = 2;
+      setStep(2);
+      playNotes([660, 880], "sine", 0.12);
+      return;
+    }
+    window.setTimeout(next, 500);
+    window.setTimeout(next, 1500);
+  };
+  const press = () => {
+    if (go || waiting) return;
+    playNotes([880], "square", 0.04);
+    if (reduce) return cycle();
+    holding.current = animate(hold, 1, {
+      duration: 0.7 * (1 - hold),
+      ease: "linear",
+      onUpdate: setHold,
+      onComplete: cycle,
+    });
+  };
+  const release = () => {
+    holding.current?.stop();
+    holding.current = null;
+    if (waiting || go) return;
+    if (reduce) return setHold(0);
+    animate(hold, 0, { duration: 0.25, onUpdate: setHold });
   };
   const current = LIGHTS[Math.min(step, 2)] ?? LIGHTS[0];
 
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#2b2f38,#1a1d24)]" />
+      {/* El paso de cebra, abajo. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-[16%] [transform:perspective(300px)_rotateX(50deg)] bg-[repeating-linear-gradient(90deg,#e8e8e8_0_34px,transparent_34px_60px)] opacity-25"
+      />
       <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-[#f1f2f4]">
         <p className="text-[0.75rem] tracking-[0.22em] uppercase">Vía libre para</p>
         <h1
@@ -132,35 +174,95 @@ function TrafficLightCover({ event, onOpen, reduce }: ConceptProps) {
         >
           {names(event)}
         </h1>
-        <div
-          data-semaforo={current.id}
-          onPointerDown={(e) => {
-            stop(e);
-            next();
-          }}
-          className="mt-6 flex cursor-pointer flex-col items-center"
-        >
-          <div className="flex flex-col gap-3 rounded-[18px] bg-[#111317] p-4 ring-4 ring-[#3a3f4a]">
-            {LIGHTS.map((light, i) => (
-              <span
-                key={light.id}
-                aria-hidden
-                className="block size-16 rounded-full transition-[background,box-shadow] duration-300"
-                style={{
-                  background: i === step ? light.on : "#2a2d34",
-                  boxShadow:
-                    i === step ? `0 0 30px 6px ${light.on}88` : "inset 0 2px 6px rgb(0 0 0 / 0.6)",
-                  transitionDuration: reduce ? "0ms" : undefined,
-                }}
-              />
-            ))}
+        <div data-semaforo={current.id} className="mt-5 flex items-start gap-4">
+          {/* El semáforo de coches: tres focos con su visera y la lente de puntitos. */}
+          <div className="flex flex-col items-center">
+            <div className="flex flex-col gap-2.5 rounded-[16px] bg-[#111317] p-3.5 ring-4 ring-[#3a3f4a]">
+              {LIGHTS.map((light, k) => (
+                <span key={light.id} aria-hidden className="relative block size-14">
+                  <span
+                    className="absolute inset-0 rounded-full transition-[background,box-shadow] duration-300"
+                    style={{
+                      background:
+                        k === step
+                          ? `radial-gradient(circle, rgb(255 255 255 / 0.35) 0 1px, transparent 1.5px) 0 0 / 5px 5px, ${light.on}`
+                          : "radial-gradient(circle, rgb(255 255 255 / 0.05) 0 1px, transparent 1.5px) 0 0 / 5px 5px, #2a2d34",
+                      boxShadow:
+                        k === step
+                          ? `0 0 30px 6px ${light.on}88`
+                          : "inset 0 2px 6px rgb(0 0 0 / 0.6)",
+                      transitionDuration: reduce ? "0ms" : undefined,
+                    }}
+                  />
+                  <span className="absolute -inset-x-1 -top-1.5 block h-5 rounded-t-full border-x-4 border-t-4 border-[#0a0b0e] [clip-path:inset(0_0_40%_0)]" />
+                </span>
+              ))}
+            </div>
+            <span aria-hidden className="h-24 w-3 bg-[#3a3f4a]" />
           </div>
-          <span aria-hidden className="h-16 w-3 bg-[#3a3f4a]" />
+          {/* El de peatones con su muñequito y, debajo, el pulsador amarillo. */}
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <div
+              aria-hidden
+              className="flex flex-col gap-1.5 rounded-[10px] bg-[#111317] p-2 ring-2 ring-[#3a3f4a]"
+            >
+              <svg viewBox="0 0 24 32" className="size-10">
+                <g fill={go ? "#2a2d34" : "#ff4b3e"}>
+                  <circle cx="12" cy="5" r="3" />
+                  <path d="M8 10h8v10h-2v10h-4V20H8z" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 24 32" className="size-10">
+                <g fill={go ? "#3ddc84" : "#2a2d34"}>
+                  <circle cx="13" cy="5" r="3" />
+                  <path d="M10 10h5l3 7-2 1-2-4v6l3 10h-3l-3-8-3 8H5l3-10v-6l-2 4-2-1z" />
+                </g>
+              </svg>
+            </div>
+            <div
+              onPointerDown={(e) => {
+                stop(e);
+                e.currentTarget.setPointerCapture(e.pointerId);
+                press();
+              }}
+              onPointerUp={release}
+              onPointerCancel={release}
+              aria-hidden
+              className={`flex w-[5.5rem] touch-none flex-col items-center rounded-[8px] bg-[#f2c230] px-2 pt-2 pb-2.5 text-[#1a1d24] shadow-[inset_0_-3px_0_#c99a16] ${go || waiting ? "" : "cursor-pointer"}`}
+            >
+              <span className="text-[0.5rem] font-bold tracking-[0.08em] uppercase">
+                {go ? "Cruce" : waiting ? "Espere verde" : "Pulse"}
+              </span>
+              <span className="relative mt-1.5 flex size-11 items-center justify-center">
+                <svg viewBox="0 0 44 44" className="absolute inset-0 size-full -rotate-90">
+                  <circle cx="22" cy="22" r="19" fill="none" stroke="#c99a16" strokeWidth="3" />
+                  <circle
+                    cx="22"
+                    cy="22"
+                    r="19"
+                    fill="none"
+                    stroke="#1a1d24"
+                    strokeWidth="3"
+                    strokeDasharray={`${hold * 119.4} 119.4`}
+                  />
+                </svg>
+                <span
+                  className={`block size-7 rounded-full bg-[radial-gradient(circle_at_40%_35%,#5a5f6a,#1a1d24)] ${hold > 0 && !waiting ? "scale-90" : ""} transition-transform`}
+                />
+              </span>
+            </div>
+          </div>
         </div>
         <After reduce={reduce} className="mt-4 text-[0.9375rem]">
           <span className="block text-[1.125rem] font-semibold">{current.label}</span>
           <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time> · {event.city}
         </After>
+        <p
+          className="mt-2 text-[0.8125rem] text-[#c9ccd3]"
+          style={{ visibility: go || waiting ? "hidden" : "visible" }}
+        >
+          Mantén apretado el pulsador para cruzar.
+        </p>
         <div className="mt-auto flex w-full flex-col items-center">
           <button
             type="button"

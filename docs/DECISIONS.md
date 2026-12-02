@@ -1675,6 +1675,14 @@ olivo.
   página de la derecha sigue al dedo hacia la izquierda, con su dorso, y pasada la mitad gira; a la
   izquierda, cada día pega un recuerdo distinto (recortes, billete de ida, hoja de calendario con
   el día rodeado y un trozo de mapa con la chincheta).
+- **Pulido, sexta pasada** (02/12/2026): **Semáforo**: focos con visera y lente de puntitos,
+  semáforo de peatones con muñequito rojo y verde, y el pulsador amarillo: se mantiene apretado
+  hasta que se llena el aro y el semáforo pasa solo por el ámbar al verde; paso de cebra abajo.
+  **Cascanueces**: redibujado en SVG (gorro con penacho, bigote y barba, charreteras, botones,
+  cinturón y peana) con la nuez en la boca; se baja la palanca de la espalda con el dedo, la
+  mandíbula sube y, al final, la nuez se parte y sale el corazón de la nuez. **Cesta de pícnic**:
+  mimbre tejido y correas con hebilla; la tapa se levanta con el dedo y, pasada la mitad, se abre
+  y asoman el forro de cuadros, el pan y la botella.
 - **Senos y cosenos redondeados**: el servidor y el navegador no daban los mismos últimos
   decimales en las coordenadas calculadas (bola, noria, caleidoscopio, paraguas) y React avisaba de
   una hidratación distinta. Se redondean a centésimas (`r2`).

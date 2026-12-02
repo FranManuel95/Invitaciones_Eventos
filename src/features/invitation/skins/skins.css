@@ -6327,3 +6327,19 @@
     opacity: 1;
   }
 }
+
+/* Cascanueces: las cáscaras y el corazón de la nuez saltan al partirse. */
+@keyframes nuez-sale {
+  0% {
+    transform: translateY(-90px) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}

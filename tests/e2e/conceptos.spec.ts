@@ -1284,6 +1284,48 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
     );
   });
 
+  test("semáforo, cascanueces y pícnic: también con el dedo", async ({ page }) => {
+    const center = async (id: string, sel: string) => {
+      const box = (await cover(page, id).locator(sel).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    // Semáforo: se mantiene apretado el pulsador y el semáforo pasa solo a verde.
+    await page.goto("/i/familia-garcia?plantilla=semaforo");
+    let p = await center("semaforo", "[data-semaforo] .touch-none");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.waitForTimeout(900);
+    await page.mouse.up();
+    await expect(cover(page, "semaforo").locator("[data-semaforo]")).toHaveAttribute(
+      "data-semaforo",
+      "verde",
+    );
+
+    // Cascanueces: se baja la palanca hasta que la nuez se parte.
+    await page.goto("/i/familia-garcia?plantilla=cascanueces");
+    p = await center("cascanueces", "[data-cascanueces]");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y + 130, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "cascanueces").locator("[data-cascanueces]")).toHaveAttribute(
+      "data-cascanueces",
+      "abierta",
+    );
+
+    // Pícnic: se levanta la tapa hacia arriba.
+    await page.goto("/i/familia-garcia?plantilla=picnic");
+    p = await center("picnic", "[data-picnic]");
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y - 120, { steps: 12 });
+    await page.mouse.up();
+    await expect(cover(page, "picnic").locator("[data-picnic]")).toHaveAttribute(
+      "data-picnic",
+      "abierta",
+    );
+  });
+
   test("reloj de cuco: canta la hora de la ceremonia", async ({ page }) => {
     await page.goto("/i/familia-garcia?plantilla=cuco");
     const stage = cover(page, "cuco");
