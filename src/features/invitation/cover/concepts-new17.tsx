@@ -186,6 +186,9 @@ const DROPS = Array.from({ length: 40 }, (_, i) => ({
   dur: 0.7 + ((i * 7) % 6) / 10,
 }));
 
+/** Redondea a centésimas: el servidor y el navegador no dan los mismos últimos decimales en senos y cosenos. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 /** Lo que hay que subir el dedo (en píxeles) para abrir el paraguas entero. */
 const UMBRELLA_PUSH = 130;
 /** Las varillas que se ven de lado: el ángulo de cada una alrededor del mástil. */
@@ -227,7 +230,7 @@ function UmbrellaCover({ event, onOpen, reduce }: ConceptProps) {
     const depth = Math.sin((deg * Math.PI) / 180);
     const spread = { x: 100 + 94 * c, y: 96 + 10 * depth };
     const shut = { x: 100 + 5 * c, y: 128 };
-    return { x: shut.x + (spread.x - shut.x) * o, y: shut.y + (spread.y - shut.y) * o };
+    return { x: r2(shut.x + (spread.x - shut.x) * o), y: r2(shut.y + (spread.y - shut.y) * o) };
   });
   const runnerY = 176 - o * 64;
   // El punto de control de cada varilla: plegada, casi recta; abierta, hacia fuera, en cúpula.

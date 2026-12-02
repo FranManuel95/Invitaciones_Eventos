@@ -18,6 +18,9 @@ const stop = (e: PointerEvent) => e.stopPropagation();
 
 /* ─────────────── Noria: gira hasta que vuestra cabina queda arriba ─────────────── */
 
+/** Redondea a centésimas: el servidor y el navegador no dan los mismos últimos decimales en senos y cosenos. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 const CABINS = 8;
 const BULBS = 32;
 
@@ -155,8 +158,8 @@ function FerrisWheelCover({ event, onOpen, reduce }: ConceptProps) {
                 return (
                   <circle
                     key={k}
-                    cx={100 + 86 * Math.sin(a)}
-                    cy={100 - 86 * Math.cos(a)}
+                    cx={r2(100 + 86 * Math.sin(a))}
+                    cy={r2(100 - 86 * Math.cos(a))}
                     r="2.2"
                     fill={k < lit ? "#ffe08a" : "#7a5a7e"}
                   />

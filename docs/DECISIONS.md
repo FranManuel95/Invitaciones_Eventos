@@ -1666,6 +1666,18 @@ olivo.
   jardín en corte con hierba, flores, capas de tierra, piedras y raíces; se cava frotando la tierra,
   el hoyo baja y destapa la lata poco a poco y, al llegar al fondo, la lata sube sola; pala clavada
   que se mueve al cavar.
+- **Pulido, quinta pasada** (02/12/2026): **Pliego de sellos**: pliego con margen impreso y
+  troquel de verdad; el sello de la esquina se coge y se tira, se estira con el dedo y, a los 70 px,
+  se rasga y le cae el matasellos con un golpe; grabado de dos anillos entre laurel y «Correo de
+  boda» en vez de «España». **Bola de discoteca**: bola de espejitos en SVG, en filas que se
+  acortan hacia los polos y giran con el dedo; con media vuelta y algo más se enciende, salen los
+  focos y los reflejos corren por la sala mientras sigue girando sola. **Cuaderno de viaje**: la
+  página de la derecha sigue al dedo hacia la izquierda, con su dorso, y pasada la mitad gira; a la
+  izquierda, cada día pega un recuerdo distinto (recortes, billete de ida, hoja de calendario con
+  el día rodeado y un trozo de mapa con la chincheta).
+- **Senos y cosenos redondeados**: el servidor y el navegador no daban los mismos últimos
+  decimales en las coordenadas calculadas (bola, noria, caleidoscopio, paraguas) y React avisaba de
+  una hidratación distinta. Se redondean a centésimas (`r2`).
 - **Precios confirmados** (01/12/2026): 79 €, 99 € y 149 €, más la **invitación a medida** sin
   precio, con «Pedir información», que llega marcada en la solicitud.
 

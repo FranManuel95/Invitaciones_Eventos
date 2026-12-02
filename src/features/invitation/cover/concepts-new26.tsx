@@ -245,6 +245,9 @@ function FireflyJarCover({ event, onOpen, reduce }: ConceptProps) {
 
 /* ─────────────── Caleidoscopio: se gira y aparece el dibujo ─────────────── */
 
+/** Redondea a centésimas: el servidor y el navegador no dan los mismos últimos decimales en senos y cosenos. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 /** Lo que hay que girar el caleidoscopio (en grados) para cada uno de los tres giros. */
 const TWIST = 120;
 /** Los cristalitos de una cuña: radio, ángulo dentro de la cuña, tamaño, color y forma. */
@@ -302,8 +305,8 @@ function KaleidoscopeCover({ event, onOpen, reduce }: ConceptProps) {
     const a = ((sh.a + 0.25 * Math.sin(phase + k)) * (1 - f) + 0.5 * f) * 30;
     const rad = ((a - 90) * Math.PI) / 180;
     return {
-      x: r * Math.cos(rad),
-      y: r * Math.sin(rad),
+      x: r2(r * Math.cos(rad)),
+      y: r2(r * Math.sin(rad)),
       rot: spun * (k % 2 ? 1 : -1) + k * 40,
       s: sh.s * (1 - f * 0.4),
       d: sh.d,

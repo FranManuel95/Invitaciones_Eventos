@@ -6311,3 +6311,19 @@
 [data-motif-kind="concepto"] .motif-closing > * {
   display: none;
 }
+
+/* Pliego de sellos: el matasellos cae con un golpe seco sobre el sello arrancado. */
+@keyframes sello-golpe {
+  0% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
