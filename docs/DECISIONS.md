@@ -1714,3 +1714,21 @@ olivo.
 3. Opcionales propuestos: versión en inglés, tiempo habitual en mayo y galería posterior a la boda.
 4. Cobro automático (Stripe) cuando haya cuenta; hoy la página de venta solo recoge solicitudes.
 5. Dominio propio (Vercel) y, con él, `SITE_URL`.
+
+## Ronda 39 · Cumpleaños, comuniones, bautizos, XV años y aniversarios
+
+- **Que nada diga «boda» cuando no lo es**: `KIND_WORDS` (`src/lib/event-kind.ts`) suma por tipo
+  el título de la historia («Nuestra historia», «Cómo ha crecido»…), el sello («¡Boda!»,
+  «¡Cumple!»), el lema («Sí, quiero», «Un año más»), «una boda» / «un bautizo», la carta del
+  tarot y la variedad de las semillas, y las etiquetas del editor («Pareja y fecha» /
+  «Protagonista y fecha», la foto principal). `kindWords()` y `eventVerb()` los sirven. Lo usan la
+  navegación y la sección de la historia, la apertura de concepto (Gaceta, Cómic), las veinte
+  plantillas de concepto del catálogo y el editor.
+- **Plantillas por tipo**: `TEMPLATES[id].kinds` (sin él, vale para todos) y `templatesFor(kind)`.
+  El editor enseña solo las del tipo del evento y el muestrario recibe el tipo.
+- **Eventos de ejemplo por tipo** (`src/data/demo/kind-events.ts`): cumpleaños infantil de Lucía,
+  comunión de Pablo, bautizo de Martín, XV años de Valeria y bodas de oro de Carmen y José.
+  Datos ficticios, sin fotos de personas, sin autobuses, alojamiento ni vestimenta. Se ven con
+  `/i/familia-garcia?tipo=cumpleanos` (comunion, bautizo, quince, aniversario), también junto a
+  `?plantilla=`. Pruebas: `tests/unit/kind-events.test.ts` y `tests/e2e/tipos.spec.ts` (ningún
+  texto de boda fuera del aniversario, ni en las veinte plantillas de concepto).

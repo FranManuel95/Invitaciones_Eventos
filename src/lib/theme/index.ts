@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { z } from "zod";
+import type { EventKind } from "../event-kind";
 import type { themeSchema } from "./schema";
 import { linerBackground, TEXTURES, WEIGHTS } from "./envelope";
 
@@ -3643,7 +3644,13 @@ type Look = Omit<Theme, "hidden" | "order" | "music">;
 
 export const TEMPLATES: Record<
   TemplateId,
-  { label: string; description: string; look: Partial<Look> }
+  {
+    label: string;
+    description: string;
+    look: Partial<Look>;
+    /** Para qué tipos de evento se ofrece; sin esto, para todos. */
+    kinds?: readonly EventKind[];
+  }
 > = {
   tarde: {
     label: "Luz de tarde",
@@ -6722,4 +6729,15 @@ export function templateOf(theme: Theme): TemplateId | null {
       return (Object.keys(look) as (keyof Theme)[]).every((k) => look[k] === theme[k]);
     }) ?? null
   );
+}
+
+/**
+ * Las plantillas que se ofrecen para un tipo de evento: las del muestrario que valen para todos y
+ * las propias de ese tipo (las que llevan `kinds`), en el orden del muestrario.
+ */
+export function templatesFor(kind: EventKind = "boda"): TemplateId[] {
+  return FEATURED_TEMPLATE_IDS.filter((id) => {
+    const kinds = TEMPLATES[id].kinds;
+    return !kinds || kinds.includes(kind);
+  });
 }

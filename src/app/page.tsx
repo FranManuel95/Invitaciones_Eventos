@@ -7,7 +7,7 @@ import { Journey, type JourneyStep } from "@/features/sales/journey";
 import { PlanLink } from "@/features/sales/plan-link";
 import { PhoneDemo } from "@/features/sales/phone-demo";
 import { SampleBook, type SampleFamily } from "@/features/sales/sample-book";
-import { FEATURED_TEMPLATE_IDS, isConceptCover, TEMPLATES } from "@/lib/theme";
+import { isConceptCover, templatesFor, TEMPLATES } from "@/lib/theme";
 import { CUSTOM_ID, CUSTOM_NAME, PLANS, PRICE_FROM_EUR } from "@/lib/sales/plans";
 import { siteUrl } from "@/lib/site";
 import "./venta.css";
@@ -73,9 +73,9 @@ const STEPS: readonly JourneyStep[] = [
 /** Las plantillas, por familias: las pintadas o con foto, y las que son un objeto. */
 function families(): SampleFamily[] {
   const pick = (concept: boolean) =>
-    FEATURED_TEMPLATE_IDS.filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept).map(
-      (id) => ({ id, label: TEMPLATES[id].label, description: TEMPLATES[id].description }),
-    );
+    templatesFor("boda")
+      .filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept)
+      .map((id) => ({ id, label: TEMPLATES[id].label, description: TEMPLATES[id].description }));
   return [
     {
       id: "papel",

@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { demoEvent } from "@/data/demo/event";
 import { eventContentSchema } from "@/lib/domain/event-schema";
-import { announcement, coverVerb, eventTitle, hostNames, ofEvent, toEvent } from "@/lib/event-kind";
+import {
+  announcement,
+  coverVerb,
+  EVENT_KINDS,
+  eventTitle,
+  eventVerb,
+  hostNames,
+  KIND_WORDS,
+  kindWords,
+  ofEvent,
+  toEvent,
+} from "@/lib/event-kind";
+import { FEATURED_TEMPLATE_IDS, templatesFor } from "@/lib/theme";
 import { buildNewEventContent, slugFor, validateNewEvent } from "@/lib/events/new-event";
 
 const today = new Date("2026-10-22T12:00:00Z");
@@ -62,5 +74,47 @@ describe("tipos de evento", () => {
     expect(content.cardMessage).toContain("el bautizo de Lucía");
     expect(content.hashtag).toBe("#Lucía");
     expect(slugFor(input, "abc")).toBe("lucia-2027-abc");
+  });
+});
+
+describe("los textos de cada tipo", () => {
+  it("la boda conserva los de siempre", () => {
+    const words = kindWords({});
+    expect(words.story).toBe("Nuestra historia");
+    expect(words.shout).toBe("¡Boda!");
+    expect(words.motto).toBe("Sí, quiero");
+    expect(eventVerb({ first: "María", second: "Daniel" })).toBe("se casan");
+  });
+
+  it("fuera de la boda y el aniversario, ningún texto habla de boda, novios ni amor", () => {
+    for (const kind of EVENT_KINDS.filter((k) => k !== "boda" && k !== "aniversario")) {
+      const words = KIND_WORDS[kind];
+      const all = [
+        words.short,
+        words.shout,
+        words.story,
+        words.hosts,
+        words.photo,
+        words.one,
+        words.motto,
+        words.tarot,
+        words.seed,
+      ].join(" ");
+      expect(all, kind).not.toMatch(/boda|novi|casa|amor|enamorad|pareja/i);
+      // Todos los textos están rellenos.
+      for (const text of all.split(" ")) expect(text.length, kind).toBeGreaterThan(0);
+    }
+    expect(eventVerb({ first: "Lucía", second: "", kind: "bautizo" })).toBe("se bautiza");
+  });
+
+  it("cada tipo tiene sus plantillas: las de todos y las suyas", () => {
+    expect(templatesFor()).toEqual(
+      [...FEATURED_TEMPLATE_IDS].filter((id) => templatesFor("boda").includes(id)),
+    );
+    for (const kind of EVENT_KINDS) {
+      const ids = templatesFor(kind);
+      expect(ids.length, kind).toBeGreaterThan(0);
+      for (const id of ids) expect(FEATURED_TEMPLATE_IDS as readonly string[], id).toContain(id);
+    }
   });
 });

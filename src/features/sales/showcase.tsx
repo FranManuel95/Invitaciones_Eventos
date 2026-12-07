@@ -1,4 +1,5 @@
-import { FEATURED_TEMPLATE_IDS, isConceptCover, TEMPLATES } from "@/lib/theme";
+import { isConceptCover, templatesFor, TEMPLATES } from "@/lib/theme";
+import type { EventKind } from "@/lib/event-kind";
 import { COVER_IDS, COVERS, isPaintedCover, isShownCover, type CoverId } from "@/lib/theme/cover";
 import { FILMS, OPENINGS, SHOWN_OPENING_IDS } from "@/lib/theme/envelope";
 import type { SampleFamily } from "./sample-book";
@@ -12,11 +13,12 @@ import type { SampleFamily } from "./sample-book";
 
 const DEMO = "/i/familia-garcia";
 
-/** Las plantillas, con lo que se abre después de la portada asomando delante. */
-export function templateFamilies(): SampleFamily[] {
+/** Las plantillas del tipo, con lo que se abre después de la portada asomando delante. */
+export function templateFamilies(kind: EventKind = "boda"): SampleFamily[] {
   const pick = (concept: boolean) =>
-    FEATURED_TEMPLATE_IDS.filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept).map(
-      (id) => {
+    templatesFor(kind)
+      .filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept)
+      .map((id) => {
         const template = TEMPLATES[id];
         const film = template.look.film ? FILMS[template.look.film] : null;
         return {
@@ -26,8 +28,7 @@ export function templateFamilies(): SampleFamily[] {
           inset: `/venta/plantilla-${id}.webp`,
           detail: film ? `Se abre con: ${film.label.toLowerCase()}.` : undefined,
         };
-      },
-    );
+      });
   return [
     {
       id: "papel",

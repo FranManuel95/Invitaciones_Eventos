@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { kindWords } from "@/lib/event-kind";
 import type { WeddingEvent } from "@/lib/domain/types";
 import { useScrollProgress } from "../effects/scroll-progress";
 import { haptic, playTick } from "../effects/sound";
@@ -54,7 +55,7 @@ export function StoryScene({ event }: { event: WeddingEvent }) {
               id="historia-title"
               className="font-display text-[2.5rem] leading-[1.05] [text-shadow:0_2px_24px_rgb(0_0_0/0.4)] sm:text-[3rem]"
             >
-              Nuestra historia
+              {kindWords(event).story}
             </h2>
             <p className="mt-2 max-w-[30ch] text-[0.9375rem] text-white/85">{story.intro}</p>
 

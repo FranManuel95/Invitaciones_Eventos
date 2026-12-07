@@ -61,7 +61,7 @@ import {
   SECTIONS,
   STYLE_IDS,
   STYLES,
-  FEATURED_TEMPLATE_IDS,
+  templatesFor,
   isConceptCover,
   type TemplateId,
   TEMPLATES,
@@ -434,7 +434,8 @@ function TemplatesPart() {
     src: `/venta/plantilla-${id}-portada.webp`,
   });
   const isObject = (id: TemplateId) => isConceptCover(TEMPLATES[id].look.cover!);
-  const featured = [...FEATURED_TEMPLATE_IDS];
+  // Solo las del tipo de evento: las de todos y las propias del tipo.
+  const featured = templatesFor(draft.content.kind);
   return (
     <Group
       title="Plantillas"
@@ -457,7 +458,7 @@ function TemplatesPart() {
           { id: "objetos", label: "Objetos", items: featured.filter(isObject).map(item) },
         ]}
       />
-      {active && (FEATURED_TEMPLATE_IDS as readonly TemplateId[]).includes(active) ? null : (
+      {active && featured.includes(active) ? null : (
         <p className="mt-4 text-[0.8125rem] text-muted">
           {active
             ? "Tocad una plantilla para empezar."

@@ -5,11 +5,13 @@ import { m, useAnimate } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
-import { announcement, coverVerb, hostNames, hostsOf } from "@/lib/event-kind";
+import { announcement, coverVerb, hostNames, hostsOf, kindWords } from "@/lib/event-kind";
 import { formatLongDate, formatWeekdayDate, isoDay } from "@/lib/format";
 import { seeded, type ConceptCoverId } from "@/lib/theme";
 import { useReducedMotionForMarkup } from "../effects/reduced-motion";
 import { haptic, playKey, playPaper } from "../effects/sound";
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /*
  * Portadas de concepto: en vez de un fondo con los nombres encima, la portada es un objeto
@@ -277,7 +279,7 @@ function BoardingCover({ event, guestName, onOpen, reduce }: ConceptProps) {
                 <time dateTime={isoDay(event.date)}>{day}</time>
               </Field>
               <Field label="Embarque">{time}</Field>
-              <Field label="Puerta">Sí, quiero</Field>
+              <Field label="Puerta">{kindWords(event).motto}</Field>
             </dl>
           </div>
 
@@ -516,7 +518,9 @@ function PrizeCover({ event, onOpen }: ConceptProps) {
                 {yy}
               </span>
             </p>
-            <p className="mt-[5svh] text-center text-[1.125rem] italic">Os ha tocado una boda</p>
+            <p className="mt-[5svh] text-center text-[1.125rem] italic">
+              Os ha tocado {kindWords(event).one}
+            </p>
             <h1
               id="cover-title"
               tabIndex={-1}
@@ -548,7 +552,7 @@ function PrizeCover({ event, onOpen }: ConceptProps) {
               {[
                 ["Serie", "Única"],
                 ["Fracción", "1.ª"],
-                ["Premio", "Una boda"],
+                ["Premio", capitalize(kindWords(event).one)],
               ].map(([label, value], i) => (
                 <div key={label} className={i ? "border-l border-current/30" : undefined}>
                   <dt className="text-[0.5625rem] tracking-[0.16em] uppercase">{label}</dt>

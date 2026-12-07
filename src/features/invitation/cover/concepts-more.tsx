@@ -4,7 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { m, useAnimate } from "motion/react";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
-import { hostNames, hostsOf } from "@/lib/event-kind";
+import { hostNames, hostsOf, kindWords } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
 import { haptic, playPaper, playPop } from "../effects/sound";
 import {
@@ -194,7 +194,7 @@ function VinylCover({ event, guestName, onOpen, reduce }: ConceptProps) {
                   ) : null}
                 </h1>
                 <p className="mt-2 text-[1.375rem] italic" style={{ fontFamily: PLAYFAIR }}>
-                  «Sí, quiero»
+                  «{kindWords(event).motto}»
                 </p>
               </div>
             </div>
@@ -935,7 +935,9 @@ function TarotCover({ event, onOpen, reduce }: ConceptProps) {
                       />
                     ))}
                   </svg>
-                  <p className="text-[0.75rem] tracking-[0.3em] uppercase">Los enamorados</p>
+                  <p className="text-[0.75rem] tracking-[0.3em] uppercase">
+                    {kindWords(event).tarot}
+                  </p>
                   <h1
                     id="cover-title"
                     tabIndex={-1}

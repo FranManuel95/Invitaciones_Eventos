@@ -1,6 +1,6 @@
 "use client";
 
-import { hostNames } from "@/lib/event-kind";
+import { hostNames, kindWords } from "@/lib/event-kind";
 import { clsx } from "clsx";
 import {
   ArrowLeft,
@@ -334,6 +334,9 @@ export function Editor({
   const index = TABS.findIndex((t) => t.id === tab);
   const current = TABS[index] ?? TABS[0];
   const next = TABS[index + 1];
+  // La pestaña de los anfitriones dice «Pareja y fecha» o «Protagonista y fecha» según el tipo.
+  const tabLabel = (t: (typeof TABS)[number]) =>
+    t.id === "datos" ? `${kindWords(draft.content).hosts} y fecha` : t.label;
   const names = hostNames({
     ...draft.content.couple,
     first: draft.content.couple.first || "…",
@@ -468,7 +471,7 @@ export function Editor({
                       )}
                     />
                     <span className="min-w-0 lg:flex-1">
-                      <span className="lg:block lg:text-[0.9375rem]">{t.label}</span>
+                      <span className="lg:block lg:text-[0.9375rem]">{tabLabel(t)}</span>
                       <span
                         id={`pestana-${t.id}-ayuda`}
                         aria-hidden
@@ -571,7 +574,7 @@ export function Editor({
           >
             <header className="mb-8">
               <h2 className="marca-title text-[2.25rem] leading-none text-ink sm:text-[2.75rem]">
-                {current.label}
+                {tabLabel(current)}
               </h2>
               <p className="mt-2.5 max-w-[56ch] text-[0.9375rem] leading-relaxed text-muted">
                 {current.intro}
@@ -614,7 +617,7 @@ export function Editor({
                 >
                   <span className="text-[0.8125rem] text-muted">Siguiente</span>
                   <span className="marca-title text-[1.75rem] leading-tight text-ink underline decoration-gold/60 decoration-1 underline-offset-[6px] group-hover:decoration-gold">
-                    {next.label}
+                    {tabLabel(next)}
                   </span>
                 </button>
               </div>

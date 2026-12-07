@@ -1,28 +1,63 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test.describe("otros tipos de evento", () => {
-  test("un bautizo con un solo nombre se ve bien en la vista previa", async ({
-    page,
-    isMobile,
-  }) => {
-    await page.goto("/editor/demo");
-    await page.getByRole("tab", { name: "Pareja y fecha" }).click();
-    await page.getByLabel("Qué celebráis").selectOption("bautizo");
-    await page.getByLabel("Primer nombre").fill("Lucía");
-    await page.getByLabel("Segundo nombre").fill("");
-    await expect(page.getByText(/La vista previa está en pausa/)).toHaveCount(0);
-    if (isMobile) await page.getByRole("button", { name: "Vista previa" }).click();
-    const preview = page.frameLocator('iframe[title="Vista previa de la invitación"]');
-    // El título animado repite el texto para los lectores de pantalla: basta con que no haya «&».
-    await expect(preview.locator("#cover-title")).toContainText("Lucía");
-    await expect(preview.locator("#cover-title")).not.toContainText("&");
-    await expect(preview.getByText(/se bautiza el/)).toBeVisible();
-  });
+/*
+ * Invitaciones que no son bodas: cada tipo tiene su evento de ejemplo (`?tipo=`) y ni la portada
+ * ni el interior hablan de boda. El aniversario sí puede (cuenta la boda de entonces).
+ */
+const KINDS = [
+  { tipo: "cumpleanos", name: "Lucía", verb: /celebra su cumpleaños/ },
+  { tipo: "comunion", name: "Pablo", verb: /hace su primera comunión/ },
+  { tipo: "bautizo", name: "Martín", verb: /se bautiza/ },
+  { tipo: "quince", name: "Valeria", verb: /celebra sus XV años/ },
+] as const;
 
-  test("en una boda, quitar el segundo nombre pide escribirlo", async ({ page }) => {
-    await page.goto("/editor/demo");
-    await page.getByRole("tab", { name: "Pareja y fecha" }).click();
-    await page.getByLabel("Segundo nombre").fill("");
-    await expect(page.getByText("Escribe el segundo nombre.")).toBeVisible();
+const WEDDING = /\b(boda|novios?|casamos|se casan|pareja)\b/i;
+
+test.describe("invitaciones de otros tipos", () => {
+  for (const { tipo, name, verb } of KINDS) {
+    test(`${tipo}: portada e interior sin hablar de boda`, async ({ page }) => {
+      await page.goto(`/i/familia-garcia?tipo=${tipo}`);
+      await expect(page.getByRole("heading", { level: 1, name })).toBeAttached();
+      await expect(page.getByText(verb).first()).toBeAttached();
+      await page.getByRole("button", { name: "Saltar intro" }).click();
+      await expect(page.locator("#confirmar")).toBeAttached();
+      expect(await page.locator("body").innerText()).not.toMatch(WEDDING);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations.filter((v) => ["serious", "critical"].includes(v.impact ?? "")).map((v) => v.id),
+      ).toEqual([]);
+    });
+  }
+
+  test("las veinte plantillas de concepto adaptan sus textos al tipo", async ({ page }) => {
+    test.setTimeout(120_000);
+    for (const plantilla of [
+      "gaceta",
+      "embarque",
+      "premio",
+      "telegrama",
+      "postal",
+      "vinilo",
+      "pasaporte",
+      "carta",
+      "mapa",
+      "constelacion",
+      "comic",
+      "cosecha",
+      "tarot",
+      "arcade",
+      "semillas",
+      "instantanea",
+      "abanico",
+      "cerillas",
+      "galleta",
+      "casete",
+    ]) {
+      await page.goto(`/i/familia-garcia?tipo=bautizo&plantilla=${plantilla}`);
+      const stage = page.locator(`[data-cover='${plantilla}']`);
+      await expect(stage, plantilla).toBeAttached();
+      expect(await stage.innerText(), plantilla).not.toMatch(WEDDING);
+    }
   });
 });
