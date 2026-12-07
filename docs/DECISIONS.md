@@ -1732,3 +1732,15 @@ olivo.
   `/i/familia-garcia?tipo=cumpleanos` (comunion, bautizo, quince, aniversario), también junto a
   `?plantilla=`. Pruebas: `tests/unit/kind-events.test.ts` y `tests/e2e/tipos.spec.ts` (ningún
   texto de boda fuera del aniversario, ni en las veinte plantillas de concepto).
+- **Una página de venta por celebración**: `/cumpleanos`, `/comuniones`, `/bautizos`, `/quince` y
+  `/aniversarios`, con un componente común (`src/features/sales/kind-landing.tsx`) y sus textos en
+  `src/lib/sales/kinds.ts` (`KIND_LANDINGS`): titular, entradilla, metadatos, plantilla del
+  ejemplo, lo que incluye y preguntas. El móvil de la portada (`PhoneDemo`, ahora con `src` y
+  `poster`) enseña la captura del ejemplo y lo carga al tocarlo. El muestrario usa capturas de
+  cada plantilla con los datos de cada tipo (`public/venta/tipos/<tipo>/<plantilla>.webp`, 210
+  imágenes, 4,5 MB; se rehacen con `shot-tipos`, ver TRASPASO). **Precios pendientes**: mientras
+  `price` sea null, la página dice «Un solo pago» sin cifra y pide que escriban; el formulario
+  (`ContactForm kind=…`) ofrece «La invitación», «A medida» y «Aún no lo sé», la fecha se llama
+  como el tipo («Fecha del bautizo») y la solicitud llega con «Tipo: Bautizo.» delante
+  (`withKind`), sin tocar la base de datos. La portada de bodas enlaza a las demás celebraciones,
+  el pie (`SalesFooter`) también, y las cinco rutas están en el sitemap.
