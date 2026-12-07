@@ -5,6 +5,12 @@ Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Compl
 
 ## Estado a 07/12/2026 (leer primero)
 
+- **Medición de campañas (07/12/2026, rama `claude/loving-faraday-2aw3om-grogl2`)**: de dónde
+  llega cada visita a la venta (enlaces etiquetados), qué hace y qué canal trae solicitudes, con
+  informe privado en `/campanas` y generador de enlaces. Sin cookies. Guía completa en
+  `docs/MEDICION.md`. **Pendiente**: aplicar la migración `medicion_campanas` (con permiso del
+  usuario) y añadir su cuenta a `site_admins`; hasta entonces no se apunta nada.
+
 - **Catálogo**: de las plantillas de concepto solo se ofrecen las **veinte primeras** (de Gaceta a
   Casete), por decisión del usuario. Se controla con `SHOWN_CONCEPT_COVERS` (`src/lib/theme/cover.ts`)
   y `FEATURED_TEMPLATE_IDS` (`src/lib/theme/index.ts`). A la vista: **42 plantillas y 43 portadas**.

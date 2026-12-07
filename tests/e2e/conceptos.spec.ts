@@ -175,6 +175,8 @@ test.describe("plantillas de concepto (segunda tanda)", () => {
   });
 
   test("en pantallas bajas el botón de abrir queda siempre a la vista", async ({ browser }) => {
+    // Recorre unas cuarenta portadas: con la batería completa en marcha no cabe en 30 s.
+    test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 375, height: 667 } });
     const page = await context.newPage();
     for (const id of [...CONCEPTS.map((c) => c.id), "telegrama", "postal"]) {

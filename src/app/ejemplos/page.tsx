@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Tracker } from "@/features/sales/tracker";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SampleBook } from "@/features/sales/sample-book";
@@ -151,6 +152,7 @@ export default async function Examples() {
         </section>
       </div>
 
+      <Tracker />
       <main>
         {/* ── Plantillas, sobre el papel ── */}
         <section

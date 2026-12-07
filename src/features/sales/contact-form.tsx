@@ -9,6 +9,7 @@ import { FieldError, TextArea, TextInput } from "@/components/ui/fields";
 import type { ContactInput } from "@/lib/sales/contact";
 import { CUSTOM_ID, PLAN_IDS, PLANS, type PlanId } from "@/lib/sales/plans";
 import { PLAN_EVENT } from "./plan-event";
+import { track } from "./tracker";
 
 type Choice = PlanId | typeof CUSTOM_ID | "no-se";
 
@@ -28,6 +29,12 @@ export function ContactForm() {
     window.addEventListener(PLAN_EVENT, pick);
     return () => window.removeEventListener(PLAN_EVENT, pick);
   }, []);
+
+  // La solicitud enviada, para el informe de campañas (el canal ya lo guarda la base de datos).
+  const sent = Boolean(state?.ok);
+  useEffect(() => {
+    if (sent) track("solicitud-enviada", plan);
+  }, [sent, plan]);
 
   if (state?.ok) {
     return (

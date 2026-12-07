@@ -3,6 +3,7 @@
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/sales/contact";
 import { withPlan } from "@/lib/sales/plans";
 import { createAnonClient } from "@/lib/supabase/server";
+import { requestOrigin } from "@/lib/marketing/request";
 
 export type ContactResult =
   { ok: true } | { ok: false; error: string; errors?: ContactErrors; values: ContactInput };
@@ -40,12 +41,17 @@ export async function requestContact(
       values,
     };
   }
-  const { error } = await supabase.rpc("request_contact", {
+  const request = {
     p_names: valid.data.names,
     p_email: valid.data.email,
     p_wedding_date: valid.data.weddingDate || null,
     p_message: withPlan(valid.data.message, String(form.get("plan") ?? "")),
-  });
+  };
+  // Con quién viene la solicitud (IP y navegador) la base de datos sabe por qué canal llegó esa
+  // persona hoy (medicion_campanas). Si esa migración aún no está aplicada, se guarda sin canal.
+  const { ip, agent } = await requestOrigin();
+  let { error } = await supabase.rpc("request_contact", { ...request, p_ip: ip, p_agent: agent });
+  if (error?.code === "PGRST202") ({ error } = await supabase.rpc("request_contact", request));
   if (error) {
     return {
       ok: false,

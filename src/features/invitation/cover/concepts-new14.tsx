@@ -354,7 +354,7 @@ function TimeCapsuleCover({ event, onOpen, reduce }: ConceptProps) {
             // Un toque sin cavar la desentierra de una vez.
             if (d && d.moved < 6) unearth();
           }}
-          className="relative mt-4 -mx-6 h-72 w-[calc(100%+3rem)] cursor-grab touch-none overflow-hidden active:cursor-grabbing"
+          className="relative -mx-6 mt-4 h-72 w-[calc(100%+3rem)] cursor-grab touch-none overflow-hidden active:cursor-grabbing"
         >
           <svg
             aria-hidden

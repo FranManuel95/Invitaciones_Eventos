@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Tracker } from "@/features/sales/tracker";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/features/sales/contact-form";
@@ -232,6 +233,7 @@ export default function SalesPage() {
         </section>
       </div>
 
+      <Tracker />
       <main>
         {/* ── El recorrido del invitado ── */}
         <section id="recorrido" aria-labelledby="recorrido-title" className="scroll-mt-4">

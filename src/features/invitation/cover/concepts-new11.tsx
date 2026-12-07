@@ -329,7 +329,7 @@ function LighthouseCover({ event, onOpen, reduce }: ConceptProps) {
             // Si se suelta cerca de la casa, el haz se queda en ella.
             if (Math.abs(angle - VENUE_ANGLE) < 14) land();
           }}
-          className="relative mt-4 -mx-6 w-[calc(100%+3rem)] max-w-[26rem] cursor-grab touch-none active:cursor-grabbing"
+          className="relative -mx-6 mt-4 w-[calc(100%+3rem)] max-w-[26rem] cursor-grab touch-none active:cursor-grabbing"
         >
           <svg
             viewBox="0 0 340 290"

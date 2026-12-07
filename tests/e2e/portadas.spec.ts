@@ -234,7 +234,9 @@ test.describe("portadas", () => {
     await expect(cover.getByText("Familia García", { exact: true })).toBeVisible();
     // El mensaje completo está siempre en la página, aunque aún se esté tecleando.
     await expect(
-      cover.getByText("NOS CASAMOS. Stop. 18 SEPTIEMBRE 2027. Stop. ALMAGRO. Stop. NO FALTES. Stop."),
+      cover.getByText(
+        "NOS CASAMOS. Stop. 18 SEPTIEMBRE 2027. Stop. ALMAGRO. Stop. NO FALTES. Stop.",
+      ),
     ).toBeAttached();
     // Tocar el telegrama lo termina de teclear, sin levantar la portada.
     await cover.getByText("TELEGRAMA", { exact: true }).click();

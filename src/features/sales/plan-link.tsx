@@ -17,6 +17,7 @@ export function PlanLink({
   return (
     <a
       href="#pedir"
+      data-track={`pedir-paquete:${plan}`}
       className={className}
       onClick={() => window.dispatchEvent(new CustomEvent(PLAN_EVENT, { detail: plan }))}
     >

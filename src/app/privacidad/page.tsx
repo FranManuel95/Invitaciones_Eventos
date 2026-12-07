@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Política de privacidad"
-      updated="22 de octubre de 2026"
+      updated="7 de diciembre de 2026"
       complete={legalComplete(info)}
     >
       <Clause title="Responsable">
@@ -54,12 +54,28 @@ export default function PrivacyPage() {
         </p>
       </Clause>
 
+      <Clause title="Medición de visitas a esta web">
+        <p>
+          En la página de inicio y en la de ejemplos contamos las visitas para saber qué canales
+          funcionan (por ejemplo, si llegáis desde Instagram, un anuncio o un buscador): la página
+          que se abre, la web o el enlace por el que se llega, el tipo de aparato, el país y los
+          botones importantes que se pulsan. Si enviáis el formulario, la solicitud guarda también
+          por qué canal llegasteis. No usamos cookies ni guardamos nada en vuestro navegador, y
+          tampoco vuestra dirección IP: con ella y el navegador calculamos un código que cambia cada
+          día y no permite saber quién sois ni seguiros de un día para otro. Las invitaciones, el
+          panel y el editor no se miden. Base: nuestro interés legítimo en saber cómo nos conocéis
+          (art. 6.1.f del RGPD). Si vuestro navegador pide no ser seguido (Global Privacy Control),
+          no contamos vuestra visita.
+        </p>
+      </Clause>
+
       <Clause title="Cuánto tiempo">
         <p>
           Las solicitudes del formulario, el tiempo necesario para responderos y, si no llegamos a
           trabajar juntos, como mucho un año. Los datos de una cuenta y de sus eventos, mientras la
-          cuenta exista: al borrar un evento se borra todo lo suyo, fotos incluidas. Después los
-          conservamos bloqueados solo durante los plazos que exija la ley.
+          cuenta exista: al borrar un evento se borra todo lo suyo, fotos incluidas. Las visitas
+          contadas, como mucho trece meses. Después los conservamos bloqueados solo durante los
+          plazos que exija la ley.
         </p>
       </Clause>
 
@@ -88,7 +104,8 @@ export default function PrivacyPage() {
           Solo usamos lo imprescindible para que el sitio funcione: la cookie de sesión de quien
           entra en su panel y el almacenamiento del navegador para recordar, por ejemplo, que ya
           abriste el sobre o tu respuesta mientras la envías. No hay cookies de publicidad ni de
-          analítica, así que no hace falta pediros permiso para ellas.
+          analítica (las visitas se cuentan sin ellas, como se explica arriba), así que no hace
+          falta pediros permiso.
         </p>
       </Clause>
     </LegalPage>

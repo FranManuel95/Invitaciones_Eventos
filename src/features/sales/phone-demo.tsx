@@ -21,6 +21,7 @@ export function PhoneDemo() {
         <button
           type="button"
           onClick={() => setOpen(true)}
+          data-track="abrir-demo-movil"
           className="group absolute inset-0 overflow-hidden rounded-[1.75rem] text-center text-white focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
         >
           <Image

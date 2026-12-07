@@ -170,7 +170,9 @@ function HorseshoeCover({ event, onOpen, reduce }: ConceptProps) {
             aria-hidden
             className="w-32 transition-transform duration-700"
             style={{
-              transform: hung ? "translateY(-6px) rotate(180deg)" : "translateY(30px) rotate(-25deg)",
+              transform: hung
+                ? "translateY(-6px) rotate(180deg)"
+                : "translateY(30px) rotate(-25deg)",
               transitionDuration: reduce ? "0ms" : undefined,
             }}
           >
