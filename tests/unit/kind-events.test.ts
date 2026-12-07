@@ -28,3 +28,28 @@ describe("eventos de ejemplo que no son bodas", () => {
     }
   });
 });
+
+describe("páginas de venta por tipo", () => {
+  it("cada tipo que no es boda tiene su página, con ruta, textos y plantilla de ejemplo", async () => {
+    const { KIND_LANDINGS, LANDING_KINDS } = await import("@/lib/sales/kinds");
+    const { TEMPLATE_IDS } = await import("@/lib/theme");
+    expect([...LANDING_KINDS].sort()).toEqual([...KIND_DEMO_IDS].sort());
+    const paths = LANDING_KINDS.map((k) => KIND_LANDINGS[k].path);
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const kind of LANDING_KINDS) {
+      const landing = KIND_LANDINGS[kind];
+      expect(landing.path).toMatch(/^\/[a-z]+$/);
+      expect(TEMPLATE_IDS as readonly string[]).toContain(landing.demoTemplate);
+      expect(landing.faqs.length).toBeGreaterThan(1);
+      if (kind !== "aniversario") expect(JSON.stringify(landing), kind).not.toMatch(/\bboda\b/i);
+    }
+  });
+
+  it("la solicitud llega marcada con el tipo", async () => {
+    const { withKind } = await import("@/lib/sales/kinds");
+    expect(withKind("Hola", "comunion")).toBe("Tipo: Primera comunión.\n\nHola");
+    expect(withKind("Hola", "")).toBe("Hola");
+    expect(withKind("Hola", "<script>")).toBe("Hola");
+    expect(withKind("x".repeat(2000), "bautizo")).toHaveLength(2000);
+  });
+});

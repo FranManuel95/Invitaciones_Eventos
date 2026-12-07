@@ -61,3 +61,47 @@ test.describe("invitaciones de otros tipos", () => {
     }
   });
 });
+
+test.describe("páginas de venta de cada celebración", () => {
+  const PAGES = [
+    { path: "/cumpleanos", title: /cumpleaños/i, date: "Fecha del cumpleaños" },
+    { path: "/comuniones", title: /comunión/i, date: "Fecha de la primera comunión" },
+    { path: "/bautizos", title: /bautizo/i, date: "Fecha del bautizo" },
+    { path: "/quince", title: /XV años/i, date: "Fecha de los XV años" },
+    { path: "/aniversarios", title: /aniversario/i, date: "Fecha del aniversario" },
+  ] as const;
+
+  for (const { path, title, date } of PAGES) {
+    test(`${path}: su titular, su ejemplo y su formulario`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      // En el menú de celebraciones, la de esta página está marcada.
+      await expect(
+        page.getByRole("navigation", { name: "Celebraciones" }).locator('[aria-current="page"]'),
+      ).toHaveCount(1);
+      await expect(page.getByLabel(new RegExp(`^${date}`))).toBeAttached();
+      await expect(page.getByRole("link", { name: "Abrir la de ejemplo" })).toHaveAttribute(
+        "href",
+        /tipo=/,
+      );
+      // Sin desbordes ni fallos graves de accesibilidad.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).exclude("iframe").analyze();
+      expect(
+        violations
+          .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+          .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`),
+      ).toEqual([]);
+    });
+  }
+
+  test("la portada de bodas enlaza a las demás celebraciones", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "comuniones" }).first().click();
+    await expect(page).toHaveURL(/\/comuniones$/);
+    await expect(page.getByRole("heading", { level: 1, name: /comunión/i })).toBeVisible();
+  });
+});
