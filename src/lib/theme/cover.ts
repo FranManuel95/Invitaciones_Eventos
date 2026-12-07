@@ -837,50 +837,35 @@ export function isConceptCover(id: CoverId): id is ConceptCoverId {
   return id in CONCEPT_COVERS;
 }
 /**
- * Portadas de concepto que ya no se enseñan en el muestrario ni en la galería del editor: las más
- * flojas o repetidas de las últimas tandas. Siguen funcionando en los eventos que las usan y con
+ * Las portadas de concepto que se enseñan al público (muestrario y galería del editor): las veinte
+ * primeras que se hicieron. Las demás siguen funcionando en los eventos que las usan y con
  * `?portada=` o `?plantilla=`.
  */
-export const HIDDEN_CONCEPT_COVERS: readonly ConceptCoverId[] = [
-  "cometa",
-  "reloj",
-  "barco",
-  "ramo",
-  "anillos",
-  "pinata",
-  "arroz",
-  "columpio",
-  "hamaca",
-  "molinillo",
-  "candado",
-  "huellas",
-  "nevera",
-  "pompas",
-  "herradura",
-  "grulla",
-  "hilo",
-  "tiza",
-  "flambeado",
-  "acuario",
-  "huerto",
-  "portero",
-  "trenecito",
-  "tarro",
-  "globos",
-  "peonza",
-  "castillo",
-  "carrete",
-  "termometro",
-  "tendedero",
-  "chicles",
-  "dardos",
-  "linterna",
-  "cajafuerte",
-  "patines",
+export const SHOWN_CONCEPT_COVERS: readonly ConceptCoverId[] = [
+  "gaceta",
+  "embarque",
+  "premio",
+  "telegrama",
+  "postal",
+  "vinilo",
+  "pasaporte",
+  "carta",
+  "mapa",
+  "constelacion",
+  "comic",
+  "cosecha",
+  "tarot",
+  "arcade",
+  "semillas",
+  "instantanea",
+  "abanico",
+  "cerillas",
+  "galleta",
+  "casete",
 ];
 /** Si la portada se enseña al público (muestrario y galería del editor). */
 export function isShownCover(id: CoverId) {
-  return !(HIDDEN_CONCEPT_COVERS as readonly CoverId[]).includes(id);
+  return !isConceptCover(id) || (SHOWN_CONCEPT_COVERS as readonly CoverId[]).includes(id);
 }
 /** Portadas de concepto de fondo oscuro (cielo, tarot, recreativa): los botones van en blanco. */
 export function isDarkConcept(id: ConceptCoverId) {

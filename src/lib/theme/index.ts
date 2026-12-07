@@ -3590,9 +3590,9 @@ export const TEMPLATE_IDS = [
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
 
 /**
- * Las plantillas que se enseñan al público (página de venta, ejemplos y editor). Las demás
- * (las de antes del vídeo y las de concepto más flojas o repetidas) siguen funcionando en los
- * eventos que ya las usan y con `?plantilla=`.
+ * Las plantillas que se enseñan al público (página de venta, ejemplos y editor). De las de
+ * concepto, solo las veinte primeras. Las demás (las de antes del vídeo y el resto de las de
+ * concepto) siguen funcionando en los eventos que ya las usan y con `?plantilla=`.
  */
 export const FEATURED_TEMPLATE_IDS = [
   "arcilla",
@@ -3637,60 +3637,6 @@ export const FEATURED_TEMPLATE_IDS = [
   "cerillas",
   "galleta",
   "casete",
-  "botella",
-  "crucigrama",
-  "tren",
-  "receta",
-  "concierto",
-  "feria",
-  "biblioteca",
-  "llave",
-  "partitura",
-  "brujula",
-  "lacre",
-  "poker",
-  "adviento",
-  "horoscopo",
-  "metro",
-  "equipaje",
-  "fidelidad",
-  "diploma",
-  "cromos",
-  "bombones",
-  "telefono",
-  "radio",
-  "maquina",
-  "puzle",
-  "tarta",
-  "taquilla",
-  "globo",
-  "nieve",
-  "brindis",
-  "faro",
-  "musica",
-  "farolillo",
-  "prensado",
-  "cartas",
-  "baile",
-  "capsula",
-  "sellos",
-  "disco",
-  "cuaderno",
-  "vela",
-  "semaforo",
-  "paraguas",
-  "cascanueces",
-  "picnic",
-  "gramola",
-  "tetera",
-  "campanas",
-  "pajarera",
-  "persiana",
-  "cuco",
-  "noria",
-  "mago",
-  "caleidoscopio",
-  "buzon",
 ] as const satisfies readonly TemplateId[];
 
 type Look = Omit<Theme, "hidden" | "order" | "music">;

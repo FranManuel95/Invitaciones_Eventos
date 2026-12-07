@@ -3,7 +3,16 @@
 Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Complementa a
 `CLAUDE.md` (reglas), `PROJECT_SPEC.md` (producto) y `docs/DECISIONS.md` (por qué está hecho así).
 
-## Estado a 01/12/2026 (leer primero)
+## Estado a 07/12/2026 (leer primero)
+
+- **Catálogo**: de las plantillas de concepto solo se ofrecen las **veinte primeras** (de Gaceta a
+  Casete), por decisión del usuario. Se controla con `SHOWN_CONCEPT_COVERS` (`src/lib/theme/cover.ts`)
+  y `FEATURED_TEMPLATE_IDS` (`src/lib/theme/index.ts`). A la vista: **42 plantillas y 43 portadas**.
+  Las otras 89 de concepto (también las 25 pulidas del 01–02/12) siguen funcionando con
+  `?plantilla=` y en los eventos que las usen; para volver a ofrecer una, se añade a esas dos listas
+  y se ajustan los recuentos (páginas, `plans.ts`, `venta.spec.ts`, `theme.test.ts`).
+
+## Estado a 01/12/2026
 
 - **Producción**: `https://invitaciones.efeleeventos.com` (dominio `efeleeventos.com` en Vercel,
   DNS en DonDominio). Sirve `main`. `SITE_URL` está puesta, así que la venta, `/ejemplos` y los
