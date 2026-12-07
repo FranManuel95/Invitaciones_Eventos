@@ -1693,6 +1693,14 @@ olivo.
   hojas talladas y vetas, péndulo que se mece al dar la hora; se baja la piña de la derecha y sale
   el cuco. **Sombrero de mago**: telón de terciopelo y foco; la varita sigue al dedo dejando
   chispas y, agitada sobre el sombrero, sale el conejo con una nube de humo.
+- **Solo las veinte primeras de concepto** (07/12/2026, a petición del usuario): del muestrario de
+  venta, `/ejemplos` y las galerías del editor solo se ofrecen las veinte primeras plantillas de
+  concepto que se hicieron (Gaceta, Embarque, Premio, Telegrama, Postal, Vinilo, Pasaporte, Carta,
+  Mapa, Constelación, Cómic, Cosecha, Tarot, Arcade, Semillas, Instantánea, Abanico, Cerillas,
+  Galleta de la suerte y Casete). `SHOWN_CONCEPT_COVERS` sustituye a la lista de ocultas; el resto,
+  pulidas incluidas, sigue funcionando con `?plantilla=`/`?portada=` y en los eventos que ya las
+  usen. A la vista: 42 plantillas y 43 portadas. Mensaje en una botella salió en la misma tanda que
+  Galleta y Casete, pero es la vigesimoprimera y queda fuera.
 - **Senos y cosenos redondeados**: el servidor y el navegador no daban los mismos últimos
   decimales en las coordenadas calculadas (bola, noria, caleidoscopio, paraguas) y React avisaba de
   una hidratación distinta. Se redondean a centésimas (`r2`).

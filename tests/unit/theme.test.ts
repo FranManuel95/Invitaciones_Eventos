@@ -133,17 +133,21 @@ describe("tema", () => {
 });
 
 describe("el muestrario: las plantillas que se enseñan", () => {
-  it("las portadas ocultas siguen existiendo, pero ni ellas ni sus plantillas salen al público", async () => {
+  it("de concepto solo se enseñan las veinte primeras; las demás siguen existiendo", async () => {
     const theme = await import("@/lib/theme");
-    expect(theme.FEATURED_TEMPLATE_IDS.length).toBe(96);
-    expect(theme.HIDDEN_CONCEPT_COVERS.length).toBe(35);
-    for (const id of theme.HIDDEN_CONCEPT_COVERS) {
-      expect(theme.isConceptCover(id), id).toBe(true);
+    expect(theme.FEATURED_TEMPLATE_IDS.length).toBe(42);
+    expect(theme.SHOWN_CONCEPT_COVERS.length).toBe(20);
+    const concepts = theme.COVER_IDS.filter(theme.isConceptCover);
+    // Son las veinte primeras en el orden en que se hicieron.
+    expect([...theme.SHOWN_CONCEPT_COVERS]).toEqual(concepts.slice(0, 20));
+    for (const id of concepts.slice(20)) {
       expect(theme.isShownCover(id), id).toBe(false);
-      expect(theme.TEMPLATE_IDS as readonly string[], id).toContain(id);
-      expect(theme.FEATURED_TEMPLATE_IDS as readonly string[], id).not.toContain(id);
     }
-    // Ninguna plantilla del muestrario lleva una portada oculta.
+    // Ninguna plantilla del muestrario lleva una portada oculta, y las de concepto son veinte.
+    const featuredConcepts = theme.FEATURED_TEMPLATE_IDS.filter((id) =>
+      theme.isConceptCover(theme.TEMPLATES[id].look.cover!),
+    );
+    expect(featuredConcepts.length).toBe(20);
     for (const id of theme.FEATURED_TEMPLATE_IDS) {
       expect(theme.isShownCover(theme.TEMPLATES[id].look.cover!), id).toBe(true);
     }
