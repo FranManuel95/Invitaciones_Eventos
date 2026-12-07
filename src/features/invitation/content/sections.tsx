@@ -1,6 +1,6 @@
-import { ArrowUpRight, CloudSun, MapPin, Navigation, Plus } from "lucide-react";
+import { ArrowUpRight, CloudRain, CloudSun, MapPin, Navigation, Plus, Sun } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
-import { climateText } from "@/lib/weather";
+import { climateText, forecastText } from "@/lib/weather";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { RsvpResponse, WeddingEvent } from "@/lib/domain/types";
@@ -40,6 +40,8 @@ export function Section({
       <div className="mx-auto grid max-w-5xl gap-8 px-6 py-16 sm:px-10 sm:py-24 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-14">
         <div>
           {/* Una raya dorada se traza antes de que suba el titular. */}
+          {/* Con motivo de acuarela (CSS), la ramita de la plantilla sustituye a la raya. */}
+          <span aria-hidden className="motif-sprig" />
           <span data-view aria-hidden className="title-rule mb-5 block h-px bg-gold" />
           <h2
             id={`${id}-title`}
@@ -282,32 +284,54 @@ export function TransportSection({
   );
 }
 
+/** El tiempo: la previsión del día si ya la hay; si no, el tiempo habitual en esas fechas. */
+function WeatherNote({ event, className }: { event: WeddingEvent; className: string }) {
+  const { forecast, climate } = event;
+  const rain = forecast?.rainChance ?? climate?.rainChance ?? 0;
+  const Icon = rain >= 60 ? CloudRain : rain <= 10 && forecast ? Sun : CloudSun;
+  return (
+    <p
+      className={`flex max-w-prose items-start gap-2.5 rounded-[3px] border border-line bg-paper p-3.5 text-[0.9375rem] leading-relaxed text-ink-soft ${className}`}
+    >
+      <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-gold" />
+      <span>
+        <span className="font-medium text-ink">
+          {forecast ? "Previsión para el día. " : "El tiempo en estas fechas. "}
+        </span>
+        {forecast ? forecastText(forecast) : climate ? climateText(climate) : null}
+      </span>
+    </p>
+  );
+}
+
 export function PracticalSection({ event }: { event: WeddingEvent }) {
+  const dress = event.dressCode;
+  // La vestimenta se puede dejar vacía (o esconder al grabar): entonces no se pinta.
+  const hasDress =
+    Boolean(dress.title.trim() || dress.detail.trim()) ||
+    dress.palette.length > 0 ||
+    Boolean(dress.examples?.length);
   return (
     <Section id="info" title="Antes de venir" tone="tinted">
       <div className="grid gap-12 sm:grid-cols-2">
         <div>
-          <h3 className="font-display text-[1.75rem] leading-tight text-ink">
-            {event.dressCode.title}
-          </h3>
-          <p className="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-muted">
-            {event.dressCode.detail}
-          </p>
-          {event.climate ? (
-            <p className="mt-5 flex max-w-prose items-start gap-2.5 rounded-[3px] border border-line bg-paper p-3.5 text-[0.9375rem] leading-relaxed text-ink-soft">
-              <CloudSun aria-hidden className="mt-0.5 size-5 shrink-0 text-gold" />
-              <span>
-                <span className="font-medium text-ink">El tiempo en estas fechas. </span>
-                {climateText(event.climate)}
-              </span>
+          {dress.title.trim() ? (
+            <h3 className="font-display text-[1.75rem] leading-tight text-ink">{dress.title}</h3>
+          ) : null}
+          {dress.detail.trim() ? (
+            <p className="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-muted">
+              {dress.detail}
             </p>
           ) : null}
-          {event.dressCode.palette.length ? (
+          {event.forecast || event.climate ? (
+            <WeatherNote event={event} className={hasDress ? "mt-5" : ""} />
+          ) : null}
+          {dress.palette.length ? (
             <>
               <p className="mt-6 text-[0.875rem] text-ink-soft">Colores que nos gustan</p>
               {/* Muestras de tela: una carta de colores, cada una algo torcida. */}
               <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-5">
-                {event.dressCode.palette.map((color, i) => (
+                {dress.palette.map((color, i) => (
                   <li
                     key={color.hex}
                     data-view
@@ -327,8 +351,8 @@ export function PracticalSection({ event }: { event: WeddingEvent }) {
               </ul>
             </>
           ) : null}
-          {event.dressCode.examples?.length ? (
-            <DressFigures examples={event.dressCode.examples} palette={event.dressCode.palette} />
+          {dress.examples?.length ? (
+            <DressFigures examples={dress.examples} palette={dress.palette} />
           ) : null}
         </div>
         <div>

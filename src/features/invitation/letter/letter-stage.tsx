@@ -1,5 +1,7 @@
 "use client";
 
+import { conceptKit } from "@/lib/theme/concept-kit";
+
 import { hostNames } from "@/lib/event-kind";
 import { clsx } from "clsx";
 import { ChevronDown } from "lucide-react";
@@ -164,6 +166,7 @@ export function LetterPaper({
 }) {
   const fallbackRef = useRef<HTMLHeadingElement>(null);
   const layout = letterLayout(event, theme);
+  const kit = conceptKit(theme.motif);
   const photo = event.story.couplePhoto ?? event.coverPhoto;
   const props = { event, group, headingRef: headingRef ?? fallbackRef, onContinue };
   return (
@@ -180,6 +183,26 @@ export function LetterPaper({
           layout === "editorial" ? "px-8 text-left sm:px-11" : "px-8 text-center sm:px-12",
         )}
       >
+        {/* Solo se ve con motivo de acuarela (CSS): rama en la esquina y lacre sobre el borde. */}
+        {bare ? null : (
+          <span aria-hidden className="motif-letter">
+            <span className="motif-letter-clip">
+              <span className="motif-letter-art" />
+            </span>
+            <span className="motif-letter-seal" />
+          </span>
+        )}
+        {/* Con plantilla de concepto: membrete y despedida del objeto (el aspecto, en CSS). */}
+        {kit && !bare ? (
+          <>
+            <span aria-hidden className="concept-letterhead">
+              {kit.letterhead}
+            </span>
+            <span aria-hidden className="concept-signoff">
+              {kit.signoff}
+            </span>
+          </>
+        ) : null}
         {layout === "editorial" ? (
           <EditorialLetter {...props} />
         ) : layout === "minimal" ? (
@@ -428,7 +451,8 @@ function PhotoLetter({
           alt=""
           fill
           sizes="(min-width: 640px) 28rem, 22rem"
-          className="object-cover"
+          // Los retratos son verticales: se encuadra arriba, donde están las caras.
+          className="object-cover object-[50%_10%]"
         />
         <div
           aria-hidden

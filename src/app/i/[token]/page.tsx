@@ -5,6 +5,9 @@ import { InvitationExperience } from "@/features/invitation/experience";
 import { getInvitation } from "@/lib/data/repository";
 import { applyTemplate, TEMPLATE_IDS, type TemplateId } from "@/lib/theme";
 import { parseTheme } from "@/lib/theme/schema";
+import { demoVariant } from "@/data/demo/variants";
+import { forRecording } from "@/lib/recording";
+import { getForecast } from "@/lib/forecast";
 
 // Las invitaciones reales viven en la base de datos (y su respuesta puede cambiar), así que se
 // pintan en cada petición. Los tokens desconocidos devuelven 404.
@@ -34,10 +37,14 @@ export default async function InvitationPage(props: PageProps<"/i/[token]">) {
     template && (TEMPLATE_IDS as readonly string[]).includes(template)
       ? applyTemplate(invitation.theme, template as TemplateId)
       : invitation.theme;
+  // En la demo, ?regalos=1 enciende la sección «Regalo», que las plantillas traen oculta.
+  const withGifts =
+    pick("regalos") === "1" ? { hidden: base.hidden.filter((id) => id !== "regalo") } : {};
   const theme = invitation.group.persisted
     ? invitation.theme
     : parseTheme({
         ...base,
+        ...withGifts,
         ...Object.fromEntries(
           Object.entries({
             style: pick("estilo"),
@@ -57,16 +64,28 @@ export default async function InvitationPage(props: PageProps<"/i/[token]">) {
     : pick("fase") === "save-the-date"
       ? "save_the_date"
       : invitation.phase;
+  // Algunas plantillas de la demo traen su propia boda ficticia (otra pareja, otro sitio).
+  const variant = invitation.group.persisted ? null : demoVariant(template);
+  const recording = !invitation.group.persisted && pick("grabar") === "1";
+  // Cuando faltan dos semanas, la previsión real del día sustituye al tiempo habitual. La demo va
+  // sin red: con ?prevision=1 enseña una previsión de ejemplo.
+  const forecast = invitation.group.persisted
+    ? await getForecast(invitation.event)
+    : pick("prevision") === "1"
+      ? { max: 24, min: 13, rainChance: 10 }
+      : null;
+  const shownEvent = { ...(variant?.event ?? invitation.event), forecast };
   return (
     <InvitationExperience
-      event={invitation.event}
+      event={recording ? forRecording(shownEvent) : shownEvent}
       group={invitation.group}
       initialResponse={invitation.response}
       theme={theme}
       phase={phase}
+      recording={recording}
       albumToken={invitation.albumToken}
       gifts={invitation.gifts}
-      guestbook={invitation.guestbook}
+      guestbook={variant?.guestbook ?? invitation.guestbook}
     />
   );
 }

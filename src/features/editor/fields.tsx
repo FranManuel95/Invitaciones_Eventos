@@ -20,7 +20,12 @@ interface EditorContextValue {
   eventId: string | null;
   /** Lleva la vista previa a una pantalla (p. ej. al sobre mientras se elige el papel). */
   showStage: (stage: Stage) => void;
+  /** Lleva la vista previa a una pantalla y, dentro de la invitación, a una sección. */
+  showTarget: (target: PreviewTarget) => void;
 }
+
+/** Dónde se ve algo en la invitación: la pantalla y, si es la invitación, la sección. */
+export type PreviewTarget = { stage: Stage; section?: string };
 
 export const EditorContext = createContext<EditorContextValue | null>(null);
 
@@ -240,22 +245,33 @@ export function Group({
   description,
   children,
   className,
+  shows,
 }: {
   title: string;
   description?: string;
   children: ReactNode;
   className?: string;
+  /** Dónde se ve en la invitación: al tocar un campo, la vista previa salta ahí. */
+  shows?: PreviewTarget;
 }) {
   const id = useId();
+  const editor = use(EditorContext);
+  const follow = shows && editor ? () => editor.showTarget(shows) : undefined;
   return (
     <section
       aria-labelledby={id}
-      className={clsx("border-t border-line pt-6 first:border-t-0 first:pt-0", className)}
+      onFocusCapture={follow}
+      onPointerDownCapture={follow}
+      className={clsx("border-t border-line pt-8 first:border-t-0 first:pt-0", className)}
     >
-      <h3 id={id} className="font-display text-[1.375rem] leading-tight text-ink">
+      <h3 id={id} className="marca-title text-[1.75rem] leading-tight text-ink">
         {title}
       </h3>
-      {description ? <p className="mt-1 text-[0.875rem] text-muted">{description}</p> : null}
+      {description ? (
+        <p className="mt-1 max-w-[60ch] text-[0.875rem] leading-relaxed text-muted">
+          {description}
+        </p>
+      ) : null}
       <div className="mt-5 grid gap-5">{children}</div>
     </section>
   );

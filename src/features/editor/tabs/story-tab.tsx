@@ -11,9 +11,15 @@ export function StoryTab() {
     <div className="grid gap-8">
       <Group
         title="Portada"
+        shows={{ stage: "cover" }}
         description="Mejor vertical y sin personas en primer plano: se mueve en 3D al inclinar el móvil."
       >
-        <PhotoField label="Foto de portada" path={["coverPhoto"]} depthPath={["coverDepthMap"]} />
+        <PhotoField
+          label="Foto de portada"
+          path={["coverPhoto"]}
+          depthPath={["coverDepthMap"]}
+          shape="portrait"
+        />
       </Group>
       <Group title="Otras fotos">
         <PhotoField label="Foto de la pareja" path={["story", "couplePhoto"]} />
@@ -21,14 +27,16 @@ export function StoryTab() {
           label="Foto del banquete"
           hint="Se ve al terminar de confirmar."
           path={["banquetPhoto"]}
+          shape="landscape"
         />
       </Group>
-      <Group title="Nuestra historia">
+      <Group title="Nuestra historia" shows={{ stage: "content", section: "historia" }}>
         <TextField label="Entradilla" path={["story", "intro"]} multiline maxLength={400} />
         <ListEditor<StoryMoment>
           path={["story", "moments"]}
           max={8}
           addLabel="Añadir momento"
+          empty="Aún no hay momentos. Por ejemplo: cómo os conocisteis, el primer viaje y la pedida."
           itemName={(m, i) => m.title || `Momento ${i + 1}`}
           create={() => ({ year: "", title: "", text: "", photo: null, photoAlt: "" })}
         >

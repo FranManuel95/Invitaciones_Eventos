@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
 import type { RsvpResponse } from "@/lib/domain/types";
+import type { CSSProperties } from "react";
 
 const NO_SONGS: string[] = [];
 /** Cuántas canciones pedidas se enseñan antes de resumir el resto. */
@@ -17,22 +18,25 @@ export function PlaylistBand({
   url,
   response,
   songs = NO_SONGS,
+  fadeTo = "var(--color-ivory)",
 }: {
   /** Enlace https a la lista colaborativa, o vacío. */
   url: string;
   response: RsvpResponse | null;
   /** Canciones que ya han pedido los invitados, sin decir quién. */
   songs?: string[];
+  /** Color de fondo de la sección siguiente, para fundir la salida. */
+  fadeTo?: string;
 }) {
   const song = response?.status === "attending" ? response.song.trim() : "";
   return (
-    <section aria-labelledby="musica-title" className="overflow-hidden bg-[#10110d] text-white">
+    <section aria-labelledby="musica-title" className="overflow-hidden bg-night text-white">
       <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-20 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-14 sm:px-10">
         {/* El vinilo: gira despacio; la galleta lleva el color del lacre. */}
         <div data-view aria-hidden className="vinyl-in mx-auto size-56 sm:size-64">
           <div className="vinyl relative size-full rounded-full">
             <span className="absolute inset-[33%] rounded-full bg-wax" />
-            <span className="absolute inset-[48.5%] rounded-full bg-[#10110d]" />
+            <span className="absolute inset-[48.5%] rounded-full bg-night" />
           </div>
         </div>
         <div>
@@ -88,6 +92,11 @@ export function PlaylistBand({
           ) : null}
         </div>
       </div>
+      <div
+        aria-hidden
+        className="scene-out h-[12svh]"
+        style={{ "--fade-to": fadeTo } as CSSProperties}
+      />
     </section>
   );
 }

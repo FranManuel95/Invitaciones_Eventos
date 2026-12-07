@@ -10,10 +10,14 @@
   --color-paper: #faf8f3;
   --color-ivory: #efebe1;
   --color-cream: #e6e0d2;
+  /* Superficie por encima del papel (tarjeta marcada, botón al pasar el ratón): blanca en los
+     estilos claros y del color crema del estilo en los oscuros. */
+  --color-raised: #ffffff;
   --color-sand: #d9cfbb;
   --color-taupe: #b3a68c;
   --color-stone: #8a8371;
   --color-ink: #23271e;
+  --color-night: #10110d;
   --color-ink-soft: #42463b;
   --color-muted: #5c5e53;
   --color-line: #d9d2c2;
@@ -942,14 +946,14 @@ html.lenis body {
 .day-hills-far {
   fill: color-mix(
     in oklab,
-    color-mix(in oklab, var(--color-ivory), var(--color-almond, #7d8a5f) 34%),
+    color-mix(in oklab, var(--color-ivory), var(--color-hill, #7d8a5f) 34%),
     #141a30 calc(clamp(0, calc((var(--p, 0) - 0.3) * 2.4), 1) * 100%)
   );
 }
 .day-hills {
   fill: color-mix(
     in oklab,
-    color-mix(in oklab, var(--color-ivory), var(--color-almond, #7d8a5f) 58%),
+    color-mix(in oklab, var(--color-ivory), var(--color-hill, #7d8a5f) 58%),
     #0a0e1c calc(clamp(0, calc((var(--p, 0) - 0.3) * 2.6), 1) * 100%)
   );
 }
@@ -1106,7 +1110,15 @@ html.lenis body {
 }
 /* Lo mismo para las escenas sobre negro («Dónde» y la bienvenida). */
 .scene-out {
-  background: linear-gradient(in oklab 180deg, #10110d, var(--color-ivory));
+  background: linear-gradient(
+    in oklab 180deg,
+    var(--color-night),
+    var(--fade-to, var(--color-ivory))
+  );
+}
+/* Entrada a «Nuestra historia»: del papel a la tinta, antes de la primera foto. */
+.story-in {
+  background: linear-gradient(in oklab 180deg, var(--color-ivory), var(--color-ink));
 }
 /* El punto que viaja de un sitio a otro en «Dónde». */
 .venue-car {
@@ -1203,4 +1215,15 @@ textarea.note-lines {
     opacity: 0;
     transform: scale(1.7) rotate(-6deg);
   }
+}
+
+/*
+ * Las pieles de las plantillas con motivo (acuarela y concepto) viven en
+ * src/features/invitation/skins/skins.css y solo se descargan con esas plantillas. Aquí queda
+ * lo único que necesitan todas: los rótulos del motivo, ocultos mientras no haya motivo.
+ */
+.motif-sprig,
+.motif-letter,
+.motif-closing {
+  display: none;
 }

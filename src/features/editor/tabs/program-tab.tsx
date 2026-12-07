@@ -22,11 +22,16 @@ export function ProgramTab() {
   ];
   return (
     <div className="grid gap-8">
-      <Group title="Programa" description="Los actos del día, en orden.">
+      <Group
+        title="Programa"
+        shows={{ stage: "content", section: "programa" }}
+        description="Los actos del día, en orden."
+      >
         <ListEditor<ProgramItem>
           path={["program"]}
           max={12}
           addLabel="Añadir acto"
+          empty="Aún no hay actos. Empezad por la ceremonia y seguid con el cóctel, la cena y la fiesta."
           itemName={(item, i) => item.title || `Acto ${i + 1}`}
           create={() => ({
             id: newId("acto"),
@@ -61,11 +66,12 @@ export function ProgramTab() {
           )}
         </ListEditor>
       </Group>
-      <Group title="Lugares">
+      <Group title="Lugares" shows={{ stage: "content", section: "lugares" }}>
         <ListEditor<Venue>
           path={["venues"]}
           max={6}
           addLabel="Añadir lugar"
+          empty="Aún no hay lugares. Añadid la iglesia, la finca o el restaurante para que los invitados sepan llegar."
           itemName={(v, i) => v.name || `Lugar ${i + 1}`}
           create={() => ({
             id: newId("lugar"),
@@ -105,7 +111,11 @@ export function ProgramTab() {
                 className="sm:col-span-2"
               />
               <div className="sm:col-span-2">
-                <PhotoField label="Foto del lugar" path={["venues", i, "photo"]} />
+                <PhotoField
+                  label="Foto del lugar"
+                  path={["venues", i, "photo"]}
+                  shape="landscape"
+                />
               </div>
               <TextField
                 label="Descripción de la foto"

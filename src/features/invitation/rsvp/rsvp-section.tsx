@@ -20,7 +20,7 @@ import Image from "next/image";
 import { Petals } from "../effects/petals";
 import { haptic, playPaper } from "../effects/sound";
 import { WaxSealArt } from "../ornaments";
-import type { SealMarkId, SealShapeId } from "@/lib/theme";
+import type { MotifId, SealMarkId, SealShapeId } from "@/lib/theme";
 import { GuestPass } from "./guest-pass";
 import { ResponseDetails } from "./rsvp-summary";
 import { useSavedResponse } from "./use-saved-response";
@@ -34,11 +34,14 @@ export function RsvpSection({
   event,
   group,
   seal,
+  motif,
 }: {
   event: WeddingEvent;
   group: GuestGroup;
   /** El lacre del sobre: al confirmar, sella la respuesta. */
   seal?: { shape: SealShapeId; mark: SealMarkId };
+  /** Motivo de la plantilla, para vestir el pase. */
+  motif?: MotifId;
 }) {
   // La respuesta guardada es compartida con la cabecera y el pase (misma fuente de datos).
   const saved = useSavedResponse(group.token);
@@ -95,14 +98,14 @@ export function RsvpSection({
       <div className="max-w-xl">
         {saved?.status === "attending" && !editing ? (
           <div className="mb-8">
-            <GuestPass event={event} group={group} response={saved} />
+            <GuestPass event={event} group={group} response={saved} motif={motif} />
           </div>
         ) : null}
         {askOnPhoto ? (
           // La pregunta, sobre la foto del banquete a toda pantalla: el momento de decidir.
           <div
             data-view
-            className="relative -mx-6 flex min-h-[86svh] flex-col justify-end overflow-hidden bg-[#10110d] px-6 pt-40 pb-10 text-white sm:mx-0 sm:min-h-[34rem] sm:rounded-[3px] sm:px-10"
+            className="relative -mx-6 flex min-h-[86svh] flex-col justify-end overflow-hidden bg-night px-6 pt-40 pb-10 text-white max-sm:-mb-16 sm:mx-0 sm:min-h-[34rem] sm:rounded-[3px] sm:px-10"
           >
             <Image
               src={event.banquetPhoto!}
@@ -125,12 +128,7 @@ export function RsvpSection({
                   : `Tu invitación incluye ${group.maxAttendees} plazas.`}
               </p>
               <div className="mt-7 grid gap-3">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="border-transparent"
-                  onClick={() => start("attending")}
-                >
+                <Button size="lg" variant="onPhoto" onClick={() => start("attending")}>
                   Sí, asistiré
                 </Button>
                 <Button size="lg" variant="light" onClick={() => start("declined")}>
