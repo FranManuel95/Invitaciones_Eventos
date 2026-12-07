@@ -4,6 +4,7 @@ import { Pointer } from "lucide-react";
 import { m, useAnimate, useReducedMotion } from "motion/react";
 import { ViewTransition } from "react";
 import type { GuestGroup, WeddingEvent } from "@/lib/domain/types";
+import { eventVerb, hostsOf, kindWords } from "@/lib/event-kind";
 import { conceptKit } from "@/lib/theme/concept-kit";
 import { DEFAULT_THEME, type MotifId, type Theme } from "@/lib/theme";
 import { haptic, playPaper, unlockAudio } from "../effects/sound";
@@ -57,7 +58,7 @@ function Emblem({ motif, event }: { motif: MotifId; event: WeddingEvent }) {
             style={{ fontFamily: SERIF }}
           >
             {first}
-            {second ? ` y ${second}` : ""} se casan
+            {second ? ` y ${second}` : ""} {eventVerb(hostsOf(event))}
           </span>
           <span className="mt-2 grid grid-cols-3 gap-1.5">
             {[0, 1, 2].map((i) => (
@@ -181,7 +182,7 @@ function Emblem({ motif, event }: { motif: MotifId; event: WeddingEvent }) {
           className="block -rotate-3 text-[2.5rem] leading-[0.9] text-[var(--color-gold)] [text-shadow:3px_3px_0_var(--color-ink)]"
           style={{ fontFamily: "var(--font-bangers), Impact, sans-serif" }}
         >
-          ¡Boda!
+          {kindWords(event).shout}
         </span>
       );
     case "cosecha":

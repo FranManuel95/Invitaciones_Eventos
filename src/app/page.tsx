@@ -6,9 +6,11 @@ import { HeroFilm } from "@/features/sales/hero-film";
 import { Journey, type JourneyStep } from "@/features/sales/journey";
 import { PlanLink } from "@/features/sales/plan-link";
 import { PhoneDemo } from "@/features/sales/phone-demo";
+import { SalesFooter } from "@/features/sales/sales-footer";
 import { SampleBook, type SampleFamily } from "@/features/sales/sample-book";
-import { FEATURED_TEMPLATE_IDS, isConceptCover, TEMPLATES } from "@/lib/theme";
+import { isConceptCover, templatesFor, TEMPLATES } from "@/lib/theme";
 import { CUSTOM_ID, CUSTOM_NAME, PLANS, PRICE_FROM_EUR } from "@/lib/sales/plans";
+import { KIND_LANDINGS, LANDING_KINDS } from "@/lib/sales/kinds";
 import { siteUrl } from "@/lib/site";
 import "./venta.css";
 
@@ -73,9 +75,9 @@ const STEPS: readonly JourneyStep[] = [
 /** Las plantillas, por familias: las pintadas o con foto, y las que son un objeto. */
 function families(): SampleFamily[] {
   const pick = (concept: boolean) =>
-    FEATURED_TEMPLATE_IDS.filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept).map(
-      (id) => ({ id, label: TEMPLATES[id].label, description: TEMPLATES[id].description }),
-    );
+    templatesFor("boda")
+      .filter((id) => isConceptCover(TEMPLATES[id].look.cover!) === concept)
+      .map((id) => ({ id, label: TEMPLATES[id].label, description: TEMPLATES[id].description }));
   return [
     {
       id: "papel",
@@ -218,6 +220,22 @@ export default function SalesPage() {
             </div>
             <p className="mt-8 text-[0.9375rem] text-[var(--niebla)]">
               Desde {PRICE_FROM_EUR} € una sola vez por boda, para todos vuestros invitados.
+            </p>
+            {/* Los demás tipos de celebración, cada uno con su página. */}
+            <p className="mt-3 max-w-[48ch] text-[0.9375rem] text-[var(--niebla)]">
+              ¿No es una boda? También para{" "}
+              {LANDING_KINDS.map((kind, k) => (
+                <span key={kind}>
+                  <Link href={KIND_LANDINGS[kind].path} className="v-link">
+                    {KIND_LANDINGS[kind].nav.toLowerCase().replace("xv", "XV")}
+                  </Link>
+                  {k < LANDING_KINDS.length - 2
+                    ? ", "
+                    : k === LANDING_KINDS.length - 2
+                      ? " y "
+                      : "."}
+                </span>
+              ))}
             </p>
           </div>
 
@@ -604,40 +622,7 @@ export default function SalesPage() {
         </section>
       </main>
 
-      <footer className="v-ink">
-        <div
-          className={`${shell} flex flex-wrap items-center justify-between gap-6 py-10 text-[0.875rem] text-[var(--niebla)]`}
-        >
-          <div>
-            <p className="flex items-baseline gap-2.5 text-[var(--papel)]">
-              <span className="v-display text-[1.75rem] leading-none">eFeLe</span>
-              <span className="text-[0.8125rem] text-[var(--niebla)]">Invitaciones</span>
-            </p>
-            <p className="mt-2">
-              Un servicio de eFeLe, decoración de eventos.{" "}
-              <a
-                href="https://www.instagram.com/eventos.efele/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="v-link"
-              >
-                @eventos.efele en Instagram
-              </a>
-            </p>
-          </div>
-          <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/ejemplos" className="v-link">
-              Ver todos los ejemplos
-            </Link>
-            <Link href="/aviso-legal" className="v-link">
-              Aviso legal
-            </Link>
-            <Link href="/privacidad" className="v-link">
-              Privacidad
-            </Link>
-          </nav>
-        </div>
-      </footer>
+      <SalesFooter />
     </div>
   );
 }

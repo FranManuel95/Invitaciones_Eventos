@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
-import { hostNames, hostsOf } from "@/lib/event-kind";
+import { hostNames, hostsOf, kindWords } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
 import { seeded } from "@/lib/theme";
 import { haptic, playNotes, playPaper } from "../effects/sound";
@@ -811,7 +811,7 @@ function SeedsCover({ event, onOpen, reduce }: ConceptProps) {
               className="text-[clamp(1.9rem,9.5vw,2.6rem)] leading-[1.02] outline-none"
               style={{ fontFamily: FRAUNCES }}
             >
-              Amor de {names(event)}
+              {kindWords(event).seed} de {names(event)}
             </h1>
           </div>
           {/* La ilustración botánica; al sembrar, brotan flores alrededor de la fecha. */}

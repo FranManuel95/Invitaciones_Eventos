@@ -1,12 +1,14 @@
 "use client";
 
 import type { StoryMoment } from "@/lib/domain/types";
-import { Group, TextField } from "../fields";
+import { kindWords } from "@/lib/event-kind";
+import { Group, TextField, useEditor } from "../fields";
 import { ListEditor } from "../list-editor";
 import { PhotoField } from "../photo-field";
 
-/** Portada, fotos y la historia de la pareja. */
+/** Portada, fotos y la historia (de la pareja o del protagonista, según el tipo). */
 export function StoryTab() {
+  const words = kindWords(useEditor().draft.content);
   return (
     <div className="grid gap-8">
       <Group
@@ -22,7 +24,7 @@ export function StoryTab() {
         />
       </Group>
       <Group title="Otras fotos">
-        <PhotoField label="Foto de la pareja" path={["story", "couplePhoto"]} />
+        <PhotoField label={words.photo} path={["story", "couplePhoto"]} />
         <PhotoField
           label="Foto del banquete"
           hint="Se ve al terminar de confirmar."
@@ -30,7 +32,7 @@ export function StoryTab() {
           shape="landscape"
         />
       </Group>
-      <Group title="Nuestra historia" shows={{ stage: "content", section: "historia" }}>
+      <Group title={words.story} shows={{ stage: "content", section: "historia" }}>
         <TextField label="Entradilla" path={["story", "intro"]} multiline maxLength={400} />
         <ListEditor<StoryMoment>
           path={["story", "moments"]}

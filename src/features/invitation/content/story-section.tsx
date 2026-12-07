@@ -1,4 +1,4 @@
-import { hostNames } from "@/lib/event-kind";
+import { hostNames, kindWords } from "@/lib/event-kind";
 import type { WeddingEvent } from "@/lib/domain/types";
 import { RollingYear } from "../effects/rolling-year";
 import { PhotoSlot } from "./photo-slot";
@@ -12,7 +12,7 @@ import { Section } from "./sections";
 export function StorySection({ event }: { event: WeddingEvent }) {
   const { story } = event;
   return (
-    <Section id="historia" title="Nuestra historia" aside={story.intro} tone="tinted">
+    <Section id="historia" title={kindWords(event).story} aside={story.intro} tone="tinted">
       <PhotoSlot
         src={story.couplePhoto}
         alt={hostNames(event.couple, " y ")}

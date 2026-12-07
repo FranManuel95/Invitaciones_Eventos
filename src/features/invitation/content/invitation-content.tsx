@@ -1,6 +1,6 @@
 "use client";
 
-import { hostNames, ofEvent } from "@/lib/event-kind";
+import { hostNames, kindWords, ofEvent } from "@/lib/event-kind";
 import { clsx } from "clsx";
 import { ChevronDown, RotateCcw } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -162,10 +162,12 @@ export function InvitationContent({
       const i = (order as readonly string[]).indexOf(id);
       return i === -1 ? order.length : i;
     };
-    return NAV.filter((n) => !(hidden as string[]).includes(n.id)).sort(
-      (a, b) => rank(a.id) - rank(b.id),
-    );
-  }, [hidden, order]);
+    // La historia se titula según el tipo («Nuestra historia», «Cómo ha crecido»…).
+    const story = kindWords(fullEvent).story;
+    return NAV.filter((n) => !(hidden as string[]).includes(n.id))
+      .map((n) => (n.id === "historia" ? { ...n, label: story } : n))
+      .sort((a, b) => rank(a.id) - rank(b.id));
+  }, [hidden, order, fullEvent]);
   const navIds = useMemo(() => nav.map((n) => n.id), [nav]);
   const active = useActiveSection(navIds);
   const saved = useSavedResponse(group.token);

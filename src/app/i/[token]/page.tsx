@@ -5,6 +5,7 @@ import { InvitationExperience } from "@/features/invitation/experience";
 import { getInvitation } from "@/lib/data/repository";
 import { applyTemplate, TEMPLATE_IDS, type TemplateId } from "@/lib/theme";
 import { parseTheme } from "@/lib/theme/schema";
+import { kindDemo } from "@/data/demo/kind-events";
 import { demoVariant } from "@/data/demo/variants";
 import { forRecording } from "@/lib/recording";
 import { getForecast } from "@/lib/forecast";
@@ -65,7 +66,10 @@ export default async function InvitationPage(props: PageProps<"/i/[token]">) {
       ? "save_the_date"
       : invitation.phase;
   // Algunas plantillas de la demo traen su propia boda ficticia (otra pareja, otro sitio).
-  const variant = invitation.group.persisted ? null : demoVariant(template);
+  // y con ?tipo=bautizo (cumpleanos, comunion, quince, aniversario) la demo es de ese tipo.
+  const variant = invitation.group.persisted
+    ? null
+    : (kindDemo(pick("tipo")) ?? demoVariant(template));
   const recording = !invitation.group.persisted && pick("grabar") === "1";
   // Cuando faltan dos semanas, la previsión real del día sustituye al tiempo habitual. La demo va
   // sin red: con ?prevision=1 enseña una previsión de ejemplo.

@@ -3,7 +3,25 @@
 Estado del trabajo para retomarlo en una sesión nueva sin perder el hilo. Complementa a
 `CLAUDE.md` (reglas), `PROJECT_SPEC.md` (producto) y `docs/DECISIONS.md` (por qué está hecho así).
 
-## Estado a 07/12/2026 (leer primero)
+## Estado a 08/12/2026 (leer primero): otras celebraciones
+
+- **Plan** (aprobado por el usuario): cumpleaños, comuniones, bautizos, XV años y aniversarios en
+  cuatro entregas (ver «Ronda 39» en `docs/DECISIONS.md`):
+  1. Hecho: ningún texto dice «boda» si no lo es (`kindWords`, `eventVerb`) y plantillas por tipo
+     (`TEMPLATES[id].kinds`, `templatesFor`).
+  2. Hecho: un evento de ejemplo por tipo (`src/data/demo/kind-events.ts`, `?tipo=`).
+  3. Hecho: una página de venta por tipo (`/cumpleanos`, `/comuniones`, `/bautizos`, `/quince`,
+     `/aniversarios`). **Faltan los precios**: el usuario los pasará; se ponen en `price` de
+     `src/lib/sales/kinds.ts` y la página y el formulario los enseñan solos.
+  4. Pendiente: plantillas propias por tipo (tarta con velas, recordatorio de comunión, móvil de
+     cuna, una de XV años) y recuperar para su tipo Piñata, Globos, Pajarera y Caja de música.
+- **Capturas por tipo**: `public/venta/tipos/<tipo>/<plantilla>.webp`. Para rehacerlas, sobre
+  `npm run build && npx next start -p 3123`, un guion de Playwright que abra
+  `/i/familia-garcia?tipo=<tipo>&plantilla=<id>` y guarde la captura a 480 px de ancho en webp
+  (el del scratchpad de la sesión se llamaba `shot-tipos.cjs`). Hay que rehacerlas al cambiar
+  una plantilla o un ejemplo; los ficheros de `public/` nuevos solo se sirven tras compilar.
+
+## Estado a 07/12/2026
 
 - **Catálogo**: de las plantillas de concepto solo se ofrecen las **veinte primeras** (de Gaceta a
   Casete), por decisión del usuario. Se controla con `SHOWN_CONCEPT_COVERS` (`src/lib/theme/cover.ts`)

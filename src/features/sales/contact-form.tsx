@@ -7,13 +7,18 @@ import { requestContact, type ContactResult } from "@/app/actions/contact";
 import { Button } from "@/components/ui/button";
 import { FieldError, TextArea, TextInput } from "@/components/ui/fields";
 import type { ContactInput } from "@/lib/sales/contact";
+import { ofEvent, type EventKind } from "@/lib/event-kind";
+import { KIND_LANDINGS, type LandingKind } from "@/lib/sales/kinds";
 import { CUSTOM_ID, PLAN_IDS, PLANS, type PlanId } from "@/lib/sales/plans";
 import { PLAN_EVENT } from "./plan-event";
 
 type Choice = PlanId | typeof CUSTOM_ID | "no-se";
 
-/** Formulario de la página de venta. Funciona también sin JavaScript (acción del servidor). */
-export function ContactForm() {
+/**
+ * Formulario de la página de venta. Funciona también sin JavaScript (acción del servidor). En las
+ * páginas de cada tipo (cumpleaños, comuniones…) lleva el tipo y ofrece su invitación.
+ */
+export function ContactForm({ kind = "boda" }: { kind?: EventKind }) {
   const [state, action, pending] = useActionState<ContactResult | null, FormData>(
     requestContact,
     null,
@@ -67,7 +72,9 @@ export function ContactForm() {
         <legend className="mb-2 block text-[0.875rem] text-ink">¿Qué os interesa?</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {[
-            ...PLANS.map((p) => ({ id: p.id as Choice, label: `${p.name} · ${p.price} €` })),
+            ...(kind === "boda"
+              ? PLANS.map((p) => ({ id: p.id as Choice, label: `${p.name} · ${p.price} €` }))
+              : [{ id: "invitacion" as Choice, label: invitationLabel(kind) }]),
             { id: CUSTOM_ID as Choice, label: "A medida · pedimos información" },
             { id: "no-se" as Choice, label: "Aún no lo sé" },
           ].map((o) => (
@@ -89,7 +96,7 @@ export function ContactForm() {
         </div>
       </fieldset>
       <Labeled
-        label="Fecha de la boda (si ya la tenéis)"
+        label={`Fecha ${ofEvent({ kind })} (si ya la tenéis)`}
         name="weddingDate"
         error={errors?.weddingDate}
       >
@@ -98,6 +105,7 @@ export function ContactForm() {
       <Labeled label="Contadnos lo que queráis (opcional)" name="message" error={errors?.message}>
         <TextArea {...field("message")} rows={4} maxLength={2000} />
       </Labeled>
+      {kind === "boda" ? null : <input type="hidden" name="kind" value={kind} />}
       {/* Campo trampa para robots: oculto a las personas y a los lectores de pantalla. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="contacto-web">No rellenes este campo</label>
@@ -142,4 +150,10 @@ function Labeled({
       <FieldError id={`contacto-${name}-error`} message={error} />
     </div>
   );
+}
+
+/** La opción de la invitación en las páginas de cada tipo, con su precio si ya lo hay. */
+function invitationLabel(kind: LandingKind) {
+  const price = KIND_LANDINGS[kind].price;
+  return price === null ? "La invitación" : `La invitación · ${price} €`;
 }

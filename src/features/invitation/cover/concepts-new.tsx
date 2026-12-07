@@ -4,7 +4,7 @@ import { animate } from "motion/react";
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
 import type { WeddingEvent } from "@/lib/domain/types";
-import { hostNames, hostsOf } from "@/lib/event-kind";
+import { coverVerb, hostNames, hostsOf, kindOf, toEvent } from "@/lib/event-kind";
 import { formatLongDate, isoDay } from "@/lib/format";
 import { haptic, playPaper, playTick } from "../effects/sound";
 import {
@@ -217,7 +217,9 @@ function FanCover({ event, onOpen, reduce }: ConceptProps) {
     <div className="absolute inset-0 overflow-hidden" style={{ fontFamily: SANS }}>
       <div aria-hidden className="paper-grain absolute inset-0 opacity-60" />
       <div className="relative mx-auto flex h-full w-full max-w-[24rem] flex-col items-center px-6 pt-[max(4.5rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
-        <p className="text-[0.75rem] tracking-[0.2em] uppercase">Os invitamos a la boda de</p>
+        <p className="text-[0.75rem] tracking-[0.2em] uppercase">
+          Os invitamos {toEvent(event)} de
+        </p>
         <h1
           id="cover-title"
           tabIndex={-1}
@@ -891,8 +893,9 @@ function BottleCover({ event, onOpen, reduce }: ConceptProps) {
               {names(event)}
             </h1>
             <p className="mt-2 text-[1rem]">
-              nos casamos el <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time>{" "}
-              en {event.city}. Ven.
+              {kindOf(event) === "boda" ? "nos casamos el" : coverVerb(hostsOf(event))}{" "}
+              <time dateTime={isoDay(event.date)}>{formatLongDate(event.date)}</time> en{" "}
+              {event.city}. Ven.
             </p>
           </div>
         </div>

@@ -332,7 +332,7 @@ export default async function PanelHome(props: PageProps<"/panel/[evento]">) {
             ))}
           </ul>
           <p className="mt-3 text-[0.8125rem] text-muted">
-            Datos de salud: en producción solo los verán los novios.
+            Datos de salud: en producción solo los verán los organizadores.
           </p>
         </Card>
 
